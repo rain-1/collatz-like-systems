@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[hmargin=29mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{RGB}{30,66,80}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Ancestors in arithmetic progressions for three mixed-divisor Collatz maps}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Ancestors in arithmetic progressions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ancestor}{\mathcal A}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\strip}{\operatorname{core}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\census}{https://github.com/rain-1/collatz-like-systems/blob/66da1506dcf09eddb68b7d1446c437ce2fb840db/census/round3/progressions}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries Ancestors in arithmetic progressions for\\[3pt]
+three mixed-divisor Collatz maps\par}
+\end{center}
+
+\section{The maps and their ancestor sets}
+Let $\N=\{1,2,\ldots\}$. Choose an ordered list of division primes $D$ and a multiplier $\ell$ from
+\[
+ ((2,3),5),\qquad ((2,3),7),\qquad ((2,3,5),7).
+\]
+If any $p\in D$ divides $n$, set $T(n)=n/p$ for the first such $p$. Otherwise set $T(n)=\ell n+1$. Write $P=\prod_{p\in D}p$. An integer coprime to $P$ is a \emph{core}; $\strip(n)$ is obtained by stripping all factors from $D$. The ancestors of $y$ are
+\[
+ \Ancestor(y)=\{n\in\N:T^j(n)=y\text{ for some }j\ge0\}.
+\]
+For $r\bmod M$, write $N_y(X;r,M)$ for the number of these ancestors at most $X$ in that residue class. Let $D_y$ consist of the primes in $D$ up to and including the first one dividing $y$, or all of $D$ if $y$ is a core.
+
+\begin{theorem}[Ancestor dichotomy]\label{main}
+Suppose $\ell\nmid y$. Any one of the following conditions implies
+\begin{equation}
+  N_y(X;r,M)\ \gg_{y,r,M}\ X^{1/3}
+  \qquad\text{for every }M\ge1,\ r\bmod M.                       \label{lower}
+\end{equation}
+\begin{enumerate}
+ \setlength{\itemsep}{0pt}
+ \item $y$ is odd.
+ \item $y$ is even, $\ell=7$, and $y\bmod7\in\{1,2,4\}$.
+ \item $y$ is even and $\ell=5$. The unique $a\in\{0,1,2,3\}$ satisfying $2^ay\equiv1\pmod5$ satisfies $2^ay\not\equiv1\pmod3$.
+\end{enumerate}
+In all remaining cases, including $\ell\mid y$, one has exactly
+\[
+ \Ancestor(y)=\left\{y\prod_{p\in D_y}p^{a_p}:a_p\in\Z_{\ge0}\right\}.
+\]
+\end{theorem}
+In \eqref{lower} the implied constant is positive and the bound holds for all sufficiently large $X$. The other case has at most $O_y((1+\log X)^{|D_y|})$ ancestors up to $X$ even before imposing a congruence.
+
+\paragraph{Proof overview.}
+We first send any core coprime to $\ell$ backwards into an arbitrary progression using one of finitely many affine maps. The finiteness lets us transfer a count of distinct inverse branches into each progression. Finally, the last expansion on a path to $y$ determines which targets admit such ancestors. We give the count by an integer certificate and derive an application to finite automata in Section~\ref{applications}.
+
+
+\section{Constructing an ancestor in a given progression}
+Call a core $y$ \emph{eligible} when $\ell\nmid y$. Two operations preserve membership in $\Ancestor(y)$ for eligible $y$. Multiplication by a $D$-smooth integer (one with prime factors in $D$) preserves it because both inputs first reach the same core. If stripping passes through $y$, then $y$ is its endpoint. Also, for $D$-smooth $h$, we may replace $z\in\Ancestor(y)$ by $(hz-1)/\ell$ whenever the quotient is a positive core. It expands to $hz$. The core condition is automatic for an integral quotient if $P\mid h$.
+
+\begin{lemma}[Uniform construction]\label{uniform}
+For fixed $r\bmod M$ and $L\ge1$ there is a finite list of rational affine maps of positive slope such that for each eligible $y$, at least one image lies in $\Ancestor(y)$, is congruent to $r\bmod M$, and exceeds $L$.
+\end{lemma}
+\begin{proof}
+We first treat $M=\ell^sQ$ with $(Q,\ell P)=1$. Take $g=2$ for $\ell=5$ and $g=3$ for $\ell=7$. Its order modulo $\ell^i$ is $(\ell-1)\ell^{i-1}$ for $i\ge1$. Indeed the order modulo $\ell$ is $\ell-1$, and $\ell$ divides $g^{\ell-1}-1$ exactly once (the differences are 15 and 728). The binomial theorem gives $v_\ell((1+c\ell^j)^\ell-1)=j+1$ for $j\ge1$ and $\ell\nmid c$, proving the order assertion.
+
+Fix $y$. A residue mod $Q$ is \emph{accessible} if within it $\Ancestor(y)$ contains arbitrarily large members attaining any prescribed residue at any power of $\ell$. Define
+\[
+   V(z)=\frac{Pz-1}{\ell},\qquad z_*=\frac1{P-\ell},\qquad
+   o=\ord_Q(g),\qquad d=1+v_\ell(o).
+\]
+Use $o=1$ if $Q=1$. The fixed point $z_*$ is a unit modulo every power of $\ell$. Choose $h_0$ with $g^{h_0}y\equiv z_*\pmod{\ell^d}$. To make $V^d(g^h y)\equiv t\pmod{\ell^s}$, impose
+\begin{equation}
+ g^hy\equiv z_*+(\ell/P)^d(t-z_*)\pmod{\ell^{d+s}},
+ \qquad h\equiv h_0\pmod o.                                    \label{crt}
+\end{equation}
+The first congruence prescribes one exponent class modulo $(\ell-1)\ell^{d+s-1}$, agreeing with $h_0$ modulo $(\ell-1)\ell^{d-1}$. Its compatibility with the second follows since $\gcd(o,(\ell-1)\ell^{d+s-1})$ divides $(\ell-1)\ell^{d-1}$. Arbitrarily large $h$ satisfy both.
+
+The formula $V^j(z)=z_*+(P/\ell)^j(z-z_*)$ shows integrality for $j\le d$. The expression has denominator dividing $\ell^j$ for integer $z$ and is integral at $\ell$ by \eqref{crt}. Every integral output of $V$ is coprime to $P$, and taking $h$ large gives positivity throughout. The final residue at $Q$ is fixed because $\ell$ is invertible there. We have obtained one accessible residue, the residue of $V^d(g^{h_0}y)$ computed modulo $Q$.
+
+
+
+Accessible residues are closed under $z\mapsto2z$ and $V$ modulo $Q$. To attain $t\bmod\ell^s$ after one such operation, request its input in $2^{-1}t\bmod\ell^s$ or $P^{-1}(\ell t+1)\bmod\ell^{s+1}$, respectively. Both operations induce permutations modulo $Q$. Their inverses preserve the accessible set as well, by finiteness. The permutation $(2V)\circ(V\circ2)^{-1}$ is translation by $-1/\ell$, since $2V(z)-V(2z)=-1/\ell$. Its orbit fills $\Z/Q\Z$. Thus all residues are accessible.
+
+The construction is uniform in $y$. A directed path to the desired residue modulo $Q$ can be chosen with length at most $Q-1$. Pulling the target at $\ell$ back along it consumes at most $Q-1$ extra digits. Consequently the CRT periods in \eqref{crt} have a common bound depending only on $s,Q$. Choosing a bounded nonnegative representative and adding a sufficiently large fixed number of periods ensures all intermediate values are positive and the output exceeds $L$, even with input as small as 1. Only finitely many exponents and paths occur.
+
+\paragraph{Adjoining the odd division primes.}
+Suppose we have proved the lemma for odd moduli whose division-prime factors belong to a set $E$ of already adjoined primes. For the next $p\in D\setminus(E\cup\{2\})$, consider $p^v m$ with $p\nmid m$, $v\ge1$, where $m$ is of the preceding type. From a positive representative of the target strip all factors in $E\cup\{p\}$, leaving $t$. The stripped factor can be multiplied back at the end.
+
+The powers of 2 generate $(\Z/p^v\Z)^\times$ for both $p=3$ and $p=5$ by the same order calculation. Choose $a$ with $2^a(-\ell^{-1})\equiv t\pmod{p^v}$. Put
+\[
+  m'=m\prod_{q\in E}q,\qquad
+  h=p^v\prod_{q\in D\setminus(E\cup\{p\})}q,\qquad
+  t'\equiv 2^{-a}t\pmod{m'}.
+\]
+As $(h,\ell m')=1$, the induction hypothesis supplies a sufficiently large $z\in\Ancestor(y)$ with $hz\equiv\ell t'+1\pmod{\ell m'}$. The integer $w=(hz-1)/\ell$ is a core. It equals $t'$ modulo $m'$ and $-\ell^{-1}$ modulo every division prime outside $E$ (even modulo $p^v$ at $p$). Thus $2^aw\equiv t\pmod{p^v m}$. All added operations depend only on the target progression.
+
+\paragraph{Adjoining the power of 2.}
+For $M=2^u m$, $u>0$ and $m$ odd, iterate a positive representative $x$ until its $u$th halving, ending at $c$. Successive divisions decrease the input, and every expansion gives an even value, so this time is finite. Let $e$ count expansions and $H$ be the product of the divisors on this path. The odd-modulus result supplies $c'>c$ in $\Ancestor(y)$ congruent to $c$ modulo $m(P/2)\ell^e$. Replay the path backwards from $c'$. The first inverse step doubles the displacement. Subsequently the displacement is divisible by $P$: inverse divisions multiply it and inverse expansions consume one reserved factor of $\ell$. Each reconstructed source passes the original priority tests. The new start is $x+H(c'-c)/\ell^e\equiv x\pmod{2^um}$. This expression is a fixed increasing affine function of $c'$, completing the uniform construction.
+\end{proof}
+
+
+\section{Counting the core ancestors}
+Fix an eligible root $y$. For an eligible core $z$ choose children $w=(hz-1)/\ell$ using $D$-smooth multiples $h$ of $P$ satisfying
+\begin{equation}
+  2\ell\le h\le12000,\qquad hz\equiv1\pmod\ell,\qquad
+  hz\not\equiv1\pmod{\ell^2}.                                     \label{children}
+\end{equation}
+These children are eligible cores and each is larger than $z$. Its unique next core is $z$ because $\ell w+1=hz$. Distinct children at one vertex have different heights. More generally a repeated vertex in the resulting inverse tree would either have identical forward paths to the root or force a nonempty tree path from the root to itself. Strict increase excludes the latter.
+
+\paragraph{A finite certificate.}
+For each allowed $h$ let $b_h$ be the largest nonnegative integer with $hb_h^3\le\ell\,1024^3$. The table gives the minimum, over all units $v\bmod\ell^2$, of the sum of $b_h$ with \eqref{children} at $z=v$. Its third column counts the possible $h$ before imposing the two congruences.
+\begin{center}\small
+\begin{tabular}{@{}ccrrr@{}}\toprule
+$D$&$\ell$& Number of $h$ & Minimizing $v$ & Minimum sum\\\midrule
+$(2,3)$&5&46&16&1451\\
+$(2,3)$&7&45&32&1037\\
+$(2,3,5)$&7&61&33&1049\\\bottomrule
+\end{tabular}
+\end{center}
+The following pseudocode reproduces the last column with integer arithmetic. Here $\operatorname{icbrt}(n)=\max\{b\ge0:b^3\le n\}$.
+\begin{quote}\small\ttfamily
+S[v] = 0 for 1 <= v < ell\^{}2 with v mod ell != 0\\
+for h from 2*ell through 12000 with h mod P = 0:\\
+\hspace*{1em}if core(h) != 1: continue\\
+\hspace*{1em}b = icbrt(floor(ell*1024\^{}3/h))\\
+\hspace*{1em}for v in S with h*v mod ell = 1 and h*v mod ell\^{}2 != 1:\\
+\hspace*{2em}S[v] = S[v] + b\\
+return min(S.values())
+\end{quote}
+
+Give the root mass 1 and split mass among each vertex's children in proportion to $b_h$. The table gives $\sum b_h\ge1024$ at every vertex. Thus the fraction assigned to an edge is at most $b_h/1024\le(\ell/h)^{1/3}$. Write $R$ for the product of $h/\ell$ along a path. Its vertex has height at most $yR$ and mass at most $R^{-1/3}$. For $X>12000y/\ell$ stop at first crossing of $R\ge X\ell/(12000y)$. Each factor is between 2 and $12000/\ell$. The stopping tree is finite, all leaves have height at most $X$, and masses summing to 1 give at least $(X\ell/(12000y))^{1/3}$ distinct leaves.
+
+For any fixed $r,M$, apply Lemma~\ref{uniform} to each leaf and choose one of its images in the progression. With $J$ functions in the list, any image has at most $J$ preimages, since each function is injective. All images have height $\le C(X+1)$ for a fixed $C$ and reach $y$. Rescaling $X$ proves \eqref{lower} for every eligible core.
+
+
+\section{Classifying all targets}
+The starts reaching $y$ by divisions alone are exactly $hy$ with $h$ supported on $D_y$. Indeed the divisions strip prime factors in increasing order. An extra prime larger than the least division prime already in $y$ cannot be removed before one removes a factor from $y$ itself.
+
+If an expansion occurs on a path to $y$, the last expansion takes a core $w$ to $hy$ for one of these $h$. Hence
+\begin{equation}
+  w=(hy-1)/\ell\in\N,\qquad \gcd(w,P)=1.                        \label{last}
+\end{equation}
+Conversely \eqref{last} supplies a path from $w$ to $y$. If $w$ is also coprime to $\ell$, the bound already proved for $\Ancestor(w)\subseteq\Ancestor(y)$ gives \eqref{lower}.
+
+When $\ell\mid y$, the numerator in \eqref{last} is $-1\bmod\ell$. Suppose next that $y$ is odd and $\ell\nmid y$. Both 2 and 3 belong to $D_y$. Choose $h=6g^j$ with $hy\equiv1\pmod\ell$, using the primitive root $g$ from the proof of Lemma~\ref{uniform}. Then $w$ is a unit at 2 and 3. If $5\in D$, we have $\ell=7$ and can multiply $h$ by $2^{3k}$ to ensure $hy\not\equiv1\pmod5$. Indeed $2^3\equiv1\pmod7$ and $2^3$ generates the units modulo 5; if $5\mid y$ the inequality already holds.
+
+For even $y$, only $h=2^a$ is available. In the necessary test we may allow $a=0$. In the sufficient constructions take $a$ positive.
+\begin{itemize}
+\item If $\ell=5$ and $5\nmid y$, integrality determines $a\bmod4$. This fixes $2^a y\bmod3$, giving exactly the third condition of Theorem~\ref{main}.
+\item If $\ell=7$, integrality is possible precisely when $y\bmod7$ belongs to $\langle2\rangle=\{1,2,4\}$. It fixes $a\bmod3$. Avoiding $3\mid w$ forbids at most one parity of $a$. When $5\in D$, avoiding $5\mid w$ forbids at most one residue modulo 4. Hence at least one class modulo 4 survives and can be combined with the required class modulo 3.
+\end{itemize}
+In each successful case replace $h$ by $h2^{12j}$. This preserves all the conditions imposed at $\ell$ and at the division primes. The integer $2^{12}-1=4095$ is divisible exactly once by each of 5 and 7, so one can arrange $hy\not\equiv1\pmod{\ell^2}$ as well as $hy>1$. We have produced an eligible core $w$ satisfying \eqref{last}. In every failed case \eqref{last} is impossible, which leaves precisely the division-only ancestors. This proves Theorem~\ref{main}.
+
+\paragraph{An individual target and a merging class.}
+For $D=(2,3)$ and $\ell=5$, all ancestors of 16 are $16\cdot2^j$, $j\ge0$. Yet the orbit of 16 meets the orbit of some member of every progression. In fact this holds for \emph{every} start of each of our three maps. Strip to a core, expand once, and strip again. The resulting core is coprime to $\ell$ because the expansion is $1\bmod\ell$ and all divisors are units there. Its ancestors furnish $\gg X^{1/3}$ members of the merging class in every progression. Thus eventual periodicity on any one infinite progression implies eventual periodicity on all positive integers. Monks proved progression sufficiency for the classical $3x+1$ map \cite{monks}.
+
+
+\newpage
+\section{Finite automata and cycle basins}\label{applications}
+A finite-valued label is \emph{orbit-invariant} if $f(Tn)=f(n)$. It is \emph{$k$-automatic} if a finite automaton reading the base-$k$ digits of $n$ outputs $f(n)$. We extend the label arbitrarily to 0.
+
+\begin{corollary}
+For each map the only orbit-invariant labels automatic in some integer base $k\ge2$ are the constant labels on $\N$.
+\end{corollary}
+\begin{proof}
+Stripping gives $f(2n)=f(3n)=f(n)$ for all $n$. If $f$ takes two values on $\N$, each occurs arbitrarily far along every progression by Theorem~\ref{main} and the merging-class consequence. Thus no section $n\mapsto f(an+b)$, $a>0$, $b\ge0$, is ultimately periodic, since a tail residue of its period would give a constant progression.
+
+Suppose $f$ is $k$-automatic. Its $k$-kernel $\mathcal K$, the set of all $f(k^j n+r)$ with $0\le r<k^j$, is finite by the kernel characterization of automaticity \cite{as}. Choose $p\in\{2,3\}$ multiplicatively independent of $k$. For each digit $i$ define the partial transition $h\mapsto h(pn+i)$ on $\mathcal K$ when the resulting sequence belongs to $\mathcal K$. Every finite word of base-$p$ digits is readable, least significant digit first, from some kernel state. Indeed, for length $e$ and value $t$ choose $K=k^j>p^e$ and $0\le r<K$ with $r\equiv-Kt\pmod{p^e}$. After the first $d$ digits of value $t_d$, the section of $f(Kn+r)$ is
+\[
+ f\bigl(Kp^dn+Kt_d+r\bigr)=f\bigl(Kn+(Kt_d+r)/p^d\bigr).
+\]
+The new offset is an integer in $[0,K)$, giving a state in $\mathcal K$.
+
+One state can read every word. Otherwise, starting with all states as candidates, repeatedly extend the current word by a word unreadable from the current endpoint of one surviving candidate. After at most $|\mathcal K|$ extensions no candidate survives, a contradiction. The state that reads every word therefore has finite $p$-kernel. Its $k$-kernel is contained in $\mathcal K$. By Cobham's theorem, applied to each value set, this state is ultimately periodic \cite{cobham}, again a contradiction.
+\end{proof}
+
+For $D=(2,3)$ and $\ell=7$, the cycles through 1 and 19 have primitive periods 4 and 34. Their indicators are nonconstant orbit-invariant labels, so neither basin is automatic in any base. Both basins satisfy \eqref{lower} in every progression. The cycle list for all starts remains open. The cases $((2,3),5)$ and $((2,3,5),7)$ give the Kakutani convergence conjectures discussed by Briscese and Calogero \cite{bc}. The arguments above leave global convergence open.
+
+{\small
+\paragraph{Reproducibility.} The \href{\census/check_mixed_divisors.py}{exact checker} reproduces the integer table, tests the target conditions modulo $P\ell^2$ and verifies the cycle periods. The \href{\census/mixed_divisor_ancestor.py}{constructor} implements Lemma~\ref{uniform}.
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{as} J.-P. Allouche and J. Shallit, \href{https://cs.uwaterloo.ca/~shallit/asas.html}{\emph{Automatic Sequences}}, Cambridge University Press, 2003.
+\bibitem{bc} F. Briscese and F. Calogero, \href{https://doi.org/10.46298/ocnmp.11118}{Conjectures analogous to the Collatz conjecture}, \emph{Open Commun. Nonlinear Math. Phys.}, special issue in memory of Decio Levi, 2024, 1--5.
+\bibitem{cobham} A. Cobham, \href{https://doi.org/10.1007/BF01746527}{On the base-dependence of sets of numbers recognizable by finite automata}, \emph{Math. Systems Theory} \textbf{3} (1969), 186--192.
+\bibitem{monks} K. M. Monks, \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{The sufficiency of arithmetic progressions for the $3x+1$ conjecture}, \emph{Proc. Amer. Math. Soc.} \textbf{134} (2006), 2861--2872.
+\end{thebibliography}}
+\end{document}
