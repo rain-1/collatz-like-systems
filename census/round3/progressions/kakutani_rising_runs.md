@@ -96,3 +96,5 @@ $$
 The error tends to zero since $W(t)$ grows exponentially, and $\varepsilon$ can be chosen with $c(\lambda-\varepsilon\log6-\log5)>\delta$. Summing the exceptional counts on dyadic intervals proves the asserted relative natural density.
 
 The cycle bound allows arbitrarily many rising runs. On this sparse family $W(t)/n(t)$ grows as a positive constant times $(25/16)^t$; the polynomial contraction proved here still leaves descent below the initial $n(t)$ open. [Finite checks for the clock identities](check_kakutani_orbits.py)
+
+For paths confined to clocks 2, 4 and 6, the return at clock 2 has an exact inverse and a geometric law in natural density. Whether every core above 1 eventually uses a larger clock remains open. [Return map, survivor count and exclusions](kakutani_small_clocks.md)
