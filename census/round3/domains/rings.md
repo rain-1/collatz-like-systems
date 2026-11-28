@@ -73,9 +73,4 @@ on O/(c), and the histogram of cycles per orbit):
   carry 1, 2 or 3 in the data. EVIDENCE.
 * **Z[√2]:** 1, 2 or 3 per orbit in the data. EVIDENCE.
 
-**Open (sharp).** Is the number of cycles per ×π-orbit bounded by 3 in Z[ω] and
-Z[√2]? For Z[i] and Z[√−2] the bound 2 is proved by a finite product-graph
-computation. For Z[ω] (digits e ∈ {0, ±1}, differences up to N(q) ≤ 7) and Z[√2]
-(differences bounded in two real embeddings), the same method needs a quadruple-product
-graph whose closed walks force all parity words to be rotations of each other. That
-computation was not done.
+**Sharp bound, subsequently proved.** There are at most three cycles per residue orbit for every allowed shift in both rings. The zero residue attains three in both. In the real quadratic ring the normalized coordinates also determine the exact number and the basin of each lift. [Proofs and finite Eisenstein certificate](ring_cycle_bounds.md)

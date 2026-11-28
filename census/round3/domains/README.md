@@ -93,16 +93,17 @@ m=4: 18/238. m=5: 2277/63259 (65536 subsets). The largest certifiable S has 9 of
   unique periodic π-adic point.
 * split_13, split_7081, Gaussian 1x+3: the basins are provably not congruence rules.
 
+## Subsequent resolutions
+
+* The [negative-basin theorem](split_negative_basins.md) decides exactly which negative integers reach zero for every odd split shift, and completes the integer basins at every power of three.
+* The [quadratic-ring theorem](ring_cycle_bounds.md) proves the sharp upper bound of three cycles per residue orbit over both the Eisenstein integers and the real quadratic ring of square root two.
+
 ## Open (sharp)
 
 * Exact basins of split_13 and split_7081 (two cycles in one weak component). Are they
   k-automatic in some base? The qrA3_q17 Cobham argument needs f(pn) = f(n) for p
   independent of k, but only p = 2 is available, so bases that are powers of 2 stay
   open.
-* Fate of negatives for split_d with 3 | d. Every negative orbit reaches 0 or becomes
-  positive (proved), but which one is not classified.
-* Bounds on cycles per ×π-orbit in Z[ω] and Z[√2] (data: ≤ 3); a quadruple product
-  graph would decide it.
 * Gaussian 5x+1 (G5_1), presumably as hard as 5x+1.
 
 Novelty: not checked against the literature (no web search was done), apart from the

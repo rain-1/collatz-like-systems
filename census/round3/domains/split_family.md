@@ -135,7 +135,7 @@ rule, because it becomes positive inside its component.
 | all orbits of M_d on Z eventually periodic, every odd d | PROVED (tier 1) |
 | complete cycle list for every d (necklace formula); lists for d ≤ 401 recomputed | PROVED |
 | no negative cycles; fate of negatives for 3 ∤ d | PROVED |
-| fate of negatives for 3 ∣ d | partly: they reach 0 or become positive (PROVED); which is EVIDENCE |
+| fate of negatives for 3 ∣ d | PROVED for all odd shifts by the [negative-basin classification](split_negative_basins.md), including the exact destination on every power-of-three lattice |
 | basin a congruence rule ⇔ one cycle per weak component | PROVED |
 | catalog d = 5, 7, 71, 73, 97 exact basins (Legendre symbol) | PROVED (new for 71, 73, 97) |
 | split_13, split_7081 exact basins | OPEN. Not a congruence rule (PROVED). Whether some automaton decides them is open, as for qrA3_q17. The Cobham-type argument of qrA3_q17 needs f(pn) = f(n) for some p independent of the base. Here only p = 2 is available, so at best it would cover bases that are not powers of 2. Not attempted. |

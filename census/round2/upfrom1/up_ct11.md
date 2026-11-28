@@ -19,7 +19,12 @@ blocks until they reach 1, and 1 -> 2 -> 1. Each block multiplies by at most 3/4
 One-line two-step descent (the parity word of an untrapped orbit never contains "11", so every 2-window has
 at most one odd step and 3 < 2^2).
 
-## Note: what is NOT known about this system
+## Finite-state classification
+
+**Resolved.** Neither the finite-orbit set nor its complement is a regular digit language in any integer base. The proof produces two positive starts on which a proposed automaton agrees, although one reaches 1 and the other enters the trap. [Proof for the four trap maps](trap_basin_languages.md)
+
+### Original evidence before the proof
+
 The answer is a decision procedure, not a closed description. Evidence suggests the finite-orbit set E is
 **not** a regular language in base 2 (so no tier-3 description of the type found for up_tok3): LSB-first
 Nerode classes distinguished with a 9-bit extension window grow with suffix length L = 0..12 as
