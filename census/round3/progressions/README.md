@@ -42,12 +42,16 @@ Full table: `applications_basins.md` (data: `certificates.json`, `counting_resul
 | split_5/13/73/97/7081, splitB_7/71, par_1_5 | settled | ⟨2,3⟩-classes mod d | reproduces census / concurrent lens `../deep` | – |
 | qrB7_c53 | settled | squares mod 7 | invariant reproduced; Theorem B inapplicable (no expanding cycle), consistent with its known 20-state automaton | – |
 | 5x+5, 7x+7, 3x+3, 3x+9 | open | – | (IA) fails; not covered | – |
-| div23_5n1 | open | – | not a p-shift map; OPEN (evidence only) | – |
+| div23_5n1 | open | trivial | Subsequent mixed-divisor theorem below | – |
 
 That is 15 newly answered basin/automaticity questions (counting m3_d, m3_e, m3_g separately).
 "no" means: the basins are not automatic in any base and no automatic orbit-invariant label
 separates them; for open systems this does not exclude a non-invariant automatic set that
 separates the two basins while misbehaving on unknown orbits (Theorem B, separators).
+
+## Subsequent mixed-divisor result
+
+For div23_5n1, div23_7n1 and div235_7n1 every merging class has at least $cX^{1/3}$ members up to $X$ in each fixed arithmetic progression. The individual targets with this property are classified, and the two known basins of div23_7n1 are nonautomatic in every base. The global periodicity questions remain open. [Proof and checker](mixed_divisors.md)
 
 ## Files
 
