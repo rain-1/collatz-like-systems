@@ -18,6 +18,10 @@ The conjecture holds exactly when no positive integer has an infinite G-orbit. T
 
 **Answer.** Unknown, so the status is OPEN (tier 5). Every n <= 10^6 does enter {1, 4, 2}.
 
+## Subsequent restriction on a counterexample
+
+A positive counterexample must exhibit more than $11h+1$ distinct length-$h$ words for some $h$ in the two-branch reduction. This holds for both cycles and escaping orbits, and excludes all binary codings of rotations by at most eleven intervals. The global question remains open. [Proof and exact checker](yah056_complexity.md)
+
 ## What was tried, and why each lower tier fails
 
 1. **Tier 0.** Simulation cannot prove a universal claim.
