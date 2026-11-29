@@ -44,6 +44,8 @@ This proves the bound on every incoming suffix. [Distinct-input estimate and log
 
 **What finite tests can distinguish.** For each $k\ge1$ there are arbitrarily large positive integers $y$ with $k$ consecutive rises into $y$ and $k+127$ consecutive falls out of $y$. Indeed, take $y>1$ with $y\equiv1\pmod{4^k}$ and $y\equiv0\pmod{3^{k+127}}$, which is possible by the Chinese remainder theorem. On the incoming side the inverse branch is $T^{-1}(x)=1+3(x-1)/4$ for $x\equiv1\pmod4$. On the outgoing side each fall removes one factor of 3. Thus none of the $k$ positions just before $y$ passes, and all of the first $k$ starting at $y$ pass. The balance strictly increases into $y$ and drops on the next step. These examples meet both pass-frequency inequalities and the incoming height bound through length $k$. Indeed $B=8j$ there, and each incoming step has multiplier at least $7/6>2^{1/8}$ since its input exceeds 1. Making such a height lie on a cycle **through 8** adds an exact arithmetic requirement. In particular, the permutation has the unique history $20\to27\to18\to12\to8$, so any return must enter the final uninterrupted descent at 27. Since $27\equiv3\pmod{24}$, the putative balance maximum must occur earlier in that lap.
 
+The first excursion after 8 has a known starting reset at $2142\to1428$. If the orbit returns, consecutive reset inputs have to cross every intervening scale on their way back to this particular reset. [Return through successive resets](perm_1932_reset_returns.md)
+
 ## Many records from most integer heights
 
 **Theorem.** For $3^m\le y<3^{m+1}$ with $m\ge128$, put $n=m-127$. Outside a set $E$ with
