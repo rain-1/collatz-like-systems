@@ -16,6 +16,34 @@ $$
 $$
 Thus $P_y(j)\ge\lceil8j/125\rceil$ for **every** future prefix. Also $y$ is an odd multiple of 3 and a strict local maximum of the integer heights. Indeed, $I(y)=1$ or the next balance would be $R+8$. The step from its predecessor increased the balance, so the predecessor had $I=0$. If that preceding step were a fall, its score $+5$ followed by the first 127 partial scores of a pass would make the predecessor pass too. So the preceding step was a rise, whose image is odd, and the next is a fall. These are necessary conditions. A later rise from a reset can still beat a record even if all the raw prefix balances from that record are nonpositive.
 
+### The same point is a record in integer height since the last reset
+
+**Theorem.** Suppose the forward balances from 8 are bounded. Keep $r,R,y$ as above and let $\tau<r$ be the last time before $r$ with $H(x_\tau)=0$, allowing negative times. Then $r-\tau\ge 2{,}264{,}964{,}647$. For every $1\le j\le r-\tau$, let $F_-(j)$ and $P_-(j)$ count falls and passes, respectively, in the $j$ steps ending at $y$, and put $B=R-H(x_{r-j})$. Then $B>0$ and
+$$
+ P_-(j)<8j/125,\qquad
+ 200 F_-(j)+B\le83j,\qquad
+ \log_2(y/x_{r-j})>\frac{B}{200}+\frac{j}{112000}.
+$$
+Thus $y$ exceeds every integer height from the last reset up to its arrival, even though those earlier heights can rise and fall. It satisfies $y\equiv9$ or $15\pmod{24}$. At this same $y$ every outgoing prefix has at least $8j/125$ passes.
+
+**Proof.** The last zero before time zero was at $-100$, and every balance between times $-100$ and 0 was at most $800$, since a step adds at most 8. The verified checkpoint gives $R\ge18{,}119{,}717{,}175$. Hence the first occurrence convention gives $B>0$ even on a suffix reaching into negative time. No truncation occurs on the steps from $\tau$ to $r$, since every output balance is positive. Therefore $B=8j-125P_-(j)$, and $r-\tau\ge\lceil R/8\rceil$. The inputs on this segment are distinct. This is immediate on an infinite orbit. On a cycle of period $L$, the zero at $\tau$ repeats at $\tau+L$, so $r-\tau<L$. [Exact checkpoint](perm_1932_pass_renewal.md#a-reverse-check-through-2621440000-positions) · [Balance at time zero](perm_1932_reflected_balance.md#an-exact-identity-with-finite-lookback)
+
+Write $S_i$ for the cumulative raw fall score and $m_i=\min_{i\le k<i+128}S_k$. A sliding minimum increases only at a pass and by at most 5, whence $m_{i+1}-m_i\le5I(x_i)$. Since $y$ passes, $m_r=S_r$. Summing and using $m_{r-j}\le S_{r-j}$ gives $8F_-(j)-3j\le5P_-(j)$. Substituting the identity for $B$ gives the fall bound. In particular, $P_-(2)=0$ and $F_-(2)=0$. Both incoming steps were rises. The inverse branch formulas then give $y\equiv1$ or $7\pmod 8$, while the pass gives $3\mid y$.
+
+For the height bound let $n=r-\tau$. Since $y$ passes, its forward score deficit $D(y)$ is zero. On each suffix the distinct-input estimate (2) of the balance theorem gives
+$$
+ 200\log_2(y/x_{r-j})>B+j/280-376.
+$$
+This proves the claim when $j\ge210560$. With $j=n$, $B=R$ and $x_\tau\ge1$, it also gives $\log_2 y>(R-376)/200>90{,}000{,}000$. For $j<210560$, every input on the suffix exceeds $100{,}000$, since $T(x)\le2x$. Put $\alpha=\log_2(4/3)$. The multiplier formula on this suffix is $\log_2(y/x_{r-j})=\alpha j-F_-(j)+E$. A fall has zero error, and a rise from $x$ has error at least $\log_2(1-1/(4x))\ge-1/((4x-1)\ln2)>-1/100000$. The balance theorem gives $200\alpha-83>1/140$. Thus
+$$
+ \log_2(y/x_{r-j})
+ > B/200 + j(1/28000-1/100000)
+ > B/200 + j/112000.
+$$
+This proves the bound on every incoming suffix. [Distinct-input estimate and logarithm constants](perm_1932_reflected_balance.md#proof-of-finiteness)
+
+**What finite tests can distinguish.** For each $k\ge1$ there are arbitrarily large positive integers $y$ with $k$ consecutive rises into $y$ and $k+127$ consecutive falls out of $y$. Indeed, take $y>1$ with $y\equiv1\pmod{4^k}$ and $y\equiv0\pmod{3^{k+127}}$, which is possible by the Chinese remainder theorem. On the incoming side the inverse branch is $T^{-1}(x)=1+3(x-1)/4$ for $x\equiv1\pmod4$. On the outgoing side each fall removes one factor of 3. Thus none of the $k$ positions just before $y$ passes, and all of the first $k$ starting at $y$ pass. The balance strictly increases into $y$ and drops on the next step. These examples meet both pass-frequency inequalities and the incoming height bound through length $k$. Indeed $B=8j$ there, and each incoming step has multiplier at least $7/6>2^{1/8}$ since its input exceeds 1. Making such a height lie on a cycle **through 8** adds an exact arithmetic requirement. In particular, the permutation has the unique history $20\to27\to18\to12\to8$, so any return must enter the final uninterrupted descent at 27. Since $27\equiv3\pmod{24}$, the putative balance maximum must occur earlier in that lap.
+
 ## Many records from most integer heights
 
 **Theorem.** For $3^m\le y<3^{m+1}$ with $m\ge128$, put $n=m-127$. Outside a set $E$ with

@@ -47,7 +47,52 @@ def check_integer_record():
         scores.append(scores[-1] + (5 if digit == 0 else -3))
     assert scores[-1] <= min(scores[-K:-1])
     assert heights[past+record] == 509484692246492362593
+
+    # At this observed (temporary) record, test the incoming inequalities
+    # on every suffix back to the last reset at time -100.
+    end = past + record
+    reset = past - 100
+    assert heights[reset] == 1428 and flags[end]
+    assert heights[past-4:past+1] == [20, 27, 18, 12, 8]
+    assert heights[end] % 24 in (9, 15)
+    assert heights[end] > max(heights[reset:end])
+    trace = reflected(0, flags[reset:end])
+    assert min(trace[1:]) > 0 and trace[-1] == 5895
+    falls = passing = 0
+    for j in range(1, len(trace)):
+        falls += digits[end-j] == 0
+        passing += flags[end-j]
+        gain = trace[-1] - trace[-1-j]
+        assert gain == 8*j - 125*passing and gain > 0
+        assert 200*falls + gain <= 83*j
     return heights[:past+record+1], digits[:past+record], hs[:record+1]
+
+
+def check_peak_bounds():
+    checkpoint = 425 + 8*2621440000 - 125*22814426
+    assert (checkpoint + 7)//8 == 2264964647
+    assert checkpoint - 376 > 200*90000000
+    assert 210560 == 2*376*280 and 90000000 - 210560 > 17
+    assert 2**17 > 100000
+    assert 3**28000 < 2**44379  # log2(4/3) > 83/200 + 1/28000
+    assert Fraction(1, 28000) - Fraction(1, 100000) > Fraction(1, 112000)
+    assert Fraction(7, 6)**8 > 2 and Fraction(8, 200) + Fraction(1, 112000) < Fraction(1, 8)
+
+    for k in (1, 2, 15, 128, 513):
+        modulus = 4**k
+        threes = 3**(k+K-1)
+        peak = threes * pow(threes, -1, modulus)
+        x = peak
+        for _ in range(k):
+            x = Tinv(x)
+        digits = []
+        for i in range(2*k+K-1):
+            if i == k:
+                assert x == peak
+            digits.append(x % 3)
+            x = T(x)
+        assert digits == [1]*k + [0]*(k+K-1)
+        assert passes(digits) == [False]*k + [True]*k
 
 
 def check_rational(heights, prefix, integer_balances):
@@ -113,6 +158,7 @@ def check_counting_constant():
 
 if __name__ == "__main__":
     check_counting_constant()
+    check_peak_bounds()
     heights, prefix, balances = check_integer_record()
     print("Integer 8: H = 5,895 at step 715, next exceeded at step 778 (H = 5,899).")
     check_rational(heights, prefix, balances)
