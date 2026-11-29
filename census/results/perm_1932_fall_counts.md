@@ -52,6 +52,8 @@ $$
 
 To prove this, repeat any branch word of length $k$ periodically. Write $u$ for its number of zeroes minus $tk$. If $u\le0$ every cyclic shift has $A_{t,k}=0$. If $u>0$, the minimum over the infinite future exists at each position. The increment of this minimum is exactly $A_{t,k}$, since each subsequent full lap adds $u$. The sum over the $k$ rotations is therefore $u$. Averaging over *all words* is invariant under rotation, which proves (2), including words of smaller primitive period.
 
+For $t=3/8$, the integer weight $8A_{t,k}$ also admits an exact decomposition along the orbit. Exactly five block types can push its cumulative sum over the budget of one unit per five raw steps, and these are precisely the blocks on which the integer height decreases on the orbit of 8. [Cluster accounting and the remaining over-budget patterns](perm_1932_weighted_clusters.md)
+
 For $k=\lfloor\log_3 X\rfloor$ and $t$ in a compact subinterval of $(1/3,1)$, (2) implies
 
 $$
