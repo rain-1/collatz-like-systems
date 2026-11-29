@@ -51,6 +51,51 @@ g++ -O3 -std=c++17 census/checks/perm_1932_pass_doublings.cpp -lgmpxx -lgmp -o /
 /tmp/perm8 16
 ```
 
+## A reverse check through 2,621,440,000 positions
+
+A second checker recovered each forward batch from its endpoint using the inverse permutation. On an even integer $2q$ the inverse gives $3q$ and records a fall. On an odd integer $4q+1$ or $4q+3$ it gives $3q+1$ or $3q+2$ and records the corresponding rise. The inverse needs at most $2m$ low bits for $m$ steps. Subtracting a multiple $2^{2m}u$ at the start leaves the inverse digits intact and subtracts $3^m 2^{2m-e}u$ at the end, where $e$ is the number of bits consumed. This permits exact reversal of long batches.
+
+Every reversed batch recovered its original integer and agreed with the forward program on every fall decision. The forward program tested each prefix of each pass window directly. The reverse checker counted passes from the recovered digits using a sliding minimum of cumulative scores. The counts agreed at all 19 doubling checkpoints. The last two are shown below. The forward program includes the 127 additional branch decisions needed to complete the final window. [Forward counter](../checks/perm_1932_pass_doublings.cpp) · [Inverse and sliding-minimum checker](../checks/perm_1932_pass_audit.cpp)
+
+| Positions $N$ | Passing positions $P(N)$ | Cumulative pass rate |
+|---:|---:|---:|
+| 1,310,720,000 | 11,406,098 | 0.87022% |
+| 2,621,440,000 | 22,814,426 | 0.87030% |
+
+For the full range the highest count in any sliding 10,000-position window was 265. The least value of $8h-125p$ over all intervals of length $h\ge10{,}000$ with $p$ passes was 46,875. The maximum prefix rate for $h\ge10{,}000$ was $194/13013$. The inverse check found that every prefix, including those shorter than 10,000, had nonnegative balance. Thus $H$ never reset and its value at time $N$ was $425+8N-125P(N)=18{,}119{,}717{,}175$.
+
+**Verifying the pass-based period bound.** Let $L$ be a hypothetical primitive period through 8 and $F$ the number of falls in a lap. Each rise from $x$ contributes at most $1/(4x-1)$ in absolute natural-log rounding error. The $L$ heights are distinct integers at least 8. Summing the largest possible terms and comparing with the integral of $1/t$ gives
+$$
+\left|F/L-\log_2(4/3)\right|
+\le \frac{\ln(1+4L/27)}{4L\ln 2}
+\le \frac{\log_2 L}{4L}\qquad(L\ge2).
+$$
+The forward check below gives $L>2^{20}$. Since $3^{40000}<2^{63399}$, we have $\log_2(4/3)>83/200+1/40000$, and $20/(4\cdot2^{20})<1/40000$. The error bound decreases for $L\ge2^{20}$, hence $F/L>83/200$. For cumulative scores $S_i$ of $+5$ on a fall and $-3$ on a rise, let $m_i=\min_{i\le j<i+128} S_j$. A positive increment $m_{i+1}-m_i$ requires a pass at $i$ and is at most 5. Its increments sum to $8F-3L$ over a lap. This gives $5P(L)\ge8F-3L$ and $P(L)>8L/125$. With $L>N$ and $P(L)\le P(N)+L-N$, the pass count alone therefore gives
+$$
+ L\ge1+\left\lfloor\frac{125(N-P(N))}{117}\right\rfloor=2{,}776{,}309{,}374.
+$$
+At the former horizon this same proof gives 694,080,015.
+
+**A stronger period bound from the two integer endpoints.** Write $x_j=T^j(8)$, $M=N+127=2{,}621{,}440{,}127$ and $B=150{,}000{,}000$. The exact bit lengths of $x_M$ and $x_{-B}$ were 214,218,670 and 12,737,284. The verifier certifies $x_i>8$ for $1\le i\le M$. A batch of length $h>1$ begins at a height of at least $2^{h+4}$, and $T(z)\ge z/2$. For length one it checks the endpoint explicitly. On the backward arm one inverse step increases bit length by at most one. Adding the length of each batch to its starting bit length gives 13,212,615 as an upper bound on the bit length of **every** $x_{-j}$, $0\le j\le B$. This is less than the bit length of $x_M$. Consequently $L>M+B$, since $M<L\le M+B$ would imply $x_M=x_{-(L-M)}$.
+
+The remaining $t=L-M-B$ steps must take $x_M$ to $x_{-B}$. Each one satisfies $T(z)\ge2z/3$. If the two bit lengths are $a$ and $b$, respectively, then $(3/2)^t\ge x_M/x_{-B}>2^{a-1-b}$. The exact comparison $3^{200}<2^{317}$ gives $\log_2(3/2)<117/200$. Thus
+$$
+ L\ge M+B+1+\left\lfloor\frac{200(a-1-b)}{117}\right\rfloor
+ =\mathbf{3{,}115{,}852{,}751}.
+$$
+This bound uses only permutation arithmetic, the checked orbit pieces and the elementary contraction bound. The forward word has 1,747,578,523 internal changes of its three branch digits. The backward word has 93,749,041, and the two digits at the join differ. All these changes occupy distinct positions of a hypothetical lap. It would contain at least **1,841,327,565 maximal runs of identical branch digits**.
+
+Both older stored integer endpoints at 150 million steps from 8, in opposite directions, were also reproduced exactly. Their bit lengths were 12,262,810 forward and 12,737,284 backward. No probability model enters these period bounds. Their hypotheses permit a later return.
+
+The two full calculations can be reproduced from the repository root.
+
+```sh
+g++ -O3 -std=c++17 census/checks/perm_1932_pass_doublings.cpp -lgmpxx -lgmp -o /tmp/perm8-forward
+g++ -O3 -std=c++17 census/checks/perm_1932_pass_audit.cpp -lgmpxx -lgmp -o /tmp/perm8-audit
+/tmp/perm8-forward 18
+/tmp/perm8-audit 18
+```
+
 ## What integrality buys at a doubling step
 
 A spell of a periodic word is a consecutive interval of branch digits matching a phase of that word. Count a pass as explained by the spell only if its whole 128-step window lies inside it. Thus edge effects are charged to the unexplained count.
