@@ -84,13 +84,22 @@ def check_integer_step(digits):
 
 def check_class_bound():
     states = Counter({0: 1})
-    for _ in range(K):
+    probabilities = [Fraction(1)]
+    for d in range(1, K+1):
         nxt = Counter()
         for score, count in states.items():
             nxt[score + 5] += count
             if score > 3:
                 nxt[score - 3] += 2*count
         states = nxt
+        probabilities.append(Fraction(sum(states.values()), 3**d))
+    p = probabilities[K]
+    length = 10000
+    variance = length*p*(1-p) + 2*p*sum(
+        (length-d)*(probabilities[d]-p) for d in range(1, K)
+    )
+    assert Fraction(8716, 100) < length*p < Fraction(8717, 100)
+    assert 758 < variance < 759
     assert 100*sum(states.values()) < 3**K
     assert Fraction(8, 125) - Fraction(3, 200) > Fraction(3, 64)
 

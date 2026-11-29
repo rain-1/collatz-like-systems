@@ -12,6 +12,45 @@ Arbitrarily long good prefixes would prove escape. In fact the one-lap pass freq
 
 Every prefix length from 10,000 through 320,000 meets the 6.40% cutoff. The highest rate on this interval is $194/13013$, first attained at length 13,013. The computation includes the 127 extra branch digits needed to decide the final window.
 
+### Eleven more doublings
+
+Each row starts with the previously checked prefix and adds the same number of new positions. The last column is the pass rate in the new half alone.
+
+| Prefix length | Total passes | Cumulative rate | Passes in new half | New-half rate |
+|---:|---:|---:|---:|---:|
+| 640,000 | 5,589 | 0.87328% | 2,831 | 0.88469% |
+| 1,280,000 | 11,388 | 0.88969% | 5,799 | 0.90609% |
+| 2,560,000 | 22,865 | 0.89316% | 11,477 | 0.89664% |
+| 5,120,000 | 45,042 | 0.87973% | 22,177 | 0.86629% |
+| 10,240,000 | 90,549 | 0.88427% | 45,507 | 0.88881% |
+| 20,480,000 | 179,817 | 0.87801% | 89,268 | 0.87176% |
+| 40,960,000 | 359,594 | 0.87792% | 179,777 | 0.87782% |
+| 81,920,000 | 714,527 | 0.87223% | 354,933 | 0.86654% |
+| 163,840,000 | 1,424,130 | 0.86922% | 709,603 | 0.86621% |
+| 327,680,000 | 2,847,982 | 0.86914% | 1,423,852 | 0.86905% |
+| 655,360,000 | 5,701,106 | 0.86992% | 2,853,124 | 0.87070% |
+
+**Local variation.** Across the 65,536 disjoint blocks of 10,000 positions, the mean was 86.992 passes and the population standard deviation was 27.501. The minimum, 5th percentile, median, 95th percentile and maximum were 8, 46, 85, 136 and 234, respectively (nearest-rank percentiles). Allowing the window to slide by single positions gave a maximum of 249 passes, first attained in $[75{,}385{,}756,75{,}395{,}756)$ with the initial position numbered zero. Of 5,701,106 passing positions with an observed successor, 1,899,705 were immediately followed by another pass, or 33.322%.
+
+**Every interval of at least 10,000 positions** in the tested range stayed below 6.40%. To check all interval lengths, set $B(j)=8j-125P(j)$. At each endpoint $j$ the checker subtracts $\max_{i\le j-10000}B(i)$ from $B(j)$. The minimum over all such endpoints is 48,875, strictly positive. Among prefixes of length at least 10,000 the highest rate remains $194/13013$, about 1.49082%.
+
+**Arithmetic benchmark.** For uniformly chosen ternary branch words let $p_d$ be the fraction passing the first $d$ prefix tests and put $p=p_{128}$. The [exact residue-word count](perm_1932_fall_counts.md) gives $100p\approx0.87162084$. This is a counting result over all branch words. Equidistribution on the orbit of 8 remains unproved.
+
+The overlapping windows explain why short-block counts fluctuate in this model. For a shift $1\le d<128$, both positions pass exactly when the first $d$ prefixes of the earlier position pass and all 128 prefixes of the later one pass. Positivity at step $d$, followed by positivity measured from that step, ensures positivity through the overlap. The two conditions involve disjoint digits, so their joint probability is $p_d p$. Shifts of at least 128 have disjoint windows. The pass count in $m=10000$ positions therefore has mean $mp\approx87.1621$ and variance
+
+$$
+mp(1-p)+2p\sum_{d=1}^{127}(m-d)(p_d-p)\approx758.3710.
+$$
+
+Its standard deviation is about 27.54 passes. The same calculation gives a conditional probability $p_1=1/3$ that the next position passes given that the current one passes in this model.
+
+**Reproduction.** The [streaming integer checker](../checks/perm_1932_pass_doublings.cpp) emits every fall decision starting at 8 and includes 127 extra digits for the final window. It uses the exact identity $T^h(3^h u+r)=2^{2h-f}u+T^h(r)$, where $f$ is the number of falls from $r$ during the block. Lifting by $3^h u$ preserves the branch at each of the $h$ steps. Recursive subdivision allows the long orbit to be evaluated without writing its heights or branch digits to disk. As a separate check, reversing the batches with the integer inverse map recovered every starting height and fall decision. A sliding-minimum count of the recovered decisions agreed at all 17 checkpoints. The command below reproduces the table and interval statistics from the repository root.
+
+```sh
+g++ -O3 -std=c++17 census/checks/perm_1932_pass_doublings.cpp -lgmpxx -lgmp -o /tmp/perm8
+/tmp/perm8 16
+```
+
 ## What integrality buys at a doubling step
 
 A spell of a periodic word is a consecutive interval of branch digits matching a phase of that word. Count a pass as explained by the spell only if its whole 128-step window lies inside it. Thus edge effects are charged to the unexplained count.
