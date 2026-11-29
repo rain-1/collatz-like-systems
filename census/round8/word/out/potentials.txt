@@ -1,0 +1,9 @@
+[fwd] drift mu = 0.081704; P1 = log2 x_j - mu j: min -2472.6 at j=2697733, max 203.7 at j=544748, final -1703.3; final/sqrt(N) = -0.602
+[fwd] empirical growth (log2 x_N - 3)/N = 0.081491 bits/step
+[fwd] cut points (x_c below every later value up to N): 1890065; first ten [np.int64(0), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(17), np.int64(18)]; largest gap 579; mean gap 4.23
+[fwd] largest drawdown log2(max_{i<=j} x_i / x_j) = 17.8 bits at j=5403566
+[fwd] distinct kernels (lower bound): 1000 rises: K >= 999; 10000 rises: K >= 9999; 100000 rises: K >= 99999; 1000000 rises: K >= 999999; 5331627 rises: K >= 5331626  (necessary rate for escape: (2/3 - alpha) = 0.2516 per step)
+[bwd] drift mu = 0.084963; P1 = log2 x_j - mu j: min -1247.5 at j=7783177, max 1032.0 at j=2958832, final -1134.0; final/sqrt(N) = -0.401
+[bwd] empirical growth (log2 x_N - 3)/N = 0.084820 bits/step
+[bwd] cut points (x_c below every later value up to N): 1677722; first ten [np.int64(0), np.int64(1), np.int64(2), np.int64(4), np.int64(5), np.int64(12), np.int64(13), np.int64(14), np.int64(15), np.int64(24)]; largest gap 614; mean gap 4.77
+[bwd] largest drawdown log2(max_{i<=j} x_i / x_j) = 18.6 bits at j=281775

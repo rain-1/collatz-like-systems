@@ -1,0 +1,12 @@
+82 dir -1 final bits 169485
+64 dir -1 final bits 168852
+40 dir -1 final bits 169248
+14 dir -1 final bits 169389
+8 dir -1 final bits 170054
+80 dir -1 final bits 169707
+40 dir 1 final bits 163050
+8 dir 1 final bits 161412
+80 dir 1 final bits 164080
+82 dir 1 final bits 164160
+64 dir 1 final bits 162194
+14 dir 1 final bits 163374

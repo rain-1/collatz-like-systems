@@ -1,0 +1,5 @@
+log2 3 bracketed by convergents with denominators 137528045312, 753110839881; width 2.28e-25
+log2 X_f = 651930.030019, log2 X_b = 678565.990652
+first M not excluded (float re-derivation): 2749325; number of M <= 2749420 not excluded: 86
+smallest dist(D(M),Z) over M < first: 1.6522e-08 (at M = 336290)
+agrees with closure.py: True

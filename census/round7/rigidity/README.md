@@ -141,7 +141,10 @@ The referee found no mathematical error. Its labelling corrections, which overri
 wording in this folder:
 
 * The Main Theorem and Corollary 1 are **proved modulo Konieczny's Theorem B (arXiv:2209.09588),
-  which is an arXiv preprint for which no journal version was located**. Its statement was
+  which is an arXiv preprint for which no journal version was located** [corrected 3 Dec 2026:
+  the theorem is published, J. Konieczny, Acta Arithmetica 211 (2023) 323-343; see
+  `../../round9/literature/rigidity.md`. The journal text itself was not accessible to the check;
+  the statement was verified against the arXiv version]. Its statement was
   checked against the source; its proof was not checked by anyone here.
 * perm_b is a conjugate of G (B = tau^{-1} G tau), so "no automatic separator for seed 7 of
   perm_b" is the same statement as for seed 8 of G, not an additional result.

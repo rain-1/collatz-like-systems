@@ -1,0 +1,6 @@
+X 1000 H 3000 realminima 50 (0.050000) cocycleW_H 50 (0.050000) differ 0 last_diff 0
+X 10000 H 3000 realminima 511 (0.051100) cocycleW_H 511 (0.051100) differ 0 last_diff 0
+X 100000 H 3000 realminima 4995 (0.049950) cocycleW_H 4995 (0.049950) differ 0 last_diff 0
+X 1000000 H 3000 realminima 49957 (0.049957) cocycleW_H 49957 (0.049957) differ 0 last_diff 0
+X 10000000 H 3000 realminima 497646 (0.049765) cocycleW_H 497646 (0.049765) differ 0 last_diff 0
+first differing n:

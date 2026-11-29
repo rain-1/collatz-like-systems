@@ -1,0 +1,815 @@
+D=1 CYCLE min=2 period=2
+D=1 CYCLE min=4 period=5
+D=1 CYCLE min=44 period=12
+D=1 unresolved=28
+D=5 CYCLE min=10 period=2
+D=5 CYCLE min=14 period=3
+D=5 CYCLE min=16 period=34
+D=5 CYCLE min=20 period=5
+D=5 CYCLE min=220 period=12
+D=5 unresolved=122
+D=7 CYCLE min=14 period=2
+D=7 CYCLE min=28 period=5
+D=7 CYCLE min=142 period=94
+D=7 CYCLE min=308 period=12
+D=7 unresolved=178
+D=11 CYCLE min=16 period=42
+D=11 CYCLE min=22 period=2
+D=11 CYCLE min=44 period=5
+D=11 CYCLE min=484 period=12
+D=11 unresolved=265
+D=13 CYCLE min=20 period=5
+D=13 CYCLE min=22 period=15
+D=13 CYCLE min=26 period=2
+D=13 CYCLE min=38 period=5
+D=13 CYCLE min=40 period=10
+D=13 CYCLE min=52 period=5
+D=13 CYCLE min=58 period=5
+D=13 CYCLE min=70 period=5
+D=13 CYCLE min=76 period=5
+D=13 CYCLE min=148 period=5
+D=13 CYCLE min=166 period=5
+D=13 CYCLE min=572 period=12
+D=13 unresolved=312
+D=17 CYCLE min=28 period=4
+D=17 CYCLE min=34 period=2
+D=17 CYCLE min=68 period=5
+D=17 CYCLE min=748 period=12
+D=17 unresolved=403
+D=19 CYCLE min=38 period=2
+D=19 CYCLE min=76 period=5
+D=19 CYCLE min=374 period=41
+D=19 CYCLE min=836 period=12
+D=19 unresolved=461
+D=23 CYCLE min=40 period=12
+D=23 CYCLE min=46 period=2
+D=23 CYCLE min=68 period=12
+D=23 CYCLE min=92 period=5
+D=23 CYCLE min=178 period=12
+D=23 CYCLE min=254 period=12
+D=23 CYCLE min=284 period=12
+D=23 CYCLE min=302 period=12
+D=23 CYCLE min=436 period=12
+D=23 CYCLE min=484 period=12
+D=23 CYCLE min=596 period=12
+D=23 CYCLE min=664 period=12
+D=23 CYCLE min=686 period=12
+D=23 CYCLE min=868 period=12
+D=23 CYCLE min=1012 period=12
+D=23 CYCLE min=1084 period=12
+D=23 CYCLE min=1102 period=12
+D=23 CYCLE min=1246 period=24
+D=23 CYCLE min=1588 period=12
+D=23 unresolved=568
+D=25 CYCLE min=50 period=2
+D=25 CYCLE min=70 period=3
+D=25 CYCLE min=80 period=34
+D=25 CYCLE min=100 period=5
+D=25 CYCLE min=434 period=48
+D=25 CYCLE min=1100 period=12
+D=25 unresolved=575
+D=29 CYCLE min=58 period=2
+D=29 CYCLE min=116 period=5
+D=29 CYCLE min=278 period=41
+D=29 CYCLE min=280 period=41
+D=29 CYCLE min=1276 period=12
+D=29 unresolved=680
+D=31 CYCLE min=62 period=2
+D=31 CYCLE min=124 period=5
+D=31 CYCLE min=1364 period=12
+D=31 unresolved=696
+D=35 CYCLE min=70 period=2
+D=35 CYCLE min=98 period=3
+D=35 CYCLE min=112 period=34
+D=35 CYCLE min=118 period=14
+D=35 CYCLE min=140 period=5
+D=35 CYCLE min=148 period=14
+D=35 CYCLE min=710 period=94
+D=35 CYCLE min=1540 period=12
+D=35 unresolved=858
+D=37 CYCLE min=74 period=2
+D=37 CYCLE min=148 period=5
+D=37 CYCLE min=1628 period=12
+D=37 unresolved=868
+D=41 CYCLE min=82 period=2
+D=41 CYCLE min=164 period=5
+D=41 CYCLE min=1804 period=12
+D=41 unresolved=951
+D=43 CYCLE min=68 period=81
+D=43 CYCLE min=86 period=2
+D=43 CYCLE min=172 period=5
+D=43 CYCLE min=1892 period=12
+D=43 unresolved=1022
+D=47 CYCLE min=74 period=4
+D=47 CYCLE min=94 period=2
+D=47 CYCLE min=98 period=33
+D=47 CYCLE min=188 period=5
+D=47 CYCLE min=2068 period=12
+D=47 unresolved=1144
+D=49 CYCLE min=98 period=2
+D=49 CYCLE min=196 period=5
+D=49 CYCLE min=994 period=94
+D=49 CYCLE min=2156 period=12
+D=49 unresolved=1172
+D=53 CYCLE min=106 period=2
+D=53 CYCLE min=212 period=5
+D=53 CYCLE min=224 period=27
+D=53 CYCLE min=2332 period=12
+D=53 unresolved=1271
+D=55 CYCLE min=80 period=42
+D=55 CYCLE min=104 period=28
+D=55 CYCLE min=110 period=2
+D=55 CYCLE min=152 period=14
+D=55 CYCLE min=154 period=3
+D=55 CYCLE min=176 period=34
+D=55 CYCLE min=212 period=14
+D=55 CYCLE min=220 period=5
+D=55 CYCLE min=2420 period=12
+D=55 unresolved=1315
+D=59 CYCLE min=74 period=6
+D=59 CYCLE min=82 period=6
+D=59 CYCLE min=118 period=2
+D=59 CYCLE min=140 period=6
+D=59 CYCLE min=236 period=5
+D=59 CYCLE min=2596 period=12
+D=59 unresolved=1421
+D=61 CYCLE min=122 period=2
+D=61 CYCLE min=244 period=5
+D=61 CYCLE min=2684 period=12
+D=61 unresolved=1407
+D=65 CYCLE min=100 period=5
+D=65 CYCLE min=110 period=15
+D=65 CYCLE min=116 period=20
+D=65 CYCLE min=130 period=2
+D=65 CYCLE min=182 period=3
+D=65 CYCLE min=190 period=5
+D=65 CYCLE min=200 period=10
+D=65 CYCLE min=208 period=34
+D=65 CYCLE min=260 period=5
+D=65 CYCLE min=290 period=5
+D=65 CYCLE min=308 period=20
+D=65 CYCLE min=350 period=5
+D=65 CYCLE min=380 period=5
+D=65 CYCLE min=740 period=5
+D=65 CYCLE min=830 period=5
+D=65 CYCLE min=2860 period=12
+D=65 unresolved=1562
+D=67 CYCLE min=134 period=2
+D=67 CYCLE min=268 period=5
+D=67 CYCLE min=2948 period=12
+D=67 unresolved=1554
+D=71 CYCLE min=130 period=34
+D=71 CYCLE min=140 period=17
+D=71 CYCLE min=142 period=2
+D=71 CYCLE min=226 period=17
+D=71 CYCLE min=238 period=34
+D=71 CYCLE min=284 period=5
+D=71 CYCLE min=370 period=17
+D=71 CYCLE min=692 period=17
+D=71 CYCLE min=1106 period=17
+D=71 CYCLE min=1196 period=17
+D=71 CYCLE min=1580 period=17
+D=71 CYCLE min=3124 period=12
+D=71 unresolved=1611
+D=73 CYCLE min=146 period=2
+D=73 CYCLE min=292 period=5
+D=73 CYCLE min=3212 period=12
+D=73 unresolved=1656
+D=77 CYCLE min=92 period=14
+D=77 CYCLE min=112 period=42
+D=77 CYCLE min=154 period=2
+D=77 CYCLE min=202 period=14
+D=77 CYCLE min=308 period=5
+D=77 CYCLE min=1562 period=94
+D=77 CYCLE min=3388 period=12
+D=77 unresolved=1791
+D=79 CYCLE min=82 period=88
+D=79 CYCLE min=158 period=2
+D=79 CYCLE min=316 period=5
+D=79 CYCLE min=3476 period=12
+D=79 unresolved=1882
+D=83 CYCLE min=98 period=7
+D=83 CYCLE min=166 period=2
+D=83 CYCLE min=332 period=5
+D=83 CYCLE min=3652 period=12
+D=83 unresolved=1947
+D=85 CYCLE min=104 period=8
+D=85 CYCLE min=140 period=4
+D=85 CYCLE min=170 period=2
+D=85 CYCLE min=238 period=3
+D=85 CYCLE min=272 period=34
+D=85 CYCLE min=340 period=5
+D=85 CYCLE min=3740 period=12
+D=85 unresolved=2006
+D=89 CYCLE min=178 period=2
+D=89 CYCLE min=356 period=5
+D=89 CYCLE min=3916 period=12
+D=89 unresolved=2067
+D=91 CYCLE min=140 period=5
+D=91 CYCLE min=154 period=15
+D=91 CYCLE min=182 period=2
+D=91 CYCLE min=266 period=5
+D=91 CYCLE min=280 period=10
+D=91 CYCLE min=364 period=5
+D=91 CYCLE min=406 period=5
+D=91 CYCLE min=490 period=5
+D=91 CYCLE min=532 period=5
+D=91 CYCLE min=1036 period=5
+D=91 CYCLE min=1162 period=5
+D=91 CYCLE min=1846 period=94
+D=91 CYCLE min=4004 period=12
+D=91 unresolved=2111
+D=95 CYCLE min=112 period=11
+D=95 CYCLE min=190 period=2
+D=95 CYCLE min=238 period=11
+D=95 CYCLE min=266 period=3
+D=95 CYCLE min=304 period=34
+D=95 CYCLE min=380 period=5
+D=95 CYCLE min=1870 period=41
+D=95 CYCLE min=4180 period=12
+D=95 unresolved=2233
+D=97 CYCLE min=194 period=2
+D=97 CYCLE min=200 period=11
+D=97 CYCLE min=388 period=5
+D=97 CYCLE min=4268 period=12
+D=97 unresolved=2330
+D=101 CYCLE min=202 period=2
+D=101 CYCLE min=404 period=5
+D=101 CYCLE min=664 period=89
+D=101 CYCLE min=4444 period=12
+D=101 unresolved=2431
+D=103 CYCLE min=206 period=2
+D=103 CYCLE min=412 period=5
+D=103 CYCLE min=4532 period=12
+D=103 unresolved=2324
+D=107 CYCLE min=214 period=2
+D=107 CYCLE min=428 period=5
+D=107 CYCLE min=4708 period=12
+D=107 unresolved=2487
+D=109 CYCLE min=218 period=2
+D=109 CYCLE min=256 period=48
+D=109 CYCLE min=436 period=5
+D=109 CYCLE min=896 period=48
+D=109 CYCLE min=4796 period=12
+D=109 unresolved=2598
+D=113 CYCLE min=226 period=2
+D=113 CYCLE min=452 period=5
+D=113 CYCLE min=4972 period=12
+D=113 unresolved=2646
+D=115 CYCLE min=124 period=38
+D=115 CYCLE min=200 period=12
+D=115 CYCLE min=230 period=2
+D=115 CYCLE min=322 period=3
+D=115 CYCLE min=340 period=12
+D=115 CYCLE min=368 period=34
+D=115 CYCLE min=460 period=5
+D=115 CYCLE min=764 period=48
+D=115 CYCLE min=890 period=12
+D=115 CYCLE min=1036 period=48
+D=115 CYCLE min=1270 period=12
+D=115 CYCLE min=1420 period=12
+D=115 CYCLE min=1510 period=12
+D=115 CYCLE min=2180 period=12
+D=115 CYCLE min=2420 period=12
+D=115 CYCLE min=2980 period=12
+D=115 CYCLE min=3320 period=12
+D=115 CYCLE min=3430 period=12
+D=115 CYCLE min=4340 period=12
+D=115 CYCLE min=5060 period=12
+D=115 CYCLE min=5420 period=12
+D=115 CYCLE min=5510 period=12
+D=115 CYCLE min=6230 period=24
+D=115 CYCLE min=7940 period=12
+D=115 unresolved=2684
+D=119 CYCLE min=196 period=4
+D=119 CYCLE min=238 period=2
+D=119 CYCLE min=476 period=5
+D=119 CYCLE min=2414 period=94
+D=119 CYCLE min=5236 period=12
+D=119 unresolved=2818
+D=121 CYCLE min=140 period=14
+D=121 CYCLE min=176 period=42
+D=121 CYCLE min=242 period=2
+D=121 CYCLE min=290 period=14
+D=121 CYCLE min=304 period=14
+D=121 CYCLE min=322 period=14
+D=121 CYCLE min=484 period=5
+D=121 CYCLE min=608 period=14
+D=121 CYCLE min=626 period=14
+D=121 CYCLE min=812 period=14
+D=121 CYCLE min=5324 period=12
+D=121 unresolved=2852
+D=125 CYCLE min=250 period=2
+D=125 CYCLE min=350 period=3
+D=125 CYCLE min=400 period=34
+D=125 CYCLE min=500 period=5
+D=125 CYCLE min=2170 period=48
+D=125 CYCLE min=5500 period=12
+D=125 unresolved=2941
+D=127 CYCLE min=254 period=2
+D=127 CYCLE min=508 period=5
+D=127 CYCLE min=5588 period=12
+D=127 unresolved=2939
+D=131 CYCLE min=202 period=72
+D=131 CYCLE min=262 period=2
+D=131 CYCLE min=328 period=72
+D=131 CYCLE min=364 period=24
+D=131 CYCLE min=524 period=5
+D=131 CYCLE min=632 period=24
+D=131 CYCLE min=1040 period=24
+D=131 CYCLE min=1480 period=24
+D=131 CYCLE min=2128 period=24
+D=131 CYCLE min=3082 period=24
+D=131 CYCLE min=3260 period=24
+D=131 CYCLE min=3334 period=24
+D=131 CYCLE min=3512 period=24
+D=131 CYCLE min=4000 period=24
+D=131 CYCLE min=4720 period=24
+D=131 CYCLE min=5494 period=24
+D=131 CYCLE min=5764 period=12
+D=131 unresolved=3021
+D=133 CYCLE min=266 period=2
+D=133 CYCLE min=532 period=5
+D=133 CYCLE min=2618 period=41
+D=133 CYCLE min=2698 period=94
+D=133 CYCLE min=5852 period=12
+D=133 unresolved=3174
+D=137 CYCLE min=274 period=2
+D=137 CYCLE min=542 period=18
+D=137 CYCLE min=548 period=5
+D=137 CYCLE min=6028 period=12
+D=137 unresolved=3273
+D=139 CYCLE min=140 period=7
+D=139 CYCLE min=164 period=7
+D=139 CYCLE min=170 period=7
+D=139 CYCLE min=200 period=7
+D=139 CYCLE min=236 period=7
+D=139 CYCLE min=278 period=2
+D=139 CYCLE min=284 period=7
+D=139 CYCLE min=320 period=14
+D=139 CYCLE min=326 period=7
+D=139 CYCLE min=356 period=28
+D=139 CYCLE min=376 period=7
+D=139 CYCLE min=392 period=7
+D=139 CYCLE min=484 period=7
+D=139 CYCLE min=536 period=14
+D=139 CYCLE min=556 period=5
+D=139 CYCLE min=628 period=7
+D=139 CYCLE min=632 period=7
+D=139 CYCLE min=646 period=7
+D=139 CYCLE min=662 period=14
+D=139 CYCLE min=698 period=7
+D=139 CYCLE min=740 period=7
+D=139 CYCLE min=788 period=7
+D=139 CYCLE min=790 period=7
+D=139 CYCLE min=824 period=7
+D=139 CYCLE min=842 period=7
+D=139 CYCLE min=860 period=7
+D=139 CYCLE min=884 period=7
+D=139 CYCLE min=902 period=7
+D=139 CYCLE min=932 period=7
+D=139 CYCLE min=950 period=7
+D=139 CYCLE min=968 period=7
+D=139 CYCLE min=1004 period=7
+D=139 CYCLE min=1046 period=7
+D=139 CYCLE min=1094 period=7
+D=139 CYCLE min=1400 period=7
+D=139 CYCLE min=1508 period=7
+D=139 CYCLE min=1652 period=7
+D=139 CYCLE min=1670 period=7
+D=139 CYCLE min=1814 period=7
+D=139 CYCLE min=6116 period=12
+D=139 unresolved=3242
+D=143 CYCLE min=208 period=42
+D=143 CYCLE min=220 period=5
+D=143 CYCLE min=242 period=15
+D=143 CYCLE min=286 period=2
+D=143 CYCLE min=418 period=5
+D=143 CYCLE min=440 period=10
+D=143 CYCLE min=572 period=5
+D=143 CYCLE min=638 period=5
+D=143 CYCLE min=770 period=5
+D=143 CYCLE min=836 period=5
+D=143 CYCLE min=1628 period=5
+D=143 CYCLE min=1826 period=5
+D=143 CYCLE min=6292 period=12
+D=143 unresolved=3442
+D=145 CYCLE min=206 period=82
+D=145 CYCLE min=236 period=8
+D=145 CYCLE min=290 period=2
+D=145 CYCLE min=406 period=3
+D=145 CYCLE min=464 period=34
+D=145 CYCLE min=580 period=5
+D=145 CYCLE min=1234 period=82
+D=145 CYCLE min=1390 period=41
+D=145 CYCLE min=1400 period=41
+D=145 CYCLE min=6380 period=12
+D=145 unresolved=3397
+D=149 CYCLE min=298 period=2
+D=149 CYCLE min=596 period=5
+D=149 CYCLE min=6556 period=12
+D=149 unresolved=3421
+D=151 CYCLE min=302 period=2
+D=151 CYCLE min=604 period=5
+D=151 CYCLE min=632 period=70
+D=151 CYCLE min=1486 period=70
+D=151 CYCLE min=6644 period=12
+D=151 unresolved=3626
+D=155 CYCLE min=310 period=2
+D=155 CYCLE min=434 period=3
+D=155 CYCLE min=496 period=34
+D=155 CYCLE min=620 period=5
+D=155 CYCLE min=6820 period=12
+D=155 unresolved=3624
+D=157 CYCLE min=314 period=2
+D=157 CYCLE min=628 period=5
+D=157 CYCLE min=6908 period=12
+D=157 unresolved=3730
+D=161 CYCLE min=280 period=12
+D=161 CYCLE min=296 period=36
+D=161 CYCLE min=322 period=2
+D=161 CYCLE min=476 period=12
+D=161 CYCLE min=590 period=36
+D=161 CYCLE min=644 period=5
+D=161 CYCLE min=1246 period=12
+D=161 CYCLE min=1778 period=12
+D=161 CYCLE min=1804 period=36
+D=161 CYCLE min=1988 period=12
+D=161 CYCLE min=2114 period=12
+D=161 CYCLE min=3052 period=12
+D=161 CYCLE min=3266 period=94
+D=161 CYCLE min=3388 period=12
+D=161 CYCLE min=4072 period=36
+D=161 CYCLE min=4172 period=12
+D=161 CYCLE min=4648 period=12
+D=161 CYCLE min=4802 period=12
+D=161 CYCLE min=6076 period=12
+D=161 CYCLE min=7084 period=12
+D=161 CYCLE min=7588 period=12
+D=161 CYCLE min=7714 period=12
+D=161 CYCLE min=8722 period=24
+D=161 CYCLE min=11116 period=12
+D=161 unresolved=3899
+D=163 CYCLE min=326 period=2
+D=163 CYCLE min=652 period=5
+D=163 CYCLE min=698 period=44
+D=163 CYCLE min=7172 period=12
+D=163 unresolved=3842
+D=167 CYCLE min=334 period=2
+D=167 CYCLE min=668 period=5
+D=167 CYCLE min=7348 period=12
+D=167 unresolved=3937
+D=169 CYCLE min=260 period=5
+D=169 CYCLE min=286 period=15
+D=169 CYCLE min=338 period=2
+D=169 CYCLE min=494 period=5
+D=169 CYCLE min=520 period=10
+D=169 CYCLE min=676 period=5
+D=169 CYCLE min=754 period=5
+D=169 CYCLE min=910 period=5
+D=169 CYCLE min=988 period=5
+D=169 CYCLE min=1924 period=5
+D=169 CYCLE min=2158 period=5
+D=169 CYCLE min=7436 period=12
+D=169 unresolved=4002
+D=173 CYCLE min=346 period=2
+D=173 CYCLE min=692 period=5
+D=173 CYCLE min=7612 period=12
+D=173 unresolved=4056
+D=175 CYCLE min=350 period=2
+D=175 CYCLE min=490 period=3
+D=175 CYCLE min=560 period=34
+D=175 CYCLE min=590 period=14
+D=175 CYCLE min=700 period=5
+D=175 CYCLE min=740 period=14
+D=175 CYCLE min=3038 period=48
+D=175 CYCLE min=3550 period=94
+D=175 CYCLE min=7700 period=12
+D=175 unresolved=4082
+D=179 CYCLE min=358 period=2
+D=179 CYCLE min=716 period=5
+D=179 CYCLE min=7876 period=12
+D=179 unresolved=4133
+D=181 CYCLE min=320 period=43
+D=181 CYCLE min=362 period=2
+D=181 CYCLE min=724 period=5
+D=181 CYCLE min=7964 period=12
+D=181 unresolved=4200
+D=185 CYCLE min=256 period=28
+D=185 CYCLE min=370 period=2
+D=185 CYCLE min=518 period=3
+D=185 CYCLE min=592 period=34
+D=185 CYCLE min=740 period=5
+D=185 CYCLE min=8140 period=12
+D=185 unresolved=4368
+D=187 CYCLE min=272 period=42
+D=187 CYCLE min=308 period=4
+D=187 CYCLE min=374 period=2
+D=187 CYCLE min=748 period=5
+D=187 CYCLE min=8228 period=12
+D=187 unresolved=4436
+D=191 CYCLE min=236 period=50
+D=191 CYCLE min=332 period=25
+D=191 CYCLE min=382 period=2
+D=191 CYCLE min=764 period=5
+D=191 CYCLE min=8404 period=12
+D=191 unresolved=4571
+D=193 CYCLE min=386 period=2
+D=193 CYCLE min=524 period=19
+D=193 CYCLE min=590 period=19
+D=193 CYCLE min=772 period=5
+D=193 CYCLE min=808 period=19
+D=193 CYCLE min=932 period=19
+D=193 CYCLE min=1064 period=19
+D=193 CYCLE min=1240 period=19
+D=193 CYCLE min=1348 period=19
+D=193 CYCLE min=1364 period=19
+D=193 CYCLE min=1832 period=19
+D=193 CYCLE min=2408 period=19
+D=193 CYCLE min=3056 period=19
+D=193 CYCLE min=8492 period=12
+D=193 unresolved=4502
+D=197 CYCLE min=394 period=2
+D=197 CYCLE min=788 period=5
+D=197 CYCLE min=8668 period=12
+D=197 unresolved=4619
+D=199 CYCLE min=398 period=2
+D=199 CYCLE min=796 period=5
+D=199 CYCLE min=8756 period=12
+D=199 unresolved=4581
+D=203 CYCLE min=406 period=2
+D=203 CYCLE min=812 period=5
+D=203 CYCLE min=1946 period=41
+D=203 CYCLE min=1960 period=41
+D=203 CYCLE min=4118 period=94
+D=203 CYCLE min=8932 period=12
+D=203 unresolved=4744
+D=205 CYCLE min=410 period=2
+D=205 CYCLE min=574 period=3
+D=205 CYCLE min=656 period=34
+D=205 CYCLE min=820 period=5
+D=205 CYCLE min=9020 period=12
+D=205 unresolved=4781
+D=209 CYCLE min=304 period=42
+D=209 CYCLE min=418 period=2
+D=209 CYCLE min=836 period=5
+D=209 CYCLE min=4114 period=41
+D=209 CYCLE min=9196 period=12
+D=209 unresolved=4921
+D=211 CYCLE min=422 period=2
+D=211 CYCLE min=844 period=5
+D=211 CYCLE min=9284 period=12
+D=211 unresolved=4887
+D=215 CYCLE min=340 period=81
+D=215 CYCLE min=430 period=2
+D=215 CYCLE min=602 period=3
+D=215 CYCLE min=688 period=34
+D=215 CYCLE min=860 period=5
+D=215 CYCLE min=9460 period=12
+D=215 unresolved=5078
+D=217 CYCLE min=296 period=6
+D=217 CYCLE min=332 period=6
+D=217 CYCLE min=380 period=6
+D=217 CYCLE min=434 period=2
+D=217 CYCLE min=868 period=5
+D=217 CYCLE min=4402 period=94
+D=217 CYCLE min=9548 period=12
+D=217 unresolved=5039
+D=221 CYCLE min=340 period=5
+D=221 CYCLE min=364 period=4
+D=221 CYCLE min=374 period=15
+D=221 CYCLE min=442 period=2
+D=221 CYCLE min=646 period=5
+D=221 CYCLE min=680 period=10
+D=221 CYCLE min=884 period=5
+D=221 CYCLE min=986 period=5
+D=221 CYCLE min=1190 period=5
+D=221 CYCLE min=1292 period=5
+D=221 CYCLE min=2516 period=5
+D=221 CYCLE min=2822 period=5
+D=221 CYCLE min=9724 period=12
+D=221 unresolved=5147
+D=223 CYCLE min=446 period=2
+D=223 CYCLE min=892 period=5
+D=223 CYCLE min=9812 period=12
+D=223 unresolved=5249
+D=227 CYCLE min=454 period=2
+D=227 CYCLE min=908 period=5
+D=227 CYCLE min=9988 period=12
+D=227 unresolved=5300
+D=229 CYCLE min=458 period=2
+D=229 CYCLE min=916 period=5
+D=229 CYCLE min=10076 period=12
+D=229 unresolved=5257
+D=233 CYCLE min=284 period=8
+D=233 CYCLE min=302 period=8
+D=233 CYCLE min=332 period=8
+D=233 CYCLE min=466 period=2
+D=233 CYCLE min=494 period=16
+D=233 CYCLE min=500 period=8
+D=233 CYCLE min=644 period=8
+D=233 CYCLE min=692 period=8
+D=233 CYCLE min=782 period=8
+D=233 CYCLE min=932 period=5
+D=233 CYCLE min=1070 period=8
+D=233 CYCLE min=10252 period=12
+D=233 unresolved=5501
+D=235 CYCLE min=370 period=4
+D=235 CYCLE min=392 period=74
+D=235 CYCLE min=470 period=2
+D=235 CYCLE min=490 period=33
+D=235 CYCLE min=658 period=3
+D=235 CYCLE min=752 period=34
+D=235 CYCLE min=940 period=5
+D=235 CYCLE min=964 period=37
+D=235 CYCLE min=10340 period=12
+D=235 unresolved=5559
+D=239 CYCLE min=478 period=2
+D=239 CYCLE min=956 period=5
+D=239 CYCLE min=10516 period=12
+D=239 unresolved=5617
+D=241 CYCLE min=380 period=35
+D=241 CYCLE min=428 period=35
+D=241 CYCLE min=482 period=2
+D=241 CYCLE min=964 period=5
+D=241 CYCLE min=2168 period=260
+D=241 CYCLE min=10604 period=12
+D=241 unresolved=5780
+D=245 CYCLE min=490 period=2
+D=245 CYCLE min=686 period=3
+D=245 CYCLE min=784 period=34
+D=245 CYCLE min=826 period=14
+D=245 CYCLE min=980 period=5
+D=245 CYCLE min=1036 period=14
+D=245 CYCLE min=4970 period=94
+D=245 CYCLE min=10780 period=12
+D=245 unresolved=5819
+D=247 CYCLE min=380 period=5
+D=247 CYCLE min=418 period=15
+D=247 CYCLE min=494 period=2
+D=247 CYCLE min=574 period=30
+D=247 CYCLE min=722 period=5
+D=247 CYCLE min=760 period=10
+D=247 CYCLE min=988 period=5
+D=247 CYCLE min=1102 period=5
+D=247 CYCLE min=1330 period=5
+D=247 CYCLE min=1444 period=5
+D=247 CYCLE min=2812 period=5
+D=247 CYCLE min=3154 period=5
+D=247 CYCLE min=4862 period=41
+D=247 CYCLE min=10868 period=12
+D=247 unresolved=5852
+D=251 CYCLE min=502 period=2
+D=251 CYCLE min=1004 period=5
+D=251 CYCLE min=11044 period=12
+D=251 unresolved=5905
+D=253 CYCLE min=368 period=42
+D=253 CYCLE min=440 period=12
+D=253 CYCLE min=452 period=17
+D=253 CYCLE min=506 period=2
+D=253 CYCLE min=748 period=12
+D=253 CYCLE min=1012 period=5
+D=253 CYCLE min=1958 period=12
+D=253 CYCLE min=2794 period=12
+D=253 CYCLE min=3124 period=12
+D=253 CYCLE min=3322 period=12
+D=253 CYCLE min=4796 period=12
+D=253 CYCLE min=5324 period=12
+D=253 CYCLE min=6556 period=12
+D=253 CYCLE min=7304 period=12
+D=253 CYCLE min=7546 period=12
+D=253 CYCLE min=9548 period=12
+D=253 CYCLE min=11132 period=12
+D=253 CYCLE min=11924 period=12
+D=253 CYCLE min=12122 period=12
+D=253 CYCLE min=13706 period=24
+D=253 CYCLE min=17468 period=12
+D=253 unresolved=5956
+D=257 CYCLE min=514 period=2
+D=257 CYCLE min=1028 period=5
+D=257 CYCLE min=11308 period=12
+D=257 unresolved=6013
+D=259 CYCLE min=272 period=28
+D=259 CYCLE min=416 period=56
+D=259 CYCLE min=518 period=2
+D=259 CYCLE min=1036 period=5
+D=259 CYCLE min=5254 period=94
+D=259 CYCLE min=11396 period=12
+D=259 unresolved=6145
+D=263 CYCLE min=526 period=2
+D=263 CYCLE min=1052 period=5
+D=263 CYCLE min=11572 period=12
+D=263 unresolved=6234
+D=265 CYCLE min=530 period=2
+D=265 CYCLE min=742 period=3
+D=265 CYCLE min=848 period=34
+D=265 CYCLE min=1060 period=5
+D=265 CYCLE min=1120 period=27
+D=265 CYCLE min=11660 period=12
+D=265 unresolved=6211
+D=269 CYCLE min=350 period=5
+D=269 CYCLE min=538 period=2
+D=269 CYCLE min=1076 period=5
+D=269 CYCLE min=11836 period=12
+D=269 unresolved=6256
+D=271 CYCLE min=352 period=22
+D=271 CYCLE min=542 period=2
+D=271 CYCLE min=1084 period=5
+D=271 CYCLE min=11924 period=12
+D=271 unresolved=6517
+D=275 CYCLE min=400 period=42
+D=275 CYCLE min=520 period=28
+D=275 CYCLE min=550 period=2
+D=275 CYCLE min=760 period=14
+D=275 CYCLE min=770 period=3
+D=275 CYCLE min=880 period=34
+D=275 CYCLE min=1060 period=14
+D=275 CYCLE min=1100 period=5
+D=275 CYCLE min=4774 period=48
+D=275 CYCLE min=12100 period=12
+D=275 unresolved=6542
+D=277 CYCLE min=554 period=2
+D=277 CYCLE min=892 period=81
+D=277 CYCLE min=1108 period=5
+D=277 CYCLE min=12188 period=12
+D=277 unresolved=6471
+D=281 CYCLE min=562 period=2
+D=281 CYCLE min=1124 period=5
+D=281 CYCLE min=1154 period=60
+D=281 CYCLE min=2068 period=60
+D=281 CYCLE min=4462 period=60
+D=281 CYCLE min=12364 period=12
+D=281 unresolved=6553
+D=283 CYCLE min=566 period=2
+D=283 CYCLE min=1132 period=5
+D=283 CYCLE min=12452 period=12
+D=283 unresolved=6614
+D=287 CYCLE min=574 period=2
+D=287 CYCLE min=1148 period=5
+D=287 CYCLE min=1696 period=44
+D=287 CYCLE min=5822 period=94
+D=287 CYCLE min=12628 period=12
+D=287 unresolved=6712
+D=289 CYCLE min=476 period=4
+D=289 CYCLE min=578 period=2
+D=289 CYCLE min=1156 period=5
+D=289 CYCLE min=12716 period=12
+D=289 unresolved=6804
+D=293 CYCLE min=436 period=62
+D=293 CYCLE min=586 period=2
+D=293 CYCLE min=724 period=62
+D=293 CYCLE min=1172 period=5
+D=293 CYCLE min=12892 period=12
+D=293 unresolved=6831
+D=295 CYCLE min=314 period=6
+D=295 CYCLE min=316 period=6
+D=295 CYCLE min=322 period=12
+D=295 CYCLE min=370 period=6
+D=295 CYCLE min=410 period=6
+D=295 CYCLE min=412 period=6
+D=295 CYCLE min=442 period=6
+D=295 CYCLE min=466 period=6
+D=295 CYCLE min=484 period=6
+D=295 CYCLE min=590 period=2
+D=295 CYCLE min=700 period=6
+D=295 CYCLE min=754 period=6
+D=295 CYCLE min=826 period=3
+D=295 CYCLE min=944 period=34
+D=295 CYCLE min=1180 period=5
+D=295 CYCLE min=12980 period=12
+D=295 unresolved=6929
+D=299 CYCLE min=460 period=5
+D=299 CYCLE min=506 period=15
+D=299 CYCLE min=520 period=12
+D=299 CYCLE min=598 period=2
+D=299 CYCLE min=874 period=5
+D=299 CYCLE min=884 period=12
+D=299 CYCLE min=920 period=10
+D=299 CYCLE min=1196 period=5
+D=299 CYCLE min=1334 period=5
+D=299 CYCLE min=1610 period=5
+D=299 CYCLE min=1748 period=5
+D=299 CYCLE min=2314 period=12
+D=299 CYCLE min=3302 period=12
+D=299 CYCLE min=3404 period=5
+D=299 CYCLE min=3692 period=12
+D=299 CYCLE min=3818 period=5
+D=299 CYCLE min=3926 period=12
+D=299 CYCLE min=5668 period=12
+D=299 CYCLE min=6292 period=12
+D=299 CYCLE min=7748 period=12
+D=299 CYCLE min=8632 period=12
+D=299 CYCLE min=8918 period=12
+D=299 CYCLE min=11284 period=12
+D=299 CYCLE min=13156 period=12
+D=299 CYCLE min=14092 period=12
+D=299 CYCLE min=14326 period=12
+D=299 CYCLE min=16198 period=24
+D=299 CYCLE min=20644 period=12
+D=299 unresolved=6898
+D=301 CYCLE min=476 period=81
+D=301 CYCLE min=602 period=2
+D=301 CYCLE min=1204 period=5
+D=301 CYCLE min=6106 period=94
+D=301 CYCLE min=13244 period=12
+D=301 unresolved=7130

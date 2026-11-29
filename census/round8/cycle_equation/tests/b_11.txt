@@ -1,0 +1,3 @@
+CYCLE min=22 runs=2 period=2
+CYCLE min=44 runs=4 period=5
+CYCLE min=484 runs=9 period=12

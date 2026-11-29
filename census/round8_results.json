@@ -1,0 +1,1064 @@
+{
+ "firstrun:work:existence": {
+  "folder": "/home/riv/Code/collatz/census/round8/existence/",
+  "outcome": "NEW_THEOREMS",
+  "theorems": [
+   {
+    "name": "Thm 1 (sibling reduction)",
+    "statement": "T is odd (T(-n)=-T(n)). Each of the 12 3:2 maps equals x -> f + D*T((x-f)/D) with D in {1,5,7} (6/4/2 maps); perm_swap = T_5 exactly, perm_b = T(x+1)-1. So all census siblings are T on Z or on rationals of denominator 5 or 7. General 3:2 permutations of Z correspond to centre triples (f; f+u, f+v), u,v prime to 6, u+v=0 mod 12; the asymmetric ones (e.g. centres 0,1,11) are not affinely conjugate to any T_D.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_existence.py"
+   },
+   {
+    "name": "Thm 2 + Cor 2 (blocks, no automatic separator for all 12 maps)",
+    "statement": "For each of the 12 maps and every m prime to 6, the residue blocks mod m are the <2,3>-orbits mod gcd(D,m): one block, or f+DZ and its complement (turns round-7 perm_swap evidence for m<=400 into a proof for all m). Hence every 2^x3^y-automatic forward-closed set is a finite cycle-modification of the empty set, N_0, f+DZ or its complement, and no seed of any of the 12 maps has an automatic separator.",
+    "status": "Thm 2 PROVED; Cor 2 PROVED modulo Konieczny Thm B (via round 7 Main Theorem)",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_existence.py"
+   },
+   {
+    "name": "Prop 3 (Simons mechanism impossible)",
+    "statement": "For no 3:2 permutation of Z is there a nonempty set A = (union of classes mod M) ∩ [N,∞) with R(A) ⊆ A and R increasing on A. This is the mechanism behind Simons' proved divergent trajectories (arXiv:2205.10582 §5.4, needs input modulus divisible by output modulus); it fails because a class mod 4 meets every class mod 3. Together with bijectivity and fact (P), it excludes all three known mechanisms for a provable infinite orbit.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md"
+   },
+   {
+    "name": "Thm M1 / Lemma M2 / Cor M3 (counting)",
+    "statement": "|∪_{0<=j<=J} T^j[1,N]| = N m_J + θ with |θ| <= 4^J + 2^{J-1}, where m_J = E max_{j<=J} M_j for the mean-1 martingale of iid slopes 2/3, 4/3; m_J >= 0.0212 J - 1.83 (numerically m_J ≈ 1 + 0.05 J). Hence if every positive integer is T-periodic, the cycles meeting [1,N] have total length >= 0.0084 N log2 N - 2N for large N.",
+    "status": "PROVED (numerics of slope 0.05 are EVIDENCE)",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_existence.py"
+   },
+   {
+    "name": "Prop 5a/5b/5c (orbits of 8,14,40,64,80,82)",
+    "statement": "5a: no two of the six orbits meet within ±2,000,000 steps (so any relation b=T^k(a) has |k|>4,000,000) and none returns within ±2,000,000. 5b: an automatic forward-closed set containing a but not b exists iff a or b is periodic, so automatic sets cannot separate these orbits. 5c: if the orbit of n in {14,40,64,80,82} has a 17-window missing prefix 1110, a 65-window with prefix-11 count outside {26,27}, or a 5-smooth rise, then n lies on the orbit of 8. A ledger places the 56 19-smooth rises: 5 on cycles, 11 on the orbit of 8, 11 on 14, 4 on 40, 2 on 64, 2 on 80, 1 on 82, 20 elsewhere.",
+    "status": "5a PROVED (finite); 5b PROVED mod Konieczny; 5c PROVED from repo theorems; ledger finite facts",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_existence.py"
+   }
+  ],
+  "bounds": "The orbits of 8, 14, 40, 64, 80 and 82 do not return and are pairwise disjoint within ±2,000,000 steps; end heights are 161,412 to 170,054 bits. Any coincidence of two of them needs |k| > 4,000,000. Block structure was verified for m < 400 and proved for all m. The conjugacy identities were checked for |x| <= 3000. m_J is exact for J <= 10; the float values are m_25 = 2.80, m_100 = 6.69, m_400 = 21.65. The integer union counts match N m_J within 4^J + 2^J for N = 3·10^5 and J <= 8. If every integer is periodic, the cycles meeting [1,N] have total length >= 0.0084 N log2 N - 2N.",
+  "blocking_points": "Lens 1: every census sibling is T on rationals of denominator 1, 5 or 7, and the three known mechanisms (no preimage, divisible moduli, Frobenius) are all excluded. The congruence condition D | 3^L - 2^{L+R} on rational periods never excludes every L. Lens 2: Haar x Lebesgue on Z_6 x R_+ is exactly invariant, which is the flux balance at every depth, so counting gives only lower bounds on cycle length. A contradiction would need an o(N log N) upper bound on the total length of cycles through [1,N], and no height/length relation provides one: the known bound, heights <= C L^kappa, runs the other way. Lens 3: any separating invariant must be non-automatic (5b). The smooth-rise ledger is an exact orbit invariant but cannot be computed from finite data.",
+  "next_steps": "(a) Study the asymmetric 3:2 permutations, for example centres {0,1,11}. They are genuinely new siblings outside the census; check whether their lack of symmetry breaks any step of the rigidity or exact-time connection proofs, for instance through gcd(u-v, m) > 1 in the translation argument. (b) Sharpen Lemma M2 to m_J ~ c J with the true constant, using the Lindley recursion and a renewal argument. Then look for any upper bound on the total cycle length through [1,N] that uses integrality, such as the 1/7 test applied to all cycles at once; that is the only gap left in the counting route. (c) For lens 3, extend the funnels of 5c to larger smooth bounds using Lehmer's tables for primes up to 41, after verifying the tables from a source. Find where the 20 unplaced smooth rises lie: their orbit minima include 136, 188 and 242.",
+  "summary": "No infinite orbit was proved for T or for any sibling. New results: (1) T is odd, and each of the 12 census 3:2 maps is a translate of T_D for D = 1, 5 or 7. perm_swap is exactly T on (1/5)Z and perm_b is T(x+1)-1, so lens 1 becomes one question: does T have a non-periodic rational point? (2) Residue blocks for all 12 maps are classified for every modulus. This proves round 7's perm_swap evidence for all m and gives, modulo Konieczny's Theorem B, no automatic separator for any seed of any of the 12 maps. (3) A proof that Simons' divisible-moduli mechanism is impossible for every 3:2 permutation, and a table showing the 12 maps lack all three features that have given provable infinite orbits (no preimage, divisible moduli, characteristic 2). (4) A counting theorem: |∪_{j<=J} T^j[1,N]| = N m_J + O(4^J), with m_J >= 0.0212 J - 1.83. So if every integer is periodic, the cycles meeting [1,N] have total length >= 0.0084 N log2 N - 2N. The README explains why this is not a contradiction. (5) For 8, 14, 40, 64, 80 and 82: no meetings within ±2·10^6 steps, proved by computation; no automatic separation unless one orbit is a cycle; three explicit funnels into the orbit of 8; and a ledger of where the 19-smooth rises lie. The proofs are in THEORY.md. check_existence.py exits 0 in both quick and full modes and has mutation tests. Nothing here is refereed."
+ },
+ "firstrun:referee:existence": {
+  "verdicts": [
+   {
+    "claim": "Thm 1a: T is odd; -8 escapes iff 8 escapes",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived for all three classes by hand; checked on Z and on rationals; the orbit of -8 is the negative of the orbit of 8 for 3000 steps."
+   },
+   {
+    "claim": "Thm 1b: the 12 3:2 maps are f + D T((x-f)/D) with D in {1,5,7} (6/4/2); perm_swap = T_5; perm_b = T(x+1)-1",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The proof is correct and I checked it independently with brute-force enumeration of the maps. Fix: credit results/perm_swap_s8.md and perm_b_s7.md, which already contain these two conjugacies."
+   },
+   {
+    "claim": "Thm 1c: T preserves the reduced denominator",
+    "verdict": "CONFIRMED",
+    "detail": "gcd(2^a(p-rd)/3, d) = 1."
+   },
+   {
+    "claim": "README outcome (1): every census sibling is T on integers or on rationals with denominator 5 or 7",
+    "verdict": "WRONG",
+    "detail": "The census also lists perm_d_s3 (CLS-046) and swT9_s8 (CLS-055). Neither is a 3:2 map, and swT9 is not f + D T((x-f)/D) for any small f or D (checked). Fix: restrict the claim to the 3:2-type siblings and say these two are not covered."
+   },
+   {
+    "claim": "Remark 1: criterion for general 3:2 permutations of Z; asymmetric maps exist and are not affinely conjugate to any T_D",
+    "verdict": "CONFIRMED",
+    "detail": "The criterion was verified exhaustively on 810 permutations (120 symmetric). The conjugacy argument is valid because slope classes are preserved."
+   },
+   {
+    "claim": "Thm 2: blocks mod m for all 12 maps and all m prime to 6",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The proof is correct, and a BFS check for m < 500 agrees. Fix: the 'upgrade from EVIDENCE' for perm_swap is not new, since lhf/perm-swap-c/CLS-047.md Theorem A (refereed) already proves it for every M. Cite it."
+   },
+   {
+    "claim": "Cor 2: automatic forward-closed sets for all 12 maps; no automatic separator (mod Konieczny)",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Fix: state F1 ⊆ N0∖P and F2 ⊆ P, which the proof's first case needs. Also reword the README's 'every regular-language or congruence certificate for all 12 maps': Cor 2 covers bases 2^x3^y only, and the exact-time connection theorem is proved only for T."
+   },
+   {
+    "claim": "Prop 3: no increasing forward-closed periodic set for any 3:2 permutation of Z",
+    "verdict": "CONFIRMED",
+    "detail": "The induction was re-derived. A greatest-fixed-point search for M <= 72 on T, T_5, T_7 and an asymmetric map finds no trap, while the positive control (Simons' P(2,6,5,3), checked against the source) has one."
+   },
+   {
+    "claim": "§3 table 'PROVED (each exclusion)' and the three-mechanism trichotomy",
+    "verdict": "GAP",
+    "detail": "Fact (P) is cited but defined nowhere in the folder. 'Mechanism absent' and 'every proved infinite orbit uses one of three features' are survey or heuristic claims, not theorems. Fix: state (P) with a reference and relabel these as a remark or EVIDENCE."
+   },
+   {
+    "claim": "Rational-period remark: D | 3^L - 2^{L+R}; 7 forces even L; even denominators are transient",
+    "verdict": "CONFIRMED",
+    "detail": "Verified on 3000 random rational cycles."
+   },
+   {
+    "claim": "Thm M1: | |U_J(N)| - N m_J | <= 4^J + 2^{J-1}",
+    "verdict": "CONFIRMED",
+    "detail": "Fully re-derived. An independent count via the backward characterisation for N up to 1e5 and J <= 9 has worst err/bound 0.13, and the negative control fails as it should."
+   },
+   {
+    "claim": "Lemma M2: m_J >= 0.0212 J - 1.83, m_J <= 1 + J ln(4/3)",
+    "verdict": "CONFIRMED",
+    "detail": "The tilting, optional stopping and Chebyshev steps check out. Constants are 0.021236 and -1.8279. Exact values for J <= 12 and floats at larger J satisfy both bounds."
+   },
+   {
+    "claim": "Cor M3: cycles meeting [1,N] have total length >= 0.0084 N log2 N - 2N",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The arithmetic is correct, but the bound is positive only for log2 N > 238 and beats the trivial |F_N| >= N only for N > 2^357. The README's 'about 0.0084 N log2 N' must say this."
+   },
+   {
+    "claim": "Prop 5a: ±2e6 windows pairwise disjoint, no returns, |k| > 4e6",
+    "verdict": "CONFIRMED",
+    "detail": "Independently recomputed in Python with a different hash (mod 2^64-59). Final heights are 161412 to 170054 bits, as in the log."
+   },
+   {
+    "claim": "Prop 5b: an automatic separator exists iff a or b is periodic",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Correct mod K. Fix: the README's unconditional 'no automatic invariant separates any two of the six orbits' needs the caveat 'unless a seed is periodic'."
+   },
+   {
+    "claim": "Prop 5c: three funnels into the orbit of 8",
+    "verdict": "CONFIRMED",
+    "detail": "Follows from the perm_1932_s8 theorems. The premises were verified (chain, T^53(4055)=8, B65 values, 20->27). The n = 44 control shows the restriction to the five seeds is needed and is used correctly."
+   },
+   {
+    "claim": "Ledger of 56 19-smooth rises",
+    "verdict": "CONFIRMED",
+    "detail": "Recomputed 167 pairs and 56 rises. The tally (5/11/11/4/2/2/1/20), the per-orbit lists and the unassigned minima all match. Lehmer's completeness is quoted."
+   },
+   {
+    "claim": "§4 stall: Haar×Lebesgue invariance means no finite-pattern statistic distinguishes the two worlds",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The invariance computation is correct, but the conclusion is heuristic and should be labelled so. 'Heights <= C L^κ' should refer to the minimum."
+   },
+   {
+    "claim": "lens (1)-(3) OPEN; nothing decides the orbit of 8",
+    "verdict": "CONFIRMED",
+    "detail": "No claim proves an infinite orbit or a return. The known cycles, the negative integers and the rational shadows are consistent with every statement."
+   }
+  ],
+  "needs_repair": true,
+  "overall": "The folder needs repair. All the mathematics in THEORY.md holds up, but one README headline is wrong as worded, one section is labelled PROVED without support, and several labels and bounds need fixes. Nothing in the folder decides the orbit of 8 or proves any orbit infinite. Theorems 1, 2, M1, Lemma M2, Corollary M3, Proposition 3 and Propositions 5a to 5c are correct.\n\nWhat needs repair:\n1. README outcome (1) says every census sibling is T on a lattice. This is false: perm_d_s3 (CLS-046) and swT9_s8 (CLS-055) are census siblings and are not.\n2. The §3 table is labelled PROVED, but it rests on 'fact (P)', which is defined nowhere in the folder, and on a survey claim that every proved infinite orbit uses one of three mechanisms.\n3. Corollary M3 is only non-trivial for N > 2^357, and the README does not say so.\n4. Theorem 2 for perm_swap and the perm_swap and perm_b conjugacies repeat earlier refereed repo results without citing them.\n5. Some README wording overclaims ('every regular-language certificate for all 12 maps'; an unconditional no-separator statement). Corollary 2 should state F1 ⊆ N0∖P and F2 ⊆ P.\n\nChecks: the author's check_existence.py exits 0 in quick and --full mode. My own referee1_check.py was written from scratch and exits 0 in quick and full mode. Its ±2e6-step windows independently reproduce the final heights of 161412 to 170054 bits and the smooth-rise ledger, and the script fails under mutation. Report: /home/riv/Code/collatz/census/round8/existence/REFEREE1.md. Script: /home/riv/Code/collatz/census/round8/existence/referee1_check.py."
+ },
+ "firstrun:work:cycle_equation": {
+  "folder": "/home/riv/Code/collatz/census/round8/cycle_equation/",
+  "outcome": "NEW_THEOREMS",
+  "theorems": [
+   {
+    "name": "Theorem A (all cycles with at most 95 runs)",
+    "statement": "Every positive cycle of the 1932 permutation T other than (1) with at most 95 runs (blocks with a constant 3-adic centre 0, 1 or -1) is (2 3) [2 runs], (4 5 7 9 6) [4 runs] or the 12-cycle through 44 [9 runs].",
+    "status": "PROVED. Uses Matveev's bound in the form of Bugeaud-Mignotte-Siksek, Annals 163 (2006), Thm 9.4; I checked the statement in the PDF. Plus an exhaustive enumeration of all candidate minima n <= 112,868,648,266, 38.7 min on 10 cores, which found exactly minima 2, 4 and 44 with no overflow. Not refereed.",
+    "proof_file": "/home/riv/Code/collatz/census/round8/cycle_equation/README.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/cycle_equation/check_theoremA.py"
+   },
+   {
+    "name": "Theorem A1 (effective finiteness for each r)",
+    "statement": "An r-run cycle with minimum n satisfies |E log2 - L log3| <= 2r/(n-1) and L <= Lb(r,n) <= Gamma_r log_3(n+1), where Gamma_r is about e^{0.1545 r}. With Matveev this gives L <= Lmax(r) (Lmax(95) = 3.5e17). With convergents of log_2 3 it gives n <= N0(r), with N0 = 77, 4789, 23478, 687221, 1.49e9, 1.21e10, 1.13e11 at r = 2, 5, 12, 15, 48, 74, 95.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round8/cycle_equation/README.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/cycle_equation/bounds.py"
+   },
+   {
+    "name": "A2 (sibling maps T_D)",
+    "statement": "The same bounds and algorithm hold for T_D(y) = D T(y/D) for cycles with minimum > D. An independent brute force with no normal form and no pruning reproduces the enumerator's cycle lists exactly for 16 values of D. No brute-force cycle (10 values of D, minimum <= 4e5) violates min <= N0_D(r) or L <= Lb.",
+    "status": "PROVED for each D / tested",
+    "check_file": "/home/riv/Code/collatz/census/round8/cycle_equation/tests/theorem_vs_brute.py"
+   },
+   {
+    "name": "Corollary A3",
+    "statement": "With no iteration, a cycle through 8 has at least 96 runs and satisfies L <= Lb(r,8), so r >= about 6.5 log L. This is an unconditional run-form version of the drop bound.",
+    "status": "PROVED",
+    "check_file": "/home/riv/Code/collatz/census/round8/cycle_equation/bounds.py"
+   },
+   {
+    "name": "Theorem C (certified no-return range)",
+    "statement": "T^j(8) != 8 for 1 <= j <= 150,000,000 forward and backward. T^{1.5e8}(8) is not among T^{-j}(8) for j <= 1.5e8. Hence a cycle through 8 has period L > 300,000,000 and at least 193,746,884 runs. Final heights are 12,262,810 bits forward and 12,737,284 bits backward.",
+    "status": "PROVED (exact GMP block iteration; block and single-step modes agree bit for bit; agrees with Python; checkpoint resume reproduces the state; exact comparison of the 2,365 backward iterates within 100 bits of x_F)",
+    "check_file": "/home/riv/Code/collatz/census/round8/cycle_equation/compare_fb.py"
+   },
+   {
+    "name": "Theorem B (closing identity on the unknown part)",
+    "statement": "If 8 is periodic, its period satisfies L >= F + B + 1,143,193 = 301,143,193. The unknown path from x_F to y_B must gain log(y_B/x_F) = 328879.74, and each step gains at most log(4/3) plus a harmonic error <= 3.9 over distinct heights.",
+    "status": "PROVED. Tested on 527,132 splits of 717 known and sibling cycles with 0 violations; dropping the error term gives 31,904 violations.",
+    "check_file": "/home/riv/Code/collatz/census/round8/cycle_equation/diophantine.py"
+   },
+   {
+    "name": "Proposition D (limit of the identity method)",
+    "statement": "The closing identity together with all 2-adic and 3-adic constraints is satisfiable for a set of periods L of positive density (Weyl plus the exact-time connection proposition). So these tools can only enforce size constraints, and the size data come from iteration.",
+    "status": "PROVED (short argument in README)"
+   },
+   {
+    "name": "Inequality G (missing ingredient)",
+    "statement": "If every integer cycle satisfies L <= kappa log(min) for some kappa < 1.44e8, then 8 escapes. The known integer cycles reach L/log(min) <= 3.61. Sibling cycles of T_D (D <= 301, minimum <= 100D, any number of runs) reach 33.8 (D = 241, A = 2168, L = 260), so no D-uniform argument with a small kappa exists.",
+    "status": "OPEN / EVIDENCE",
+    "check_file": "/home/riv/Code/collatz/census/round8/cycle_equation/siblings/test_G2.py"
+   }
+  ],
+  "bounds": "Theorem A: all cycles with r <= 95 runs classified; NMAX = 112,868,648,266 candidate minima enumerated exactly; Lmax(95) = 3.5e17 from Matveev with C = 5.87e8. Theorem C: no return of 8 in 150,000,000 steps each way, period > 3.0e8, runs >= 193,746,884. Theorem B: period >= 301,143,193. A3: Lb(95,8) = 24,905,221 and Lb(112,8) = 343,270,320. Small-integer windows: every n <= 1e6 outside the known cycles and the window of 8 has a 3001-point window that avoids the orbit of 8 (a by-product; Theorem B does not need it). Next thresholds for Theorem A: about 2e12 minima for r <= 112 (about 3 CPU-days), about 2.4e13 for r <= 120.",
+  "blocking_points": "(1) The fixed-r method has N0(r) growing exponentially in r, because Lemma G's height growth is e^{0.155 r}. A few hundred runs is the practical ceiling, against about 2e8 runs for a cycle through 8. A polynomial bound on L in terms of r would be needed; Lemma G is near-sharp for small-cofactor chains, and Baker applied link by link gives nothing better. (2) Beyond iteration, the closing identity only enforces size constraints (Proposition D). The 2-adic and 3-adic constraints are vacuous (exact-time connections), and the rational shadows satisfy every identity used. (3) Direct iteration costs quadratic time; 1.5e8 steps each way took 31 and 21 minutes on a loaded machine. (4) Inequality G (L <= kappa log min for integer cycles) would finish the proof but is unproved. It amounts to bounding gcd(c_w, 3^L - 2^E), and the sibling data show it is not D-uniform.",
+  "next_steps": "(a) Extend Theorem A to r <= 112 by running enum_cycles with gen_tables.py 112 (NMAX about 2.1e12, about 3 CPU-days; chunk it into runs under 40 min each). The cost per minimum falls with n because of the REM2 pruning; a stronger mixed bound on remaining runs would cut it further. (b) Implement subquadratic block iteration (divide and conquer on 3^J with J comparable to the bit length) to reach about 1e9 steps each way. (c) Study inequality G on T_D for larger D: measure how max L/log A grows with D, to see whether D = 1 is plausibly special. (d) Have someone referee the Theorem A proof, especially Lemma G's chain bound and the REM2 long-double table (spot-checked on 400 entries against exact decimals).",
+  "summary": "I proved and computationally completed a classification of all cycles of Collatz's 1932 permutation with at most 95 runs. They are exactly (2 3), (4 5 7 9 6) and the 44-cycle (Theorem A). The proof uses the closing identity |E log2 - L log3| <= 2r/(min-1), a new two-sided height-growth lemma L <= Gamma_r log_3(min+1), Matveev's bound (statement checked in Bugeaud-Mignotte-Siksek) and continued fractions of log_2 3. These bound the minimum by N0(95) = 1.13e11, and every candidate up to that bound was enumerated exactly. The enumeration is cross-validated against an independent brute force on 16 sibling maps T_D. I certified that 8 does not return within 150 million steps in either direction (exact GMP block iteration, cross-checked), so a cycle through 8 has period > 3e8 and at least 193.7 million runs. The closing identity applied to the unknown part of such a cycle adds 1,143,193 steps (period >= 301,143,193, Theorem B). I proved this is essentially all such identities can give (Proposition D). The orbit of 8 remains undecided. A sufficient but unproved inequality, L <= kappa log(min) for integer cycles with kappa < 1.44e8, is stated and tested: integer cycles reach 3.61, while sibling maps reach 33.8, so it is not D-uniform. README.md has the proofs, the data, and where each attempt stalled."
+ },
+ "firstrun:work:sixadic": {
+  "folder": "/home/riv/Code/collatz/census/round8/sixadic/",
+  "outcome": "NEW_THEOREMS",
+  "theorems": [
+   {
+    "name": "Six-adic coding (Thm 1)",
+    "statement": "T extends to a homeomorphism of Z_6 = Z_3 x Z_2, conjugate to the two-sided full 3-shift. The forward itinerary depends only on x_3 and the backward itinerary only on x_2. The periodic points are exactly the 3^L rationals r_w. The only invariant clopen sets are the empty set and Z_6.",
+    "status": "PROVED",
+    "proof_file": "theory.md section 1",
+    "check_file": "sixadic_check.py (items 1-3, mutation test)"
+   },
+   {
+    "name": "Product-formula Jacobian (Thm 2)",
+    "statement": "Haar measure corresponds to past digits distributed (1/2,1/4,1/4) and future digits uniform. d(mu o T^n)/dmu = 3^n/2^{E_n} = 1/(real slope of T^n). The adelic map (t,x) -> (f_r(t), Tx) on R x Z_6 preserves Lebesgue x Haar.",
+    "status": "PROVED",
+    "proof_file": "theory.md section 2"
+   },
+   {
+    "name": "Total dissipativity with an explicit wandering set (Thm 3)",
+    "statement": "W = {S_n > 0 for all n != 0} = W_3 x W_2 is wandering. Its translates are exactly the points where the multiplier cocycle S attains its minimum, a set of full measure. tau = -argmin S satisfies tau(Tx) = tau(x)+1. Z = sum_n exp(-S_n) satisfies Z(Tx) = lambda_1(x) Z(x), and the integral of Z over W is 1. mu(W) = 0.236891833789 x 0.210136239317 = 0.049779559077 (exact rational bounds; theta = 1 is an exact Lundberg exponent).",
+    "status": "PROVED",
+    "proof_file": "theory.md section 3",
+    "check_file": "ladder.py"
+   },
+   {
+    "name": "Topology of heights (Thm 4)",
+    "statement": "The domain of tau has full measure but is meager. W has empty interior. Every height is unbounded on every nonempty open set and continuous on none.",
+    "status": "PROVED",
+    "proof_file": "theory.md section 4"
+   },
+   {
+    "name": "Centre and window-shadow identities (Props 5.1-5.3)",
+    "statement": "T^k x - x = (lambda_k - 1)(x - r_{w_k}). For a window of B backward and F forward steps, x - y_{B,F} = -(T^F x - T^{-B} x) 3^F 2^{E'_B}/N. Hence abs(y-8)_inf abs(y-8)_2 abs(y-8)_3 >= 1/d for every periodic y != 8, and a return of 8 is exactly a collision T^F(8) = T^{-B}(8).",
+    "status": "PROVED",
+    "proof_file": "theory.md section 5",
+    "check_file": "window_shadows.py, sixadic_check.py item 4"
+   },
+   {
+    "name": "8 and the wandering set (Prop 5.4/5.5)",
+    "statement": "A periodic integer is never in dom(tau). An integer in dom(tau) has an infinite orbit. 8 is in W if and only if every periodic point obtained by periodising a one-sided initial window of 8's itinerary is < 8, and 8 in W implies that 8 escapes. The condition holds for all windows up to 10^7.",
+    "status": "PROVED (equivalence); condition verified to 1e7 (EVIDENCE)",
+    "proof_file": "theory.md section 5"
+   },
+   {
+    "name": "Conditional typicality (Prop 6.1)",
+    "statement": "Among 6-adic points sharing 8's itinerary on [-N,N), N = 1.5e6, all but a Haar proportion of 10^-36000 lie in W. For 44 the proportion in W is 0.",
+    "status": "PROVED given the stored computation",
+    "proof_file": "theory.md Prop 6.1"
+   },
+   {
+    "name": "Orbit minima density (Thm 8)",
+    "statement": "The set of orbit minima of T has upper natural density at most mu(W) = 0.0497796. So at most (0.0498+o(1))X distinct T-orbits meet [1,X], and the same holds for every sibling T_D. Up to 1e7 (horizon 3000) the observed density is 0.049765.",
+    "status": "PROVED (upper bound); equality EVIDENCE",
+    "proof_file": "theory.md section 8",
+    "check_file": "sixadic_check.py item 6, minima.c"
+   },
+   {
+    "name": "Integer periodic points of period <= 22",
+    "statement": "An exhaustive enumeration of all 4.7e10 words shows that the integer periodic points of T with period <= 22 are exactly 0 and the four known cycles with their negatives.",
+    "status": "PROVED (exhaustive)",
+    "check_file": "words.c, check.py"
+   },
+   {
+    "name": "Cycles of T of length <= 15600",
+    "statement": "The only cycles of T of length <= 15600 are (1), (2 3), (4 5 7 9 6), the 12-cycle through 44, their negatives and 0. This uses the minimum bound m <= (1+R/abs(ln lambda))/4 and an exhaustive test of candidate minima up to 35,316,059.",
+    "status": "PROVED",
+    "check_file": "cyclesG.c, out/cyclesG_D1_L15600.txt"
+   },
+   {
+    "name": "Sibling census",
+    "statement": "Complete lists of the cycles of T_D, for every D <= 1000 prime to 6, of length <= 200: 3929 positive cycles (negatives are their mirrors) and 725 mixed-sign cycles. For L <= 22 these agree with the word enumeration for every D.",
+    "status": "PROVED (two independent methods)",
+    "check_file": "cyclesD.c, census_D.py"
+   },
+   {
+    "name": "Family statements F1-F3",
+    "statement": "F1: T_D has more than D^0.98 cycles for infinitely many D. F2: for c < 1, the number of D <= X whose T_D has a cycle of exact denominator D and length <= c log_3 X is at most 1.5 X^c. F3: an exact formula for the average over D of the number of periodic points.",
+    "status": "PROVED",
+    "proof_file": "theory.md section 7"
+   }
+  ],
+  "bounds": "8 does not return within 10^7 steps in either direction (both ends above 815,000 bits). Along the orbit of 8, min S_n over 1 <= n <= 10^7 is 0.1699 (at n = 3) and min S_{-n} is 0.4055 (at n = 1). log(h_+/8) = 0.024806846 and log(h_-/8) = -0.010478527. Z(8) is about 11.7462, against a mean of 20.09 on W. mu(W) = 0.049779559077. T has no new cycles of length <= 15600 (candidate minima up to 35,316,059). Integer periodic points are classified to period 22 with no height bound. T_D cycles are listed completely for D <= 1000 and L <= 200. The counting heuristic predicts 3.28 cycles of T with 13 <= L <= 200 and none are found (Poisson probability about 0.04). For T_D (D <= 1000, 23 <= L <= 200) it predicts 2657 cycles and 1881 are found, with chi-square 572 over 333 values of D. The closest period-L point to 8 is at distance about 3^-L times 10 to 400 (L <= 22). The best window shadow of 8 for L <= 3000 is at L = 236 (distance 0.039, a collision Delta = +-1), with a family recurring with period 665.",
+  "blocking_points": "Membership of 8 in W (or dom tau, or Z(8) finite) depends on the whole infinite itinerary. Every finite-horizon condition defines a clopen set, and every clopen set contains periodic rationals; the shadows of perm_1932_s8.md even match 8 in the real metric. So no finite certificate exists in this language, and the ergodic theory cannot single out one point of a countable null set. Proving membership is equivalent to the open problem, up to a slow-growth gap. No integer of any T_D can be proved to be in dom(tau), because that would be an infinite orbit and none is known for any T_D. The matching lower bound in Theorem 8 (positive density of orbit minima, hence infinitely many orbits) needs control of returns after arbitrarily long excursions, which is the same obstacle.",
+  "next_steps": "1. Prove a lower bound for the number of distinct T-orbits meeting [1,X], even \"infinitely many orbits\". This needs an argument bounding how many points of [1,X] one orbit can contain. 2. Explain the systematic deviations of the gcd-corrected heuristic, for example D = 11 at L = 53 (0 cycles found, 5.1 predicted) and the excess in the exact averages for L <= 22. This means studying how the numerators C_w are distributed modulo divisors of 3^L - 2^E, which might give a rigorous average-over-D theorem. 3. Push the classification of cycles of T past L = 15601. That needs candidate minima up to about 1.25e8, a GMP run of hours. 4. Close the slow-growth gap in Prop 5.4(c), so that \"8 escapes\" becomes exactly equivalent to \"8 is in dom(tau)\".",
+  "summary": "I worked out the six-adic system rigorously. T on Z_3 x Z_2 is a homeomorphism conjugate to the full 3-shift. By the product formula, its Haar Jacobian is the reciprocal of the real slope. It is totally dissipative, and the wandering set W = W_3 x W_2 is explicit: the points where both one-sided multiplier cocycles start with a strict record. W has measure 0.0497795590 (exact rational bounds); its translates have full measure but form a meager set. W gives a height tau with tau(Tx) = tau(x)+1 and a coboundary Z, with the integral of Z over W equal to 1.\n\nFor 8 I proved that 8 is in W if and only if every one-sided periodic shadow of 8 lies below 8, and that this implies escape. The condition holds for all windows up to 10^7 steps, but no finite certificate can exist, and no integer of any sibling map can be proved to be in the domain of tau. A new unconditional result is that orbit minima have upper density at most mu(W) = 0.0498, so at most 0.0498X distinct orbits meet [1,X]; the observed density up to 1e7 is 0.049765. On the computational side: integer periodic points are classified exhaustively up to period 22, T has no new cycles of length <= 15600, and the cycles of T_D are listed completely for D <= 1000 and length <= 200. The counting heuristic has the right order of magnitude but is measurably inexact. The orbit of 8 remains open.\n\nThe checks caught one error of mine, a false 2-adic convergence claim, which is now corrected. README.md and theory.md are in the folder; python3 check.py passes, including three mutation tests."
+ },
+ "firstrun:work:word": {
+  "folder": "/home/riv/Code/collatz/census/round8/word/",
+  "outcome": "NEW_THEOREMS",
+  "theorems": [
+   {
+    "name": "R1 window distinctness",
+    "statement": "x_{-8e6},...,x_{8e6} (x_j = T^j(8)) are pairwise distinct; hence any period L of 8 satisfies L > 16,000,000.",
+    "status": "COMPUTED exactly (distinct (bitlength, value mod 2^64) keys; GMP run cross-checked)",
+    "check_file": "/home/riv/Code/collatz/census/round8/word/windows.py",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R2 phase-closure lemma",
+    "statement": "For consecutive T-orbit points y_0..y_M of rationals >= 1, with D(M)=log2(y_M/y_0)+M log2 3 and V(M)=c2 log2 y_0 + c1 log2(y_M+1) - c1 c2 M (c1=log2(3/2), c2=log2(4/3)), if V(M)>=1 then dist(D(M),Z) <= M 2^{-V(M)}. Equivalently, a short closure needs L*alpha ≈ gamma_- - gamma_+ (mod 1), where gamma_± are the forward and backward phase limits; otherwise the unseen part of the cycle must dip to small heights.",
+    "status": "PROVED (elementary; tested on 168 positive rational cycles of length <=8 (sibling T_D), the 4- and 44-cycles and shadows of 8 with periods 183, 16689 and 24663: the true period was never excluded in 73,283 tests, 30,912 of them non-silent; the mutation without the error term is caught 22,913 times)",
+    "check_file": "/home/riv/Code/collatz/census/round8/word/closure.py",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R3 period lower bound",
+    "statement": "If 8 is periodic under the 1932 permutation, its period is at least 18,749,325 (every M = L - 16e6 < 2,749,325 violates R2).",
+    "status": "PROVED (R1 + R2 + exact 300-bit scan; an independent numpy/convergent re-derivation agrees on the threshold and on the 86 non-excluded M near it)",
+    "check_file": "/home/riv/Code/collatz/census/round8/word/closure_indep.py",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R5 words vs orbits",
+    "statement": "For n>0: orbit finite <=> forward word purely periodic <=> eventually periodic <=> run sequence eventually periodic <=> backward word eventually periodic.",
+    "status": "PROVED",
+    "check_file": "/home/riv/Code/collatz/census/round8/word/transducer.py",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R6/R7 transducer and expansions",
+    "statement": "T^j(n) = A_j + 2^{E_j}(n div 3^j) with A_j = T^j(n mod 3^j). The zero-input carry process is T itself, and the states along 8 are pairwise inequivalent, so no finite transducer exists. Also 8 = -sum s(w_i)3^i 2^{-E_{i+1}} in Z_3 and 8 = sum s(b_i) 2^{A_{i-1}} 3^{-i} in Z_2.",
+    "status": "PROVED; expansions checked mod 3^20000 and mod 2^{A_20000}, and a mutation fails",
+    "check_file": "/home/riv/Code/collatz/census/round8/word/transducer.py",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R9 non-periodicity criteria",
+    "statement": "If 8 has period L: every run length k <= 1.96+0.1532L; the phase defect eps_j drifts by L log2 3 - E ≠ 0 per period (so bounded eps implies escape); the prefix-11 word is not mechanical (so an eventually mechanical 11-word of slope alpha implies escape); rho(k) <= L; and two-sided complexity p(n) <= L.",
+    "status": "PROVED (drift checked on the 4- and 44-cycles)",
+    "check_file": "/home/riv/Code/collatz/census/round8/word/phases.py",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R10 no finite certificate",
+    "statement": "Every criterion that depends on finitely many letters, bits or heights is also met by a periodic positive rational shadow, so none can certify escape.",
+    "status": "PROVED from the approximation theorem in results/perm_1932_s8.md (not re-proved here)",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R11 no residue-corrected potential",
+    "statement": "No Phi(x)=log2 x + g(x mod m), for any m, is nondecreasing along all large orbits (counterexample: x ≡ 0 mod 3m).",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round8/word/README.md"
+   },
+   {
+    "name": "R13 mechanical 11-word",
+    "statement": "For 0<=j<=8e6 the prefix-11 indicator of x_j equals [frac(gamma_+ + j alpha) >= 1-alpha], gamma_+ = 0.035788713834017221075506... 4-bit prefixes equal the rotation coding except at j=1..4. Control orbits (16, 64) behave the same way, so this is generic.",
+    "status": "COMPUTED (floating point, margin 2.9e-9 against errors <1e-11 for j>=600)",
+    "check_file": "/home/riv/Code/collatz/census/round8/word/phases.py"
+   }
+  ],
+  "bounds": "Period of 8, if finite: L >= 18,749,325. Iteration alone gives L > 16,000,000 (8e6 steps each direction; endpoints 651,931 and 678,566 bits). Two-sided word complexity gives L >= 15,999,969. Phase-closure scan: V(M)=667,511.07-0.242781M; all M<2,749,325 excluded, 86 non-excluded up to M=2,749,420; smallest dist over the excluded range 1.66e-8. Word statistics over 8M letters: forward p(12)=531440 (one factor, 022110200022, is missing), longest repeat 28, longest run 16, rho(13)=568756; backward longest repeat 31, longest run 22. eps converges to below 2^-100 after about 1200 steps.",
+  "blocking_points": "The closure lemma is silent once the unseen middle of a putative cycle can dip to small heights (M > 2.75e6). Continuing means knowing that the small integers outside both windows are not on the orbit of 8, which is iteration with bookkeeping. Every non-periodicity criterion (unbounded runs, bounded eps, mechanical 11-word, rho unbounded) needs control of infinitely many steps. Rational shadows reproduce any finite evidence, and no inductive mechanism was found (the Frobenius-type mechanism is excluded for integers by fact P). The transducer's zero-input carry is T itself, so it adds no information. The word statistics are indistinguishable from i.i.d. controls.",
+  "next_steps": "1) Recursive closure: list the integers y <= Y outside the windows and not on known cycles, compute their windows, and apply the lemma to both halves of a cycle through y. This pushes the bound past 2.34N, at the cost of computing windows for every small y. 2) The asymptotic bound is L >= ~2.34N for N iterates per side; extending iteration to 4e7 steps per side (GMP, roughly an hour) would give L > ~9e7. 3) Look for a statement that forces eps_j to stay bounded inductively, for example a lower bound on heights after each run in terms of the leading-digit phase. This would need a genuinely new integrality input.",
+  "summary": "The orbit of 8 is still undecided. New result: an elementary phase-closure lemma, tested so that it does not prove too much (on rational cycles, the 4- and 44-cycles, shadows, and a mutation test). Combined with an exact distinctness check of 16M iterates it proves that a period of 8 would be at least 18,749,325. I computed the forward and backward words to 8M letters each, and the two-sided segment to 16M. Every statistic studied matches i.i.d. controls: complexity, repeats, squares, palindromes, runs, prefix returns and compression. The leading-digit 11-word equals a Sturmian word of slope log2(4/3) with an explicit intercept on the whole range, but control orbits do the same, so this is generic. The itinerary transducer has the orbit itself as its zero-input carry, so it has no finite description. Several non-periodicity criteria are proved as implications, and none can be certified from finite data. All checks pass: python check_all.py exits 0 in /home/riv/Code/collatz/census/round8/word/."
+ },
+ "firstrun:repair:existence": {
+  "folder": "/home/riv/Code/collatz/census/round8/existence/",
+  "outcome": "NEW_THEOREMS",
+  "theorems": [
+   {
+    "name": "Correction of README outcome (1)",
+    "statement": "WITHDRAWN as worded: 'every census sibling is T on a lattice'. Corrected: the six 3:2-type census permutations reduce to T (perm_1932inv = T^-1, perm_b = T(x+1)-1, perm_swap = T_5, perm_c = T_5^-1, flipT = T(x+3)-3). perm_d_s3 and swT9_s8 do not, and are not covered by Thm 1, Thm 2, Cor 2 or Prop 3.",
+    "status": "PROVED (identities); non-reduction checked for |f|<=30, D in {1,5,7,11,13,35}, T and T^-1",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_revision.py"
+   },
+   {
+    "name": "Proposition 3'",
+    "statement": "No nonempty union of residue classes intersected with [N,inf) is forward closed with R(x)>x on it, for R = perm_d (direct parity induction), R = swT9 (from the refereed strong connectivity theorem plus its Lemma 1, written out with thresholds), and R = the inverse of any 3:2 permutation of Z (perm_1932inv, perm_c). With Prop 3, the Simons mechanism is excluded for all eight census permutations.",
+    "status": "PROVED ((b) rests on census/advance/swT9-connect/theorem.md)",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_revision.py"
+   },
+   {
+    "name": "Proposition P (replaces the undefined fact (P))",
+    "statement": "An orbit of T in (1/D)Z whose run cofactors m_i in the normal form n = c + 3^k m are bounded is finite. So every infinite integer orbit has limsup |m_i| = infinity, and the bounded-cofactor mechanism of poly1932 cannot work over Z.",
+    "status": "PROVED modulo Mahler's S-unit theorem (Math. Ann. 107, 1933), quoted from memory",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_revision.py"
+   },
+   {
+    "name": "Proposition 5a'",
+    "statement": "The twelve windows {T^{+-j}(s): 0<=j<=10^7}, s in {8,14,40,64,80,82}, are 120,000,006 pairwise distinct integers. So any relation b = T^k(a) between two of the seeds, or a return T^k(a) = a, needs |k| > 2*10^7.",
+    "status": "PROVED (finite computation, hashes mod 2^61-1)",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_revision.py"
+   },
+   {
+    "name": "Survey remark of section 3 (three mechanisms)",
+    "statement": "Every infinite orbit proved so far uses either no preimage, a Simons trap, or bounded-cofactor runs in characteristic 2.",
+    "status": "Relabelled from PROVED to Remark (EVIDENCE: survey). Its exclusions are proved: rows 1 and 2 by bijectivity and Props 3 and 3', row 3 only in its bounded-cofactor form by Prop P",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md"
+   },
+   {
+    "name": "Cor M3 range",
+    "statement": "The bound |F_N| >= 0.0084 N log2 N - 2N is positive only for N > 2^238 and exceeds the trivial bound N only for N > 2^357.",
+    "status": "PROVED (range now stated)",
+    "proof_file": "/home/riv/Code/collatz/census/round8/existence/THEORY.md",
+    "check_file": "/home/riv/Code/collatz/census/round8/existence/check_revision.py"
+   }
+  ],
+  "bounds": "No two of the orbits of 8, 14, 40, 64, 80 and 82 meet within ±10^7 steps, and none of them returns. Any relation between them, or any period, needs |k| > 2·10^7. Final heights at 10^7 steps are 815,066 to 848,758 bits. No increasing closed periodic set (the Simons trap) was found in the finite search: perm_d with M <= 64, swT9 with M in {27, 54, 81, 108, 162, 216], T^-1 and perm_c with M <= 48. The search does find Simons' trap as the positive control. swT9's mod-27 pieces (F1) were verified for n <= 10^5. Corollary M3 says anything only for N > 2^357. Record cofactor on the orbit of 8: log2|m| = 1508 at step 19971 (EVIDENCE).",
+  "blocking_points": "No infinite orbit is proved for T, the T_D, perm_d or swT9. Lens (1): all known mechanisms are now excluded for every census permutation. For perm_d and swT9 the bounded-cofactor analogue (Prop P) is not written; for swT9 the normal form fails because the swap breaks the scaling about the centres. Lens (2): Cor M3 is a lower bound on total cycle length and only works for N > 2^357. A contradiction would need an o(N log N) upper bound, and nothing known gives one. The idea that a measure-invariance argument is blind to finite patterns is only a heuristic. Lens (3): no separation. Automatic separators are ruled out for aperiodic seeds (5b), and the funnels and ledger are reformulations. Quoted and unchecked: Mahler's S-unit theorem, Konieczny's Theorem B, and Lehmer's Table A.",
+  "next_steps": "1. Prove the Prop P analogue for perm_d. Use runs about its 2-adic centres 0, ±1, ±1/3 with link equations 5^k m - 2^e m' = Δ; the same Mahler argument should apply. That would remove all three mechanisms for perm_d too. 2. Make Cor M3 bite at moderate N. Replace Chebyshev in Lemma M2 by an exact or large-deviation bound on m_J; numerically m_J ≈ 1 + 0.05J. Then combine it with any proved upper bound on cycle length in terms of the cycle minimum, which needs the written-out two-logarithm bound sketched in round7/orbit8. 3. Look for a quantitative Prop P: a Baker-type lower bound on how fast run cofactors must grow along an infinite orbit, compared with the observed 0.075 bits/step.",
+  "summary": "Every REFEREE1 item is repaired. (1) The WRONG claim that all census siblings reduce to T is withdrawn and corrected: six 3:2-type permutations reduce (flipT = T(x+3)-3 and perm_c = T_5^-1 are added), and perm_d_s3 and swT9_s8 are named as not covered. Check R1 verifies both directions, with controls. (2) The GAP: fact (P) is now Proposition P (bounded run cofactors force a finite orbit), proved from Mahler's S-unit theorem, quoted from memory. The section 3 table and trichotomy are relabelled a survey Remark (EVIDENCE). (3) Cor M3's range is stated: N > 2^357 to beat the trivial bound. (4) Credits added: perm_swap_s8 and perm_b_s7 for the conjugacies, CLS-047 Theorem A for the perm_swap blocks. (5) Cor 2 now states F1 ⊆ N0\\P and F2 ⊆ P, and its proof shows where that is used. The 'every regular-language certificate' claim is reworded to 2^x3^y-automatic and congruence certificates for T only. The README's 'no automatic invariant separates the six orbits' is made conditional on the seeds being aperiodic. The section 4 heuristic is labelled, and 'minimum at most C L^κ' is marked as only sketched. The docstring timing is fixed. New work: Proposition 3' excludes the Simons trap for perm_d, swT9 and the inverse of every 3:2 permutation, so for all eight census permutations. Proposition 5a' extends the disjoint, return-free windows to ±10^7 steps (|k| > 2·10^7). The orbit of 8 and lenses (1) to (3) remain OPEN. Checks: /home/riv/Code/collatz/census/round8/existence/check_revision.py (quick and --full) exits 0, and a mutant exits 1. Outputs are in check_revision.out and check_revision_full.out. The original check_existence.py still exits 0. README.md has a 'Revision after REFEREE1' table; THEORY.md marks each revised passage."
+ },
+ "referee:existence": {
+  "verdicts": [
+   {
+    "claim": "Thm 1a: T is odd; negative integers give nothing new",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived; checked for |n|<1e5; cycles of -4 and -44 are the negatives of the cycles of 4 and 44."
+   },
+   {
+    "claim": "Thm 1b/1c: each of the 12 3:2 maps is f + D T((x-f)/D), D in {1,5,7} (6,4,2 maps)",
+    "verdict": "CONFIRMED",
+    "detail": "Proof re-derived. Independent enumeration of Definition 1 gives 12 maps with symmetric centres, D multiset 6/4/2, identity on [0,3000), wrong-scale mutation caught."
+   },
+   {
+    "claim": "Census list: six census permutations reduce to T or T^-1; perm_d and swT9 do not",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Identities re-checked from the census rules. Fix: README outcome (1) says 'T itself', but perm_c and perm_1932inv are inverses (reword). Non-reduction is only 'checked' and could be proved in one line by slopes and affineness mod 3."
+   },
+   {
+    "claim": "Remark 1: criterion for general 3:2 permutations of Z; asymmetric ones not affinely conjugate to T_D",
+    "verdict": "CONFIRMED",
+    "detail": "Criterion re-derived and matched exhaustively for |u|,|v|<=13; {0,1,11} example is a permutation."
+   },
+   {
+    "claim": "Thm 2: residue blocks mod m are <2,3>-orbits mod gcd(D,m)",
+    "verdict": "CONFIRMED",
+    "detail": "Proof re-derived; union-find agrees for all 12 maps and m<260 prime to 6; perm_swap mod 5 control works."
+   },
+   {
+    "claim": "Cor 2: automatic forward-closed sets are (P\\F2) u F1; no automatic separator for any seed (mod Konieczny)",
+    "verdict": "CONFIRMED",
+    "detail": "Checked against the exact round 7 Main Theorem statement; separator argument valid."
+   },
+   {
+    "claim": "Prop 3: no Simons trap for any 3:2 permutation of Z",
+    "verdict": "CONFIRMED",
+    "detail": "3-adic induction re-derived; trap searches find none for T, T^-1 or the asymmetric map; a toy map that has a trap is found."
+   },
+   {
+    "claim": "Prop 3': no Simons trap for perm_d, swT9 and inverses",
+    "verdict": "CONFIRMED",
+    "detail": "(a) and (c) re-derived. (b) uses the exact statements of the swT9 theorem (witness edges, Lemma 1 for all s); (F1) re-verified for n<1e5; trap searches empty."
+   },
+   {
+    "claim": "Prop P: bounded run cofactors imply a finite orbit (mod Mahler, quoted from memory)",
+    "verdict": "CONFIRMED",
+    "detail": "Proof valid. The quote matches the standard theorem (also from memory). Tested on cycles 4, 44, -4, -44 and 2 (no false escape) and on 44 rational periodic shadows of 8 (L=1..40, 53, 77, 106, 183); the only integer shadows are -1."
+   },
+   {
+    "claim": "Periodicity remark: D | 3^L - 2^{L+R}; 7 | D forces an even period",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived; verified on all the rational shadows."
+   },
+   {
+    "claim": "Thm M1: | |U_J(N)| - N m_J | <= 4^J + 2^{J-1}",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Proof re-derived. Exact m_J for J<=10; errors at most 1.7 for N=5000 and 20000, J<=8. Fix (nit): the numerical check is informative only for J<=6, since 4^J reaches N m_J."
+   },
+   {
+    "claim": "Lemma M2: m_J >= 0.0212 J - 1.83",
+    "verdict": "CONFIRMED",
+    "detail": "Tilt, optional stopping, overshoot and Chebyshev steps re-derived; constants recomputed; m_100=6.689 reproduced."
+   },
+   {
+    "claim": "Cor M3: total cycle length >= 0.0084 N log2 N - 2N; bites only for N > 2^357",
+    "verdict": "CONFIRMED",
+    "detail": "Algebra and thresholds (238.1, 357.1) verified."
+   },
+   {
+    "claim": "Haar x Lebesgue invariance (proved) and the counting stall heuristic",
+    "verdict": "CONFIRMED",
+    "detail": "Mass times scaling is 1 on each piece; the conclusion is correctly labelled a heuristic."
+   },
+   {
+    "claim": "Prop 5a/5a': the six orbits are pairwise disjoint with no return within +-1e7 steps, so |k| > 2e7",
+    "verdict": "CONFIRMED",
+    "detail": "Independent GMP recomputation of two full windows (8 forward, 80 backward) matches the hashes and final heights; first 2e5 hashes of all 12 windows match. Bucketed streaming test: all 120,000,006 values distinct."
+   },
+   {
+    "claim": "Prop 5b: an automatic separator exists iff a or b is periodic (mod K)",
+    "verdict": "CONFIRMED",
+    "detail": "Checked against the exact round 7 Corollary 1; both directions valid."
+   },
+   {
+    "claim": "Prop 5c: three funnels into the orbit of 8",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Exceptional sets confirmed for starts <30000; T^53(4055)=8; 62 on the 44-cycle, which is absent from all windows. Fix (nit): 'avoids them for +-2e6 steps' can now read +-1e7."
+   },
+   {
+    "claim": "Ledger of the 56 19-smooth rises",
+    "verdict": "CONFIRMED",
+    "detail": "Independent enumeration of 19-smooth numbers up to 4e11 gives exactly 56 rises with x<=1e11 (largest 158389); window assignments match exactly; minima of the off-window rises as stated. Completeness beyond rests on Lehmer, as quoted."
+   },
+   {
+    "claim": "Section 3 survey table / trichotomy (EVIDENCE) and lens items OPEN",
+    "verdict": "CONFIRMED",
+    "detail": "Labels honest; nothing claims to decide 8 or to prove an infinite orbit."
+   }
+  ],
+  "needs_repair": false,
+  "overall": "The report is in /home/riv/Code/collatz/census/round8/existence/REFEREE1.md and my check script is /home/riv/Code/collatz/census/round8/existence/referee1_check.py; both quick and --full exit 0. No GAP or WRONG: every proof checks out, given the external theorems it names. Nothing decides the orbit of 8 or proves an infinite orbit, and the tests on the known cycles, on negative integers and on 44 rational shadows of 8 confirm this. The author's quick checks reproduce their saved outputs. I did not run check_revision.py --full: its R5 section peaks near 3 GB. A bucketed streaming test replaced it and found all 120,000,006 window values distinct. My own GMP iterator (/tmp/claude-1000/-home-riv-Code-collatz/95c8fd82-0789-4372-a143-03ba1a39b98f/scratchpad/refwin.c) recomputed two full 10^7 windows exactly. Only minor fixes are needed: say 'T or T^-1' in README outcome (1); non-reduction of perm_d and swT9 could be proved in one line; extend 5c to 1e7; note that quick mode also rewrites scratch/chk_* and that R5 needs about 3 GB; the M1 check is weak for J>=7. The old REFEREE1.md was a complete report that the README answers, so before overwriting I kept copies as REFEREE1_prev.md and referee1_check_prev.py in the same folder. Nothing was committed."
+ },
+ "referee:cycle_equation": {
+  "verdicts": [
+   {
+    "claim": "Lemmas N, M, Λ, G (run form, minimum, closing identity, growth bounds, Lb)",
+    "verdict": "CONFIRMED",
+    "detail": "I re-derived each lemma line by line. The integer closing identity holds exactly on the 2-, 4- and 44-cycles. The growth bounds hold on 3000 random x below 2^300. Independent fixed-point Lb gives Lb(95,8)=24,905,221 and Lb(112,8)=343,270,320."
+   },
+   {
+    "claim": "Matveev (BMS 2006 Thm 9.4) quotation and constant",
+    "verdict": "CONFIRMED",
+    "detail": "I compared it verbatim with the arXiv PDF; the real-case statement matches. C=5.86e8, B<=2L and |Λ|>=|e^Λ-1|/2 are correct. The best-approximation property attributed to Khinchin is quoted from memory, but it is the standard Lagrange theorem. Cosmetic fix: cite the exact theorem numbers."
+   },
+   {
+    "claim": "A1: Lmax(r) and N0(r) table, NMAX=112,868,648,266",
+    "verdict": "CONFIRMED",
+    "detail": "Independent recomputation used my own rigorous θ interval (integer atanh series), my own continued fraction and Lb. My NMAX is identical. Every N0(r) and limiting q_k in the table agrees. THR/QK thresholds are sound, and 300 sampled REM entries dominate my exact forward chain."
+   },
+   {
+    "claim": "Theorem A: positive cycles with <=95 runs are exactly (1),(2 3),(4..6) and the 44-cycle",
+    "verdict": "CONFIRMED",
+    "detail": "The enumerator logic was re-derived. All 113 chunks cover [2,NMAX+1) with consistent counts and no overflow. I reran 3 chunks (first, middle, last) and the output is byte-identical. My own table-free brute force finds exactly minima 2, 4, 44 for min<=3e8."
+   },
+   {
+    "claim": "A2: sibling maps T_D",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The lemmas carry over with ±D. My brute force with my own N0_D reproduces c_D for D=5,13,23,47, and all 16 c_D/b_D pairs match. Fix: relabel as 'A1 PROVED for every T_D; enumeration tested only for <=10 runs and 16 values of D'."
+   },
+   {
+    "claim": "A3: a cycle through 8 has >=96 runs; with Theorem C only r>=112",
+    "verdict": "CONFIRMED",
+    "detail": "The minimum is 8 because 1..7 lie in other cycles. The least r with Lb(r,8)>3e8 is 112. Nit: the table says '6 log L' but the text says '6.5 log L'; 6.47 is correct."
+   },
+   {
+    "claim": "Theorem C: no return within 1.5e8 steps each way; L>3e8; r>=193,746,884",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "I re-derived the fastorbit block formulas and return detection. The single-step mode independently reproduces the logged checkpoints at 1e7 steps in both directions, and my Python matches at 1e6. The run-count convention was verified against my own iteration. The replay ends in the logged state. Fix: the replay start state bwd_144000034.raw exists only in a session scratchpad. Commit it, or the comparison cannot be re-run from the repo."
+   },
+   {
+    "claim": "Theorem B: L>=301,143,193",
+    "verdict": "CONFIRMED",
+    "detail": "I re-derived β=L'log(4/3)-F'log2+S and the harmonic bound over distinct integers. My own β bound from the raw files (328,879.7368) gives L'_min=1,143,193 exactly."
+   },
+   {
+    "claim": "Proposition D: the closing identity alone cannot rule out a cycle through 8",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The density 2δ statement (Weyl equidistribution) is correct. Fix: mark only the density statement as PROVED; 'cannot by itself rule out' is an informal interpretation."
+   },
+   {
+    "claim": "G: sufficient inequality (G_κ), data",
+    "verdict": "CONFIRMED",
+    "detail": "Correctly labelled OPEN/EVIDENCE. κ<1.443e8 suffices. The ratios 2.89, 3.61, 3.17 and the T_241 cycle through 2168 (L=260, ratio 33.85) are verified. Nit: the definition of A is worded oddly."
+   },
+   {
+    "claim": "Attacks: known cycles, negatives, rational shadow",
+    "verdict": "CONFIRMED",
+    "detail": "No argument decides the orbit of 8. Theorem A recovers the cycles through 4 and 44. Negative cycles are mirrors because T is odd. On the exact 183-periodic shadow (100 runs, min 8+7.95e-10, 286-bit denominator), the Lemma Λ, Lb_D and Theorem-B inequalities all hold, so they cannot exclude shadow-like behaviour."
+   }
+  ],
+  "needs_repair": false,
+  "overall": "Nothing in round8/cycle_equation is GAP or WRONG, and it does not claim to decide the orbit of 8. Theorems A, A1, A3, B and C hold up under independent re-derivation, an exact Matveev comparison, an independent recomputation of NMAX/N0/Lb, three enumeration chunks reproduced byte for byte, a table-free brute force to 3e8, and single-step orbit checks to 1e7 steps. The fixes needed are labels and reproducibility only: the A2 label, committing the Theorem C replay state, the wording of D, and nits. Report: /home/riv/Code/collatz/census/round8/cycle_equation/REFEREE1.md; check script: /home/riv/Code/collatz/census/round8/cycle_equation/referee1_check.py (exit 0; mutation tests detected)."
+ },
+ "referee:sixadic": {
+  "verdicts": [
+   {
+    "claim": "1 Thm 1/Cor 1.1/Lemma 1.2: homeomorphism of Z_6, 3-shift coding, x_3/x_2 split, periodic points r_w, invariant clopen sets trivial, oddness",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived. Level-wise tiling, oddness and the inverse branch rule checked by referee1_check.py 1a-1f."
+   },
+   {
+    "claim": "2 Thm 2: Haar -> (p past) x (q future), RN derivative 3^n/2^E_n = 1/real slope, adelic map preserves Lebesgue x Haar",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived; martingale identities E_q[3/2^a] = E_p[2^a/3] = 1 checked exactly."
+   },
+   {
+    "claim": "3 Thm 3(a)-(c): W = W_3 x W_2 wandering, translates = D_tau contains Omega (full measure), tau(Tx) = tau(x)+1, no periodic point in D_tau",
+    "verdict": "CONFIRMED",
+    "detail": "Disjointness via the cocycle identity S_{-j}(x) = -S_j(T^{-j}x) re-derived."
+   },
+   {
+    "claim": "3' Thm 3(d) clause: Z finite exactly on a set containing Omega",
+    "verdict": "WRONG",
+    "detail": "Counterexample: forward digits chosen so that S_n tracks 0.5 log n give S_n -> inf while sum exp(-S_n) ~ sqrt(n) -> inf (check 9a). Fix: say Z is finite mu-a.e. No other result depends on the clause; Z(Tx) = lambda_1 Z(x) and int_W Z = 1 are confirmed."
+   },
+   {
+    "claim": "4 mu(W) = 0.236891833789 x 0.210136239317 = 0.049779559077 with exact bounds; theta = 1",
+    "verdict": "CONFIRMED",
+    "detail": "My own integer DP at N = 1500 gives mu(W) in [0.0497795590773, 0.0497795590774] (width 5e-14). Density of W_H in Z equals U_H^+ U_H^- exactly for H <= 5."
+   },
+   {
+    "claim": "5 Thm 4: D_tau meager, W empty interior, heights unbounded/discontinuous on open sets",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "theory.md proves unboundedness only for tau, while the README says 'every height'. That is true via a short argument (U cap T^iU has positive measure for large |i|), which should be added. The proof of 4(c) should say m backward 1's then backward 0's forever."
+   },
+   {
+    "claim": "6 Prop 5.1 centre identity, Prop 5.2 window-shadow identity, Cor 5.3 no super-shadows",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived. Window shadows were built from the periodised word itself and checked exactly for B,F <= 20 on 8, -8, 4, 44. Near-collisions at L = 236 (Delta = +-1, distance 0.0386) and L = 901 (0.0483) reproduced."
+   },
+   {
+    "claim": "7 Prop 5.4 integers and height",
+    "verdict": "CONFIRMED",
+    "detail": "Distortion bound 1/(3m-1) per step re-derived."
+   },
+   {
+    "claim": "8 Prop 5.5: 8 in W iff all one-sided shadows < 8; 8 in W => 8 escapes; EVIDENCE to 1.5e6",
+    "verdict": "CONFIRMED",
+    "detail": "Equivalence checked exactly for |k| <= 150 on 8, 14, 4, 44 and mirrored on -8. 4 and 44 correctly come out not in W. Orbit of 8 recomputed exactly to +-1.5e6: no return, min S at n = 3 and n = -1, stored values match."
+   },
+   {
+    "claim": "9 Prop 6.1: mu(W|U) >= 1 - 10^-36000; 0 for 44",
+    "verdict": "CONFIRMED",
+    "detail": "S_N = 83981.191786 and S_-N = 88482.837650 recomputed exactly, so the bound is 10^-36473. Honest that it does not separate 8 from cycles of period > N."
+   },
+   {
+    "claim": "10 Thm 8: orbit minima have upper density <= mu(W), at most (mu(W)+o(1))X orbits meet [1,X]; same for T_D",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Proof correct. Lemma checked exactly above n_0(8) = 13186. For T_D the orbit-count corollary must account for sign-changing orbits: at most D/4 of them, so +O(D). Also state that n -> n/D permutes the residue classes."
+   },
+   {
+    "claim": "11 minima density EVIDENCE",
+    "verdict": "CONFIRMED",
+    "detail": "Independent rerun to 1e5 with H = 300: real minima = W_H membership, density 0.04995."
+   },
+   {
+    "claim": "12 integer periodic points of period <= 22 are 0 and the known cycles with mirrors",
+    "verdict": "CONFIRMED",
+    "detail": "Independent enumeration to L = 13 (2.4e6 words). words.c reviewed; int64 ranges safe. L = 22 not redone."
+   },
+   {
+    "claim": "13 no cycles of T of length <= 15600 except the four known",
+    "verdict": "CONFIRMED",
+    "detail": "Minimum bound re-derived. Bound values 2227744 and 35316059 reproduced. My own search to L = 1000 (candidates to 2.23e6) finds only 1, 2, 4, 44. The 15600 run itself was not redone."
+   },
+   {
+    "claim": "14 complete T_D census D <= 1000, L <= 200: 3929 positive, 725 mixed",
+    "verdict": "CONFIRMED",
+    "detail": "Counts recounted. My word enumeration plus Moebius inversion equals the stored census for all D and L <= 12. My own search equals it for D in {5,7,11,13,25,467}, L <= 30."
+   },
+   {
+    "claim": "15 Family F1, F2, F3",
+    "verdict": "CONFIRMED",
+    "detail": "F1 inequality holds for every L in [1548, 6000]. F2 and F3 re-derived."
+   },
+   {
+    "claim": "16 counting heuristic EVIDENCE",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "1881 and 236 for D = 467 recounted. The T_5137 L = 53 figure (2262) has no stored output; I reproduced it with ./cyclesD 53 5137 5137 and it should be stored. Wording 'exceed by factors 0.85' should be 'differ by'."
+   },
+   {
+    "claim": "17 shadowing spectrum EVIDENCE",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The '3^-L times 10 to 400' claim is false: the factors range from 18.7 to 1940 (L = 6), with 1157 at L = 11 and 1005 at L = 13. The 'defect-1 at L = 1,3,4,5,9,10,...' list is where the best joint word has defect 1; defect-1 words also exist at L = 2 and 7. 'Mostly start with 8's itinerary' holds for only 5 of 10 records."
+   },
+   {
+    "claim": "18 no return of 8 within 1e7 steps",
+    "verdict": "CONFIRMED",
+    "detail": "Recomputed exactly to 1.5e6 in both directions; the 1e7 run was not redone."
+   },
+   {
+    "claim": "README stall paragraph: proving 8 in W is equivalent to the open problem up to the 5.4(c) gap",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The 5.4(c) gap concerns D_tau. Escape does not give 8 in W without the extra distortion condition stated in Prop 5.5. Replace W by D_tau or add that condition."
+   }
+  ],
+  "needs_repair": true,
+  "overall": "I refereed census/round8/sixadic. Nothing in the folder decides the orbit of 8, and nothing implies that 4 or 44 escapes. The core results hold up: the coding, the measure, dissipativity, mu(W) = 0.049779559077, Prop 5.5, Theorem 8 and the cycle classifications. needs_repair is true because one PROVED clause is false. Theorem 3(d) says Z is finite on all of Omega; that is wrong, and it should say finite mu-almost everywhere. Smaller wording fixes are needed in five places: 'every height' in README item 5, the T_D orbit count in Theorem 8, W versus D_tau in the README stall paragraph, two misstatements in the shadowing EVIDENCE (factors 19 to 2000, not 10 to 400, and the defect-1 list), and the T_5137 figure, which has no stored output. My script /home/riv/Code/collatz/census/round8/sixadic/referee1_check.py passes 31 of 31 in --full mode (112 s, under 1 GB), and --mutate makes it exit 1. The author's check.py passes. The report is /home/riv/Code/collatz/census/round8/sixadic/REFEREE1.md. Not redone: words to L = 22, cyclesG to L = 15600, minima to 1e7 and cocycle to 1e7; each was sampled at a smaller size."
+ },
+ "repair:sixadic": {
+  "folder": "/home/riv/Code/collatz/census/round8/sixadic/",
+  "outcome": "All REFEREE1 items are repaired. The false clause of Theorem 3(d) is withdrawn and replaced by a proved corrected statement plus a proved counterexample (Remark 3.1). The gap behind README item 5 is closed by a new theorem with proof, Thm 4(d). The T_D clause of Theorem 8 is justified and its orbit count corrected to +D/2. The README stall paragraph and the EVIDENCE wording for items 16 and 17 are corrected. The T_5137 run is stored, cyclesD.c now warns when its output is truncated, and the minor honesty items are fixed. A recount shows the referee's \"13 defect-1 words at L = 7\" is 12. check.py passes (ALL CHECKS PASSED, 6 s, 4 mutation tests). The orbit of 8 is still OPEN. Nothing was committed.",
+  "theorems": [
+   {
+    "name": "Thm 3(d) (corrected)",
+    "statement": "Z = sum_n exp(-S_n) is finite mu-a.e. (wherever liminf S_n/|n| > 0 at both ends). {Z < inf} is invariant, Z(Tx) = lambda_1 Z(x), H = log Z satisfies H(Tx) = H(x) + S_1 there, and int_W Z = 1. The old clause 'finite on a set containing Omega' is withdrawn as FALSE.",
+    "status": "PROVED"
+   },
+   {
+    "name": "Remark 3.1 (counterexample)",
+    "statement": "Greedy forward digits with target (1/2)log(n+1) and backward digits all 0 give a point of Omega and of D_tau with g(n) - (3/2)log(3/2) <= S_n <= g(n) + log(4/3), so Z = infinity.",
+    "status": "PROVED (numerically illustrated by revision1_check.py R1)"
+   },
+   {
+    "name": "Thm 4(c) proof fix",
+    "statement": "To push the minimum into the past, use forward 1's, then m backward 1's followed by backward 0's forever.",
+    "status": "PROVED"
+   },
+   {
+    "name": "Thm 4(d) (new)",
+    "statement": "Every measurable height on a T-invariant set D' of positive measure has mu(U cap D') > 0 on every nonempty open U, and is essentially unbounded above and below there.",
+    "status": "PROVED"
+   },
+   {
+    "name": "Prop 5.4(c) addition",
+    "statement": "Z(n) <= e^{sup|eps|} n sum_k 1/T^k(n) < infinity, proved directly without Thm 3(d).",
+    "status": "PROVED"
+   },
+   {
+    "name": "Thm 8, T_D clause",
+    "statement": "n -> n/D permutes the classes mod 3^H 2^{2H}, so the density bound mu(W) holds for T_D. The number of T_D-orbits meeting [1,X] is at most (mu(W)+o(1))X + D/2, since sign-changing orbits have a crossing point in (0, D/4) with branch 1 or in (-D/4, 0) with branch 2.",
+    "status": "PROVED (residue claim checked exactly for H<=4)"
+   },
+   {
+    "name": "README stall paragraph",
+    "statement": "Membership of 8 in D_tau is equivalent to escape, up to the 5.4(c) gap. W additionally needs every shadow r_k < 8.",
+    "status": "PROVED (statements); orbit of 8 OPEN"
+   },
+   {
+    "name": "Shadow spectrum (item 17)",
+    "statement": "distance * 3^L lies between about 19 and 2000. The best joint approximation has defect 1 at L = 1,3,4,5,9,10,12,14,21,22. Defect-1 words also exist at L = 2 (1 word) and L = 7 (12 words, N = 139). 5 of the 10 records start with 8's itinerary.",
+    "status": "EVIDENCE (exact finite facts)"
+   },
+   {
+    "name": "Item 16 T_5137",
+    "statement": "L = 53: 2262 = 2 x 1130 positive + 2 mixed, against 2381.1 predicted. Stored in out/cyclesD_L53_D5137.txt. The exact F3 averages differ from (H) by factors 0.85-4.1.",
+    "status": "EVIDENCE"
+   }
+  ],
+  "bounds": "No numerical bound changed. mu(W) = 0.049779559077. The density of orbit minima is at most mu(W). The T_D orbit count is now at most (mu(W)+o(1))X + D/2. The cycle classifications (T to L = 15600, T_D for D <= 1000 to L = 200) are unchanged.",
+  "blocking_points": "The orbit of 8 is still OPEN: membership of 8 in D_tau is a condition on its whole infinite itinerary. The lower bound for the density of orbit minima is still OPEN. The long runs (words to L = 22, cyclesG to 15600, minima to 1e7, cocycle to 1e7) were not redone, per the resource rules. The referee confirmed them only by sampling.",
+  "next_steps": "Send the revised folder to a second referee, focusing on Thm 4(d), Remark 3.1 and the D/2 sign-change count. Optionally store an exact-arithmetic version of R1. Optionally give cyclesD.c a dynamic output buffer instead of a warning.",
+  "summary": "I repaired every item in REFEREE1 inside /home/riv/Code/collatz/census/round8/sixadic/. Nothing was committed, and the orbit of 8 is still OPEN.\n\n**theory.md** (each change marked [Rev. R1]):\n- **Thm 3(d):** the clause \"Z is finite on a set containing Omega\" is withdrawn as false. It now says Z is finite mu-a.e.\n- **Remark 3.1:** a proved counterexample, a point of Omega and of D_tau with Z = infinity.\n- **Ville's inequality:** the step the first version called \"optional stopping\" is now named correctly.\n- **Thm 4(c):** the proof is fixed (m backward 1's, then backward 0's forever).\n- **Thm 4(d), new:** every measurable height on a positive-measure invariant set is essentially unbounded above and below on every open set.\n- **Prop 5.4(c):** finiteness of Z(n) is now proved directly, without Thm 3(d).\n- **Prop 6.1:** a note on how weak the statement is.\n- **§7:** the shadow factor is corrected to \"about 19 to 2000\". The defect-1 statement is restated. The referee's count of 13 defect-1 words at L = 7 is wrong; the exact count is 12. \"Exceed\" is now \"differ\". The T_5137 figure now has a source.\n- **Thm 8:** the T_D residue argument is added. The T_D orbit count is now +D/2, not the referee's D/4, because orbits can change sign in either direction.\n\n**README.md:** items 3, 5, 10, 16 and 17 are corrected. The stall paragraph now says D_tau (W needs the extra condition from Prop 5.5). The list of external results is corrected and the file list updated. A new section \"Revision after REFEREE1\" has a table with each item, its repair and its status.\n\n**Code and data:**\n- `revision1_check.py`, new: checks R1-R4, with a `--mutate` mode that exits 1.\n- `cyclesD.c`: now prints a truncation warning; rebuilt.\n- `census_D.py`: now reads the T_5137 run (2262 found, 2381.1 predicted) and scans the stored census for truncation.\n- `out/cyclesD_L53_D5137.txt`: the new T_5137 run (3.7 s).\n- `out/census_D.txt`: refreshed; identical to before apart from the new T_5137 line.\n- `check.py`: docstring corrected, the new checks added. It passes in 6 s with 4 mutation tests.\n\nEvery run used `ulimit -v 4000000; nice`, one job at a time. No large file was regenerated."
+ },
+ "referee2:sixadic": {
+  "verdicts": [
+   {
+    "claim": "1 Thm 1 / Cor 1.1 / Lemma 1.2: homeomorphism of Z_6, 3-shift coding, x_3/x_2 split, periodic points r_w, trivial invariant clopen sets, oddness",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived. Forward 7-cylinders are exactly the classes mod 3^7 and backward cylinders have measure 2^-E' (referee2_check rows 1d, 1c)."
+   },
+   {
+    "claim": "2 Thm 2: Haar to (p past) x (q future), RN derivative 3^n/2^E_n = 1/slope, adelic map preserves Lebesgue x Haar",
+    "verdict": "CONFIRMED",
+    "detail": "The Jacobian 3*2^-a, the product formula and the adelic Jacobian 1 were re-derived."
+   },
+   {
+    "claim": "3 Thm 3(a)-(d) (corrected: Z finite mu-a.e.) plus Remark 3.1 counterexample",
+    "verdict": "CONFIRMED",
+    "detail": "Both inductions of Remark 3.1 redone by hand. Independent numerics: bounds hold to n = 2e5 with S recomputed from the integer E; partial sum 966 = 2.16 sqrt(n); digits realised by an integer under T."
+   },
+   {
+    "claim": "4 mu(W) = 0.049779559077, theta = 1 exact",
+    "verdict": "CONFIRMED",
+    "detail": "Own integer DP with the Ville tail at N = 1200 gives mu(W) in [0.0497795590765, 0.0497795590822]. E_q[3/2^a] = E_p[2^a/3] = 1 exactly. Ville's maximal inequality is quoted correctly and the folder says it is quoted from memory."
+   },
+   {
+    "claim": "5 Thm 4(a)-(d): D_tau meager, W empty interior, tau and every measurable height essentially unbounded on open sets",
+    "verdict": "CONFIRMED",
+    "detail": "The new 4(d) mixing proof and the corrected 4(c) construction are both valid."
+   },
+   {
+    "claim": "6 Prop 5.1, 5.2, Cor 5.3",
+    "verdict": "CONFIRMED",
+    "detail": "Exact checks: centre identity on 300 random rationals; window identity for B,F <= 12 on 8, -8, 4, 44, 14, 3/5; Cor 5.3 on all words with L <= 9."
+   },
+   {
+    "claim": "7 Prop 5.4",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived. The direct proof that Z(n) is finite is valid."
+   },
+   {
+    "claim": "8 Prop 5.5 (8 in W iff all one-sided shadows < 8; 8 in W implies escape) plus EVIDENCE to 1.5e6",
+    "verdict": "CONFIRMED",
+    "detail": "Sign identity and the equivalence checked exactly for |k| <= 300 on 8, -8 (mirrored), 4, 44, 14. The orbit of 8 was recomputed exactly to 2e5 each way and matches the stored samples."
+   },
+   {
+    "claim": "9 Prop 6.1",
+    "verdict": "CONFIRMED",
+    "detail": "The inequality is valid and gives 0 for 44. The folder honestly calls it weak."
+   },
+   {
+    "claim": "10 Thm 8: orbit minima upper density <= mu(W); T_D orbit count (mu(W)+o(1))X + D/2",
+    "verdict": "CONFIRMED",
+    "detail": "Lemma checked exactly above n0(H) for (H,D) = (5,1), (6,1), (5,5), (5,7); residue densities checked for new D. The sign-change structure was verified, and the author's D/2 (correcting REFEREE1's D/4) is right."
+   },
+   {
+    "claim": "11 minima density EVIDENCE",
+    "verdict": "CONFIRMED",
+    "detail": "The quick rerun reproduces 4995/1e5."
+   },
+   {
+    "claim": "12 integer periodic points of period <= 22",
+    "verdict": "CONFIRMED",
+    "detail": "Own enumeration to L = 13 agrees; words.c reviewed."
+   },
+   {
+    "claim": "13 no cycles of T of length <= 15600 except the four known",
+    "verdict": "CONFIRMED",
+    "detail": "Own minimum-bound search to L = 700 (candidates <= 2,227,740) finds only 1, 2, 4, 44. The bound for L <= 15600 is attained at L = 14936 (35,316,022.04) and reproduces the stored 35,316,059 with the margin."
+   },
+   {
+    "claim": "14 T_D census D <= 1000, L <= 200 (3929 positive, 725 mixed)",
+    "verdict": "CONFIRMED",
+    "detail": "Counts recounted. An own search for 18 new D at L <= 30 matches the stored census exactly."
+   },
+   {
+    "claim": "15 F1, F2, F3",
+    "verdict": "CONFIRMED",
+    "detail": "D >= 3^L/2, so infinitely many distinct D occur; the D^0.98 bound was sampled for L from 1548 to 4000."
+   },
+   {
+    "claim": "16 heuristic (H) EVIDENCE incl. T_5137",
+    "verdict": "CONFIRMED",
+    "detail": "Stored run present: 2*1130 + 2 = 2262 cycles."
+   },
+   {
+    "claim": "17 shadowing spectrum EVIDENCE",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Factors 18.7 to 1940 confirmed; 12 defect-1 words at L = 7 confirmed (REFEREE1's 13 was wrong). Fix N3: 'about 7, near rho_+-' is loose. The best split lies just outside [h_-, h_+] = [7.92, 8.20], at about 5.7 to 7.6."
+   },
+   {
+    "claim": "18 no return of 8 within 1e7",
+    "verdict": "CONFIRMED",
+    "detail": "Exact to 2e5 here and to 1.5e6 by REFEREE1. The stored 1e7 run was not redone."
+   },
+   {
+    "claim": "theory.md section 6 EVIDENCE bullet: '97 of them ... i.e. are orbit minima'",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "N1: these are horizon-2000 orbit-segment minima. Only 8 is provably an orbit minimum. Reword."
+   },
+   {
+    "claim": "Rev. R1 (G): census scanned for truncation warning",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "N2: the scan is vacuous because the stored census predates the warning. No truncation is shown by size instead: max 4569 bytes per D against a 190000-byte buffer. Reword."
+   }
+  ],
+  "needs_repair": false,
+  "overall": "Second referee pass on round8/sixadic. Every REFEREE1 item was honestly and correctly resolved. On two points the author correctly overrode the referee: the T_D orbit count needs D/2, not D/4, and there are 12 defect-1 words at L = 7, not 13. Every PROVED statement was re-derived line by line, with no GAP or WRONG found. No argument decides the orbit of 8 or proves an infinite orbit: each escape statement has a hypothesis (membership in W or D_tau, or Z finite) that fails on 1, 2, 4, 44, their negatives, T_D cycles and the rational shadows of 8, and that was tested. The author's check.py passes (6 s). My independent script /home/riv/Code/collatz/census/round8/sixadic/referee2_check.py passes 34/34 in quick mode (7 s) and in --full mode (70 s). Its --mutate and --mutate-ladder modes both exit 1. Five wording nits remain (N1-N5 in /home/riv/Code/collatz/census/round8/sixadic/REFEREE2.md); none affects a theorem. Long runs were not redone and were sampled at smaller sizes. All runs used ulimit -v 4000000 and nice, one at a time."
+ },
+ "referee:word": {
+  "verdicts": [
+   {
+    "claim": "R1: x_{-8e6}..x_{8e6} pairwise distinct, so L > 16,000,000",
+    "verdict": "CONFIRMED",
+    "detail": "I wrote my own GMP generator (scratchpad reforb.c) keyed on (bit length, x mod 2^61-1). It found 0 collisions among 16,000,001 values. Its letters and endpoints are byte-identical to data/s8.*. The failure path works: on the 44-cycle it reports the expected collisions."
+   },
+   {
+    "claim": "R2: phase-closure lemma dist(D(M),Z) <= M 2^{-V(M)}",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived line by line: the step identity, both height bounds, the crossing value V, and |eta| <= 0.962 2^{-V}. The hypothesis V >= 1 is not needed. Each proof step tested on 3,240 applicable segments with 0 failures: the cycles (1), (2 3), (4..6) and the 44-cycle, 75 rational cycles of sibling maps, and my own shadow of 8. Smallest slack 2.22. A mutation is caught."
+   },
+   {
+    "claim": "R3: if 8 is periodic then L >= 18,749,325",
+    "verdict": "CONFIRMED",
+    "detail": "My own rigorous interval scan (own log2 by squaring, 2^-200 bounds) gives M* = 2,749,325 and 86 non-excluded M, matching the folder. The method does not exclude the true period of 4, of 44, or of two-sided rational shadows of 8. Minor fix: the smallest distance is 1.652e-8, not 1.66e-8."
+   },
+   {
+    "claim": "R4: self-tests (168 cycles, 4/44, shadows 183/16689/24663, mutation)",
+    "verdict": "CONFIRMED",
+    "detail": "A re-run of closure.py matches the README. The committed out/closure.txt is stale (it shows 183, 183, 24663) and should be regenerated."
+   },
+   {
+    "claim": "R5: orbit finite iff word or run sequence eventually periodic",
+    "verdict": "CONFIRMED",
+    "detail": "Follows from injectivity of the word map on Z_3 and on Z_2. A constant word occurs only for 0 and ±1."
+   },
+   {
+    "claim": "R6: transducer form; zero input = T; infinitely many states",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived and random tests pass. The link to round7/rigidity relies on Konieczny's Theorem B, which is quoted and was not checked here."
+   },
+   {
+    "claim": "R7: 3-adic and 2-adic expansions of 8",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived both. My own checks mod 3^400 and 2^{A_400} pass. Nits: A_i is used for two different things, and the sentence '8 periodic iff the two series have the same rational sum' is muddled."
+   },
+   {
+    "claim": "R8: T(-n) = -T(n)",
+    "verdict": "CONFIRMED",
+    "detail": "Checked by hand and for |n| <= 2e5."
+   },
+   {
+    "claim": "R9: non-periodicity criteria (runs, drift, mechanical word, rho, p(n))",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Drift values for the 4- and 44-cycles and rho(10..13) were reproduced. Fix: the displayed constant 3.11 gives only k <= 1.963 + 0.1532 L. The sharp crossing constant 3.0994 gives the stated 1.96 + 0.1532 L. State 3.10, or write 1.97."
+   },
+   {
+    "claim": "R10: no criterion depending on finitely many letters, bits or heights can certify escape",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Read literally it is false: 'x_0 = 8' depends on one height. The approximation theorem (quoted correctly) supports only a restricted form: criteria valid for all positive rational orbits, depending on finitely many letters, residues or leading bits, and on heights only through open conditions. 'Must use integrality at infinitely many times' is heuristic and should be relabelled as a remark."
+   },
+   {
+    "claim": "R11: no potential log2 x + g(x mod m) is monotone",
+    "verdict": "CONFIRMED",
+    "detail": "x ≡ 0 mod 3m gives T(x) = 2x/3 ≡ 0 mod m."
+   },
+   {
+    "claim": "R12: gamma_+ and gamma_-, tail < 2^-100 from j = 1194 / 1269",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Digits and thresholds reproduced. gamma_± are eps_{±N}, not 'limits': if 8 is periodic, eps has no limit."
+   },
+   {
+    "claim": "R13: the 11-word is mechanical on 0..8e6; backward mismatches only at j = 0, 1",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Reproduced exactly for j < 2000 and with uint64 phases beyond. Margins: 4.6e-7 forward, 6.7e-9 backward. §1 formula 'binary length = floor(3 + gamma + E_j - j log2 3)' is off by one at every j and should be floor(log2 x_j). The 4-bit mismatches were not re-checked."
+   },
+   {
+    "claim": "R14: word statistics",
+    "verdict": "CONFIRMED",
+    "detail": "Sample re-checked: letter counts, p(11..13), the missing factor 022110200022, longest repeat 28 (none of length 29), longest run 16, run histogram. Labelled EVIDENCE as an interpretation, which is appropriate."
+   },
+   {
+    "claim": "R15 / Outcome: orbit of 8 undecided",
+    "verdict": "CONFIRMED",
+    "detail": "Honest. Nothing in the folder decides the orbit of 8, and the lemma does not prove that 4, 44 or any shadow escapes."
+   }
+  ],
+  "needs_repair": true,
+  "overall": "The main results (R1, R2, R3: if 8 is periodic, its period is at least 18,749,325) are confirmed by an independent GMP orbit run, a line-by-line re-derivation of the lemma, and an independent rigorous interval scan that reproduces M* = 2,749,325 and the 86 non-excluded values. The method does not exclude the true period of the known cycles or of rational shadows. Repairs needed are textual: R10 overreaches as literally stated (restate its scope); §1 has an off-by-one in the bit-length formula; the R9 constant 3.11 should be 3.10; gamma_± are not limits; out/closure.txt is stale; the minimum distance is 1.652e-8. Report: /home/riv/Code/collatz/census/round8/word/REFEREE1.md. Check script: /home/riv/Code/collatz/census/round8/word/referee1_check.py (ALL PASS)."
+ },
+ "repair:word": {
+  "folder": "/home/riv/Code/collatz/census/round8/word/",
+  "outcome": "I repaired every REFEREE1 item. Nothing was committed and nothing under data/ was regenerated. The orbit of 8 is still OPEN. The main results (R1, R2, R3: if 8 is periodic then L >= 18,749,325) are unchanged and the referee had confirmed them. One claim was false as worded and is now withdrawn and restated: R10. Two statements were wrong and are corrected: the off-by-one bit-length formula in §1 and the R9 constant. Several overstatements were reworded. check_all.py passes under ulimit -v 4000000; nice (4m27s), with output in out/check_all.txt.",
+  "theorems": [
+   {
+    "name": "R1",
+    "statement": "x_{-8e6},...,x_{8e6} are pairwise distinct, so L > 16,000,000",
+    "status": "COMPUTED exactly; the referee confirmed it with an independent generator"
+   },
+   {
+    "name": "R2 phase-closure lemma",
+    "statement": "For a T-orbit segment y_0..y_M of rationals >= 1: dist(D(M),Z) <= M 2^{-V(M)}",
+    "status": "PROVED (referee confirmed; it holds even without the V >= 1 hypothesis)"
+   },
+   {
+    "name": "R3",
+    "statement": "If 8 is periodic then L >= 18,749,325 (every M < 2,749,325 is excluded; 86 M are not excluded up to 2,749,420; the min distance over the excluded range is 1.6522e-8 at M = 336,290)",
+    "status": "PROVED. The min distance is now computed in 300-bit fixed point and asserted, replacing the old 1.66e-8. Context: ../cycle_equation Theorem C states L > 3e8, which I did not recheck; if it stands, the numeric value here is superseded."
+   },
+   {
+    "name": "R9 run bound",
+    "statement": "A cycle through 8 of period L has max x_p <= 2^{K + c1c2 L} with K = c1 log2 9 + 3c2 = 3.0994, so every run has k <= 1.96 + 0.1532 L, and the observed run of 16 forces L >= 92",
+    "status": "PROVED. The constant was corrected from 3.11 and the +1 is handled. The range L <= 1e5 is checked in floating point in phases.py and larger L is analytic."
+   },
+   {
+    "name": "R10 (restated)",
+    "statement": "Take a criterion that depends only on residues mod M (including letters) at finitely many times, on finitely many leading bits, and on heights only through open conditions. If it holds at 8, it also holds at a periodic positive rational point. So no such criterion whose proof covers all positive rational orbits can certify escape. The old wording ('finitely many letters, bits or heights') is withdrawn as WRONG, with counterexample 'x_0 = 8'.",
+    "status": "PROVED from the quoted approximation theorem of results/perm_1932_s8.md (not re-proved). The sentence 'must use integrality at infinitely many times' is downgraded to a heuristic remark."
+   },
+   {
+    "name": "R12",
+    "statement": "gamma_+ := eps_N, gamma_- := eps_{-N}; eps_j is constant to 2^-100 for j >= 1194 (fwd) and j >= 1269 (bwd) on the computed range. These are values at the ends of the range, not limits.",
+    "status": "COMPUTED (the wording 'limits' was removed everywhere)"
+   },
+   {
+    "name": "R13 corrected formula",
+    "statement": "floor(log2 x_j) = bitlen - 1 = floor(3 + gamma_+ + E_j - j log2 3) for 0 <= j <= 8e6. Backward, floor(log2 x_{-j}) = floor(3 + gamma_- - E'_j + j log2 3) except at j = 0. The old form with bitlen fails at every j checked.",
+    "status": "COMPUTED (exact for j < 2000; beyond that from the rotation phase with margin 2.9e-9)"
+   },
+   {
+    "name": "R7 sentence",
+    "statement": "'8 is periodic iff the two series have the same rational sum'",
+    "status": "WITHDRAWN as muddled, since both series always sum to 8. The backward weights A_i were renamed F_i."
+   },
+   {
+    "name": "R15",
+    "statement": "Escape of 8",
+    "status": "OPEN"
+   }
+  ],
+  "bounds": "If 8 is periodic then L >= 18,749,325 (PROVED here). The run bound is k <= 1.96 + 0.1532 L, and the observed run of 16 gives only L >= 92. The sibling folder ../cycle_equation states L > 3e8, which was not rechecked here.",
+  "blocking_points": "I did not re-prove the quoted approximation theorem (perm_1932_s8.md), so R10 rests on it. Fact (P) is partly a sketch in its source and is now used only in remarks. The R6 link to round7/rigidity depends on Konieczny's Theorem B, which is quoted and unchecked. The referee did not re-check the 4-bit mismatch lists in R13. Past M* = 2,749,325 the closure lemma is silent, so further progress needs iteration or a new idea.",
+  "next_steps": "1. Recheck ../cycle_equation Theorem C (L > 3e8). If it holds, rerun the closure scan on those longer windows to measure what the lemma adds there. 2. Optionally rerun referee1_check.py against the revised scripts; no data changed, so it should still pass. 3. Get a second referee pass on the restated R10 and its leading-bit argument.",
+  "summary": "I edited the files in /home/riv/Code/collatz/census/round8/word/: README.md, closure.py, closure_indep.py, phases.py and windows.py, and regenerated out/closure.txt, out/closure_indep.txt, out/phases.txt and out/check_all.txt.\n\nREADME.md: R10 is withdrawn and restated with a proof, and the 'infinitely many times' sentence is now a remark. The §1 off-by-one formula is corrected. The R9 constant 3.11 is replaced by 3.0994 with the +1 handled. The γ± are now defined as ε_{±N}, not limits. The min distance is now 1.652e-8. 'Re-derived independently' is reworded, and the referee's interval scan is cited as the independent check. The muddled R7 sentence is withdrawn and A_i in §2.2 is renamed F_i. Facts (N), (S) and (P) are now defined, with (P) used only in remarks. The §1 'nothing better holds' and 'simpler description' overstatements are fixed. There is a new section, \"Revision after REFEREE1\", with a table of every item and its status, plus a note that ../cycle_equation states L > 3e8.\n\nScripts: closure.py now computes the min distance in 300-bit fixed point and asserts it. closure_indep.py no longer loses precision in the fractional part of D, now asserts the threshold, the count of 86 and the min distance, and is relabelled as a second code path. phases.py now checks the corrected bit-length formula (exact for j < 2000, and it confirms the old form fails), the R9 constant K = 3.0994, the run bound and L >= 92. It memory-maps the data and chunks its large temporary. windows.py also memory-maps the data.\n\nAll runs were done one at a time under ulimit -v 4000000; nice. check_all.py ends with ALL CHECKS PASS."
+ },
+ "referee2:word": {
+  "verdicts": [
+   {
+    "claim": "R1: x_{-8e6}..x_{8e6} are pairwise distinct, so L > 16,000,000",
+    "verdict": "CONFIRMED",
+    "detail": "Checked on a sample, independently. I recomputed x_0..x_150000 and x_-1..x_-150000 in Python: letters, bit lengths and low 64 bits all agree with data/, and the values are distinct under a new key (bit length, x mod 2^89-1). Walking 25k steps in each direction from the endpoints in s8.end also agrees with the data. The full 8M distinctness was not redone; it rests on windows.py and on REFEREE1's GMP run."
+   },
+   {
+    "claim": "R2: phase-closure lemma dist(D(M),Z) <= M 2^{-V(M)}",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived line by line. I tested every proof step separately on 6,880 segments: the four integer cycles, 74 positive rational cycles of the sibling maps and 300 random integer segments. There were 0 failures and the minimum slack was 2.217. Dropping the -c1c2 M term from V produces 5,106 failures, so the test can fail."
+   },
+   {
+    "claim": "R3: if 8 is periodic then L >= 18,749,325",
+    "verdict": "CONFIRMED",
+    "detail": "My own scan uses fixed-point atanh logarithms at 420 bits. It gives M* = 2,749,325, 86 non-excluded M while V >= 3, no comparison within 1e-6 of the threshold, and a minimum distance of 1.65222e-8 at M = 336,290. The application is valid: R1 gives M >= 1 and every height is >= 8. The number is superseded if cycle_equation Theorem C (L > 3e8) stands; the README says so honestly."
+   },
+   {
+    "claim": "R4: the lemma never excludes a true period (168 cycles, the 4- and 44-cycles, shadows; mutation test)",
+    "verdict": "CONFIRMED",
+    "detail": "closure.py re-run gives the README counts. In my own tests no true period is excluded: all window splits of (1), (2 3), the 4-cycle and the 44-cycle, sibling cycles, and two shadows of 8 I built myself (periods 4769 and 4585, following 300 and 900 branches of 8). In particular it does not prove that 4 or 44 escapes. Under the mutation, 2,705 true periods would be excluded."
+   },
+   {
+    "claim": "R5: orbit finite iff the word is (eventually) periodic, the runs are, or the backward word is",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived from the injectivity of the 3-adic and 2-adic codings. I checked the cylinder property exhaustively for k <= 8, and the backward version for weight E <= 12."
+   },
+   {
+    "claim": "R6: transducer form, zero input = T, infinitely many inequivalent states",
+    "verdict": "CONFIRMED",
+    "detail": "The identity T^j(n) = T^j(n mod 3^j) + 2^{E_j}(n div 3^j) holds on random tests, and A_2 = 15. The no-finite-transducer claim holds when read on the full cylinders r_j + 3^j Z_3. The link to round7/rigidity depends on Konieczny's Theorem B; the README marks this as quoted."
+   },
+   {
+    "claim": "R7: 3-adic and 2-adic expansions of 8",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived both unrollings; my own check holds mod 3^3000 and mod 2^{F_3000}."
+   },
+   {
+    "claim": "R8: T(-n) = -T(n)",
+    "verdict": "CONFIRMED",
+    "detail": "Checked for 0 <= n <= 1e5. Negative orbits mirror positive ones, and the lemma needs heights >= 1."
+   },
+   {
+    "claim": "R9: criteria (run bound k <= 1.96 + 0.1532 L, epsilon drift, mechanical 11-word, rho(k) <= L, p(n) <= L)",
+    "verdict": "CONFIRMED",
+    "detail": "K = 3.0994 is verified, and the bound holds for every L <= 2e5 with margins covering larger L. A run of 16 forces L >= 92, and a maximal run of length k forces x >= 3^k - 1. The drifts -0.0751875 and 0.0195500 check out, as do rho(10..13)."
+   },
+   {
+    "claim": "R10 (restated): finite-open criteria cannot certify escape",
+    "verdict": "CONFIRMED",
+    "detail": "The quoted approximation theorem matches the statement in results/perm_1932_s8.md word for word. It is labelled as quoted and is not re-proved. The restated proof is correct: congruences, one-sided approximation for leading bits, open conditions."
+   },
+   {
+    "claim": "R11: no potential log2 x + g(x mod m) is monotone",
+    "verdict": "CONFIRMED",
+    "detail": "x = 0 mod 3m gives T(x) = 2x/3 = 0 mod m; checked."
+   },
+   {
+    "claim": "R12: gamma_+ and gamma_- are values at +-N; tail < 2^-100 from j = 1194 forward and 1269 backward",
+    "verdict": "CONFIRMED",
+    "detail": "Digits recomputed from s8.end with my own logarithms; rigorous tail thresholds reproduced exactly."
+   },
+   {
+    "claim": "R13: mechanical 11-word, corrected floor(log2 x_j) formula, 4-bit coding mismatches",
+    "verdict": "CONFIRMED",
+    "detail": "Checked at all 8M positions in each direction with exact phases and no rounding ambiguity. The forward 11-word has no mismatch and the backward one differs only at j = 0, 1. The floor formula fails only at backward j = 0. The 4-bit mismatches are [1,2,3,4] forward and [0,1,2,88] backward. I also rechecked j < 1300 exactly in P-bit arithmetic."
+   },
+   {
+    "claim": "R14: word statistics (COMPUTED; their likeness to random is EVIDENCE)",
+    "verdict": "CONFIRMED",
+    "detail": "Sample checked: letter counts, p(11..13), the missing factor 022110200022, no repeated 29-factor, the repeat of 28 at the stated positions, the backward repeat of 31, the longest run of 16 at 3936481, and the head of the run histogram."
+   },
+   {
+    "claim": "R15: escape of 8 OPEN",
+    "verdict": "CONFIRMED",
+    "detail": "Honest: nothing in the folder decides the orbit of 8."
+   },
+   {
+    "claim": "REFEREE1 repair items",
+    "verdict": "CONFIRMED",
+    "detail": "All items were resolved honestly: R10 restated, the remark downgraded, the off-by-one fixed, the R9 constant fixed, gamma no longer called limits, closure.txt regenerated, the min distance corrected to 1.652e-8, the 'independent' wording corrected, the R7 sentence withdrawn, facts defined, the overstatement restricted, 'simpler' withdrawn."
+   }
+  ],
+  "needs_repair": false,
+  "overall": "Second referee pass: every claim is CONFIRMED and no repair is needed. The folder does not decide the orbit of 8 (R15 stays OPEN). The phase-closure lemma R2 and the bound L >= 18,749,325 (R3) hold up. My own rigorous scan reproduces M* = 2,749,325, the 86 non-excluded M and the minimum distance 1.65222e-8. The argument never excludes a true period on the 4- and 44-cycles, the sibling cycles or my own rational shadows of 8. Every REFEREE1 item was resolved honestly. The folder's check_all.py and referee1_check.py pass, and so does my own script (/home/riv/Code/collatz/census/round8/word/referee2_check.py); its mutation mode fails as it should. Nits, none needing repair: the 'up to rounding' qualifier in §4 is unnecessary, the domain wording of R2 in the table is loose, the '2^40 margin' description is inaccurate but harmless, and REFEREE1's generator is not in the repo. One observation, an estimate I did not scan: applied to the cycle_equation windows, the lemma would plausibly give L of about 3.5e8. Report: /home/riv/Code/collatz/census/round8/word/REFEREE2.md"
+ }
+}

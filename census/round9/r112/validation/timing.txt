@@ -1,0 +1,23 @@
+Validation runs, 29 Nov 2026 (single process at a time, nice, machine shared with other jobs: load 2-12)
+
+A. Rebuilt enumerator with R0 = 95 tables (enum95, regenerated tables_95.h = round8 tables_95.h byte for byte)
+   against round8/cycle_equation/runs/r95 -- outputs byte-identical (validation/r95_repro/):
+   [2, 1000000002)                 136.3 s   IDENTICAL
+   [57000000002, 58000000002)       16.2 s   IDENTICAL
+   [112000000002, 112868648267)      9.9 s   IDENTICAL
+
+B. enum112 probes, 10^8 candidates each (validation/probe/): seconds per 10^8
+   n ~ 2: 19.1   1e9: 17.5   1e10: 11.5   5.7e10: 9.1   1.33e11: 6.6   5e11: 6.0   1e12: 6.0   1.5e12: 6.0   2.116e12: 6.1
+
+C. Real chunks run through run_r112.sh (recorded in progress.txt, kept in out/):
+   000 [2, 1e9+2)                       182.4 s   18.2 s/1e8   cycles 2, 4, 44
+   057 [57e9+2, 58e9+2)                 141.1 s   14.1 s/1e8   (machine load ~12 at the time)
+   100 [1e11+2, 1.05e11+2)              362.0 s    7.2 s/1e8
+   300 [1.1e12+2, 1.105e12+2)           306.6 s    6.1 s/1e8
+   503 [2.115e12+2, NMAX+1) (1.33e9)     83.0 s    6.2 s/1e8
+   Chunks 000, 057 and 100 are unions of r95 chunks: same cycles, drop112 >= drop95, prune112 <= prune95 + full95.
+
+D. Projection: [2, 1e11+2) about 2.7-4.4 CPU-h; [1e11+2, NMAX+1) 2.016e12 n at 6.1-7.2 s/1e8 = 34-40 CPU-h.
+   Total about 37-44 CPU-hours (1.5-1.8 CPU-days); about 10-11 h wall with 4 processes on free cores.
+   Longest chunk expected about 6-7 min alone (5e9 at 7.2 s/1e8), far under 20 min.
+   Peak memory per enumerator: VSZ about 8 MB.

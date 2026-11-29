@@ -1,0 +1,206 @@
+D=5 CYCLE min=10 runs=2 period=2
+D=5 CYCLE min=14 runs=2 period=3
+D=5 CYCLE min=20 runs=4 period=5
+D=5 CYCLE min=220 runs=9 period=12
+D=5 RANGE 6 4581476 drop=1620357 full=4312 prune=1429640 overflow=0 cycles=4
+D=7 CYCLE min=14 runs=2 period=2
+D=7 CYCLE min=28 runs=4 period=5
+D=7 CYCLE min=308 runs=9 period=12
+D=7 RANGE 8 6414066 drop=2274763 full=6142 prune=1995131 overflow=0 cycles=3
+D=11 CYCLE min=22 runs=2 period=2
+D=11 CYCLE min=44 runs=4 period=5
+D=11 CYCLE min=484 runs=9 period=12
+D=11 RANGE 12 10079246 drop=3583668 full=9823 prune=3125995 overflow=0 cycles=3
+D=13 CYCLE min=20 runs=3 period=5
+D=13 CYCLE min=22 runs=11 period=15
+D=13 CYCLE min=26 runs=2 period=2
+D=13 CYCLE min=38 runs=5 period=5
+D=13 CYCLE min=40 runs=5 period=10
+D=13 CYCLE min=52 runs=4 period=5
+D=13 CYCLE min=58 runs=4 period=5
+D=13 CYCLE min=70 runs=5 period=5
+D=13 CYCLE min=76 runs=3 period=5
+D=13 CYCLE min=148 runs=2 period=5
+D=13 CYCLE min=166 runs=4 period=5
+D=13 CYCLE min=572 runs=9 period=12
+D=13 RANGE 14 11911836 drop=4238598 full=11483 prune=3691122 overflow=0 cycles=12
+D=17 CYCLE min=28 runs=2 period=4
+D=17 CYCLE min=34 runs=2 period=2
+D=17 CYCLE min=68 runs=4 period=5
+D=17 CYCLE min=748 runs=9 period=12
+D=17 RANGE 18 15577016 drop=5549493 full=15396 prune=4819772 overflow=0 cycles=4
+D=19 CYCLE min=38 runs=2 period=2
+D=19 CYCLE min=76 runs=4 period=5
+D=19 CYCLE min=836 runs=9 period=12
+D=19 RANGE 20 17409606 drop=6207134 full=17264 prune=5381990 overflow=0 cycles=3
+D=23 CYCLE min=40 runs=8 period=12
+D=23 CYCLE min=46 runs=2 period=2
+D=23 CYCLE min=68 runs=7 period=12
+D=23 CYCLE min=92 runs=4 period=5
+D=23 CYCLE min=178 runs=10 period=12
+D=23 CYCLE min=254 runs=10 period=12
+D=23 CYCLE min=284 runs=8 period=12
+D=23 CYCLE min=302 runs=10 period=12
+D=23 CYCLE min=436 runs=8 period=12
+D=23 CYCLE min=484 runs=8 period=12
+D=23 CYCLE min=596 runs=6 period=12
+D=23 CYCLE min=664 runs=9 period=12
+D=23 CYCLE min=686 runs=9 period=12
+D=23 CYCLE min=868 runs=7 period=12
+D=23 CYCLE min=1012 runs=9 period=12
+D=23 CYCLE min=1084 runs=6 period=12
+D=23 CYCLE min=1102 runs=10 period=12
+D=23 CYCLE min=1588 runs=8 period=12
+D=23 CYCLE min=2398 runs=8 period=12
+D=23 RANGE 24 21074786 drop=7530488 full=21017 prune=6498317 overflow=0 cycles=19
+D=25 CYCLE min=50 runs=2 period=2
+D=25 CYCLE min=70 runs=2 period=3
+D=25 CYCLE min=100 runs=4 period=5
+D=25 CYCLE min=1100 runs=9 period=12
+D=25 RANGE 26 22907376 drop=8193831 full=23179 prune=7054553 overflow=0 cycles=4
+D=29 CYCLE min=58 runs=2 period=2
+D=29 CYCLE min=116 runs=4 period=5
+D=29 CYCLE min=1276 runs=9 period=12
+D=29 RANGE 30 26572556 drop=9524060 full=26841 prune=8164113 overflow=0 cycles=3
+D=31 CYCLE min=62 runs=2 period=2
+D=31 CYCLE min=124 runs=4 period=5
+D=31 CYCLE min=1364 runs=9 period=12
+D=31 RANGE 32 28405146 drop=10189880 full=28900 prune=8717960 overflow=0 cycles=3
+D=35 CYCLE min=70 runs=2 period=2
+D=35 CYCLE min=98 runs=2 period=3
+D=35 CYCLE min=118 runs=11 period=14
+D=35 CYCLE min=140 runs=4 period=5
+D=35 CYCLE min=148 runs=10 period=14
+D=35 CYCLE min=1540 runs=9 period=12
+D=35 RANGE 36 32070326 drop=11522574 full=32987 prune=9824626 overflow=0 cycles=6
+D=37 CYCLE min=74 runs=2 period=2
+D=37 CYCLE min=148 runs=4 period=5
+D=37 CYCLE min=1628 runs=9 period=12
+D=37 RANGE 38 33902916 drop=12189378 full=34831 prune=10377707 overflow=0 cycles=3
+D=41 CYCLE min=82 runs=2 period=2
+D=41 CYCLE min=164 runs=4 period=5
+D=41 CYCLE min=1804 runs=9 period=12
+D=41 RANGE 42 37568096 drop=13529174 full=38853 prune=11477339 overflow=0 cycles=3
+D=43 CYCLE min=86 runs=2 period=2
+D=43 CYCLE min=172 runs=4 period=5
+D=43 CYCLE min=1892 runs=9 period=12
+D=43 RANGE 44 39400686 drop=14198371 full=40971 prune=12027750 overflow=0 cycles=3
+D=47 CYCLE min=74 runs=2 period=4
+D=47 CYCLE min=94 runs=2 period=2
+D=47 CYCLE min=188 runs=4 period=5
+D=47 CYCLE min=2068 runs=9 period=12
+D=47 RANGE 48 43065866 drop=15538289 full=44954 prune=13127298 overflow=0 cycles=4
+D=49 CYCLE min=98 runs=2 period=2
+D=49 CYCLE min=196 runs=4 period=5
+D=49 CYCLE min=2156 runs=9 period=12
+D=49 RANGE 50 44898456 drop=16208889 full=46757 prune=13676622 overflow=0 cycles=3
+D=53 CYCLE min=106 runs=2 period=2
+D=53 CYCLE min=212 runs=4 period=5
+D=53 CYCLE min=224 runs=18 period=27
+D=53 CYCLE min=2332 runs=9 period=12
+D=53 RANGE 54 48563636 drop=17547906 full=50868 prune=14776943 overflow=0 cycles=4
+D=55 CYCLE min=104 runs=20 period=28
+D=55 CYCLE min=110 runs=2 period=2
+D=55 CYCLE min=152 runs=10 period=14
+D=55 CYCLE min=154 runs=2 period=3
+D=55 CYCLE min=212 runs=9 period=14
+D=55 CYCLE min=220 runs=4 period=5
+D=55 CYCLE min=2420 runs=9 period=12
+D=55 RANGE 56 50396226 drop=18217708 full=53032 prune=15326700 overflow=0 cycles=7
+D=59 CYCLE min=74 runs=6 period=6
+D=59 CYCLE min=82 runs=4 period=6
+D=59 CYCLE min=118 runs=2 period=2
+D=59 CYCLE min=140 runs=2 period=6
+D=59 CYCLE min=236 runs=4 period=5
+D=59 CYCLE min=2596 runs=9 period=12
+D=59 RANGE 60 54061406 drop=19557027 full=56965 prune=16426899 overflow=0 cycles=6
+D=61 CYCLE min=122 runs=2 period=2
+D=61 CYCLE min=244 runs=4 period=5
+D=61 CYCLE min=2684 runs=9 period=12
+D=61 RANGE 62 55893996 drop=20227010 full=58472 prune=16977138 overflow=0 cycles=3
+D=65 CYCLE min=100 runs=3 period=5
+D=65 CYCLE min=110 runs=11 period=15
+D=65 CYCLE min=116 runs=14 period=20
+D=65 CYCLE min=130 runs=2 period=2
+D=65 CYCLE min=182 runs=2 period=3
+D=65 CYCLE min=190 runs=5 period=5
+D=65 CYCLE min=200 runs=5 period=10
+D=65 CYCLE min=260 runs=4 period=5
+D=65 CYCLE min=290 runs=4 period=5
+D=65 CYCLE min=308 runs=9 period=20
+D=65 CYCLE min=350 runs=5 period=5
+D=65 CYCLE min=380 runs=3 period=5
+D=65 CYCLE min=740 runs=2 period=5
+D=65 CYCLE min=830 runs=4 period=5
+D=65 CYCLE min=2860 runs=9 period=12
+D=65 RANGE 66 59559176 drop=21566582 full=62916 prune=18076560 overflow=0 cycles=15
+D=67 CYCLE min=134 runs=2 period=2
+D=67 CYCLE min=268 runs=4 period=5
+D=67 CYCLE min=2948 runs=9 period=12
+D=67 RANGE 68 61391766 drop=22236464 full=65047 prune=18626285 overflow=0 cycles=3
+D=71 CYCLE min=140 runs=14 period=17
+D=71 CYCLE min=142 runs=2 period=2
+D=71 CYCLE min=226 runs=9 period=17
+D=71 CYCLE min=284 runs=4 period=5
+D=71 CYCLE min=370 runs=14 period=17
+D=71 CYCLE min=692 runs=12 period=17
+D=71 CYCLE min=1106 runs=13 period=17
+D=71 CYCLE min=1196 runs=10 period=17
+D=71 CYCLE min=1580 runs=11 period=17
+D=71 CYCLE min=3124 runs=9 period=12
+D=71 RANGE 72 65056946 drop=23575648 full=69088 prune=19726503 overflow=0 cycles=10
+D=73 CYCLE min=146 runs=2 period=2
+D=73 CYCLE min=292 runs=4 period=5
+D=73 CYCLE min=3212 runs=9 period=12
+D=73 RANGE 74 66889536 drop=24245857 full=71262 prune=20275853 overflow=0 cycles=3
+D=77 CYCLE min=92 runs=11 period=14
+D=77 CYCLE min=154 runs=2 period=2
+D=77 CYCLE min=202 runs=8 period=14
+D=77 CYCLE min=308 runs=4 period=5
+D=77 CYCLE min=3388 runs=9 period=12
+D=77 RANGE 78 70554716 drop=25585563 full=75615 prune=21375242 overflow=0 cycles=5
+D=79 CYCLE min=158 runs=2 period=2
+D=79 CYCLE min=316 runs=4 period=5
+D=79 CYCLE min=3476 runs=9 period=12
+D=79 RANGE 80 72387306 drop=26255833 full=77549 prune=21924766 overflow=0 cycles=3
+D=83 CYCLE min=98 runs=5 period=7
+D=83 CYCLE min=166 runs=2 period=2
+D=83 CYCLE min=332 runs=4 period=5
+D=83 CYCLE min=3652 runs=9 period=12
+D=83 RANGE 84 76052486 drop=27594763 full=81519 prune=23025315 overflow=0 cycles=4
+D=85 CYCLE min=104 runs=4 period=8
+D=85 CYCLE min=140 runs=2 period=4
+D=85 CYCLE min=170 runs=2 period=2
+D=85 CYCLE min=238 runs=2 period=3
+D=85 CYCLE min=340 runs=4 period=5
+D=85 CYCLE min=3740 runs=9 period=12
+D=85 RANGE 86 77885076 drop=28265219 full=83557 prune=23574545 overflow=0 cycles=6
+D=89 CYCLE min=178 runs=2 period=2
+D=89 CYCLE min=356 runs=4 period=5
+D=89 CYCLE min=3916 runs=9 period=12
+D=89 RANGE 90 81550256 drop=29604256 full=87759 prune=24674759 overflow=0 cycles=3
+D=91 CYCLE min=140 runs=3 period=5
+D=91 CYCLE min=154 runs=11 period=15
+D=91 CYCLE min=182 runs=2 period=2
+D=91 CYCLE min=266 runs=5 period=5
+D=91 CYCLE min=280 runs=5 period=10
+D=91 CYCLE min=364 runs=4 period=5
+D=91 CYCLE min=406 runs=4 period=5
+D=91 CYCLE min=490 runs=5 period=5
+D=91 CYCLE min=532 runs=3 period=5
+D=91 CYCLE min=1036 runs=2 period=5
+D=91 CYCLE min=1162 runs=4 period=5
+D=91 CYCLE min=4004 runs=9 period=12
+D=91 RANGE 92 83382846 drop=30274514 full=89713 prune=25224264 overflow=0 cycles=12
+D=95 CYCLE min=112 runs=6 period=11
+D=95 CYCLE min=190 runs=2 period=2
+D=95 CYCLE min=238 runs=8 period=11
+D=95 CYCLE min=266 runs=2 period=3
+D=95 CYCLE min=380 runs=4 period=5
+D=95 CYCLE min=4180 runs=9 period=12
+D=95 RANGE 96 87048026 drop=31614109 full=93816 prune=26324022 overflow=0 cycles=6
+D=97 CYCLE min=194 runs=2 period=2
+D=97 CYCLE min=200 runs=7 period=11
+D=97 CYCLE min=388 runs=4 period=5
+D=97 CYCLE min=4268 runs=9 period=12
+D=97 RANGE 98 88880616 drop=32283850 full=96434 prune=26873391 overflow=0 cycles=4

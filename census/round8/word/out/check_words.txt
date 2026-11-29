@@ -1,0 +1,6 @@
+s8.fwd: N=8000000, p(n) n=1..14: [3, 9, 27, 81, 243, 729, 2187, 6561, 19683, 59049, 177147, 531440, 1583830, 3886000] ... max p = 7999972; longest repeat 28 at 5116188,6588673; ok so far: True
+s8.bwd: N=8000000, p(n) n=1..14: [3, 9, 27, 81, 243, 729, 2187, 6561, 19683, 59049, 176578, 506869, 1271605, 2587642] ... max p = 7999969; longest repeat 31 at 112502,7717963; ok so far: True
+s8.two: N=16000000, p(n) n=1..14: [3, 9, 27, 81, 243, 729, 2187, 6561, 19683, 59049, 177147, 531441, 1592224, 4370724] ... max p = 15999969; longest repeat 31 at 2441831,3159657; ok so far: True
+two-sided segment x_-N..x_{N-1}: max_n p(n) = 15999969, so a period L of 8 would satisfy L >= 15999969
+forward word: missing factors of length 12: 1 022110200022
+ALL OK

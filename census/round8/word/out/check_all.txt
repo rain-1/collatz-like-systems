@@ -1,0 +1,10 @@
+PASS gcc -O2 -o gen gen.c -lgmp
+PASS gcc -O2 -o wordstats wordstats.c -lgmp
+PASS windows.py
+PASS transducer.py
+PASS phases.py
+PASS check_words.py
+PASS closure.py
+PASS closure.py --mutate
+PASS closure_indep.py
+ALL CHECKS PASS

@@ -1,0 +1,13 @@
+K1a r_w is fixed by T^L, follows w, has reduced denominator d_w (all words, L<=7): OK 
+K1b d_w divides N_E (all words, L<=10): OK 
+K1c SUMG and HIST of the stored round-8 enumeration agree (L<=10): OK 
+K2a P_L(D) = #{w : d_w | D} for D<=70, L<=8 (points found without words): OK 
+K2b counting identity sum_{D<=X} P_L(D) = sum_w phi6(X/d_w), X=70, L<=8: OK 
+K2c Moebius cycle count and |sum_{D<=X} cyc_L(D) - X Z_L/3| <= (2/3) #cycles(L)  (L<=10): OK (max ratio 0.429 of 1)
+K3 every cycle of T_D with g>1 is g x (new cycle of T_{D/g}), and new cycles propagate to all multiples: OK 
+K4 density of multiples (inclusion-exclusion) equals a count over a full period (25 random sets): OK 
+K5 lambda(D) from lam.c equals brute force, D<=3000: OK 
+K6 negative controls (gcd-free identity, damaged census, wrong E-range) are all detected: OK (3/3)
+K7 lam_stats.py exits 0: OK 
+K7 asym.py --quick exits 0: OK 
+ALL OK

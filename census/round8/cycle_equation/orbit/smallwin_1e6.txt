@@ -1,0 +1,1 @@
+RANGE 1 1000001 checked=999600 skipped=400 MIN 3001 at n=14 (max possible 3001)

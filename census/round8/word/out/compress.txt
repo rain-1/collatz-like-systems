@@ -1,0 +1,4 @@
+data/s8.fwd letters 8000000 H0 1.58496 bits/letter xz 1.60015 bzip2 1.59478 zstd 1.60005
+data/rand_unif.bin letters 8000000 H0 1.58496 bits/letter xz 1.60015 bzip2 1.59462 zstd 1.60005
+data/s8.bwd letters 8000000 H0 1.50014 bits/letter xz 1.52294 bzip2 1.57189 zstd 1.50134
+data/rand_bwd.bin letters 8000000 H0 1.50010 bits/letter xz 1.52290 bzip2 1.57173 zstd 1.50135

@@ -1,0 +1,23 @@
+[fwd] eps_N = 0.03578871383401722107550605314530769501
+[fwd] double eps_N = 0.035788713489, max |eps_j - eps_N| for j>=496 (double) = 1.742e-09; rigorous tail(j) < 1e-12 from j = 496, < 2^-100 from j = 1194
+[fwd] eps range over all j: [0.000000, 0.076816]; eps_j at j = 0,10,100,1000: 0.000000000, 0.039449566, 0.035893578, 0.035788714
+[fwd] 4-bit prefix: positions where true bin != ideal rotation bin: 4; the last one at j = 4; list (<=30): [np.int64(1), np.int64(2), np.int64(3), np.int64(4)]
+[fwd] after j = 496 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 4.000e-09
+[fwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 0 mismatches, at []
+[fwd] bitlen(x_j) - 1 = floor(log2 seed + eps_N + sign*(E_j - j log2 3)) for j in [496, 8000000]: 0 mismatches; the old README form "bitlen(x_j) = floor(...)": 7999505 mismatches
+[bwd] eps_N = -0.0151173192036689437887952029912371022
+[bwd] double eps_N = -0.015117318835, max |eps_j - eps_N| for j>=587 (double) = 1.766e-09; rigorous tail(j) < 1e-12 from j = 587, < 2^-100 from j = 1269
+[bwd] eps range over all j: [-0.021530, 0.000000]; eps_j at j = 0,10,100,1000: 0.000000000, -0.016734993, -0.016469808, -0.015117319
+[bwd] 4-bit prefix: positions where true bin != ideal rotation bin: 4; the last one at j = 88; list (<=30): [np.int64(0), np.int64(1), np.int64(2), np.int64(88)]
+[bwd] after j = 587 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 2.911e-09
+[bwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 2 mismatches, at [np.int64(0), np.int64(1)]
+[bwd] bitlen(x_j) - 1 = floor(log2 seed + eps_N + sign*(E_j - j log2 3)) for j in [587, 8000000]: 0 mismatches; the old README form "bitlen(x_j) = floor(...)": 7999414 mismatches
+total rounding sum|eta|: forward 0.249885685 (rises with eta>0: 191), backward 0.097342855; tails beyond 4000 steps < 1e-30
+cycle through 4: L=5 E=8, eps drift per period = L log2 3 - E = -0.07518749639 (matches: True)
+cycle through 44: L=12 E=19, eps drift per period = L log2 3 - E = 0.019550008653 (matches: True)
+exact, j < 2000: floor(log2 x_j) = floor(3 + gamma_+ + E_j - j log2 3) fails at []; backward floor(log2 x_-j) = floor(3 + gamma_- - E'_j + j log2 3) fails at [0]
+R9: crossing constant K = c1 log2 9 + 3 c2 = 3.099400 (README before revision said 3.11)
+R9: integer run length k <= floor(log3(2^(K + c1c2 L) + 1)) <= 1.96 + 0.1532 L for all L <= 10^5: True
+R9: with 3.11 the intercept would be 1.9622; with K it is 1.9555
+R9: a run of length 16 needs L >= 92
+ALL OK

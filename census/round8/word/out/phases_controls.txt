@@ -1,0 +1,14 @@
+== seed 16
+[fwd] after j = 365 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 2.214e-08
+[fwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 1 mismatches, at [np.int64(0)]
+[bwd] after j = 543 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 2.139e-09
+[bwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 2 mismatches, at [np.int64(41), np.int64(42)]
+== seed 64
+[fwd] after j = 435 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 2.960e-07
+[fwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 1 mismatches, at [np.int64(0)]
+[bwd] after j = 378 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 4.348e-07
+[bwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 0 mismatches, at []
+[fwd] after j = 363 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 2.214e-08
+[fwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 0 mismatches, at []
+[bwd] after j = 545 (tail < 1e-12): 0 mismatches; min distance of ideal phase to a bin boundary there = 2.139e-09
+[bwd] 11-word vs Sturmian word of slope alpha, intercept frac(eps_N): 2 mismatches, at [np.int64(43), np.int64(44)]

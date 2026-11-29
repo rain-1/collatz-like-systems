@@ -7,7 +7,8 @@ asked whether S can be recognised by a finite automaton reading digits.
 
 **Answer: no, in every base whose only prime factors are 2 and 3** (2, 3, 4, 6, 8, 9, 12, ...),
 for any number of states and either digit order. This is proved modulo one external theorem
-from an arXiv preprint (below). Bases with another prime factor are open. The orbit of 8 itself
+from Konieczny's asymptotic Cobham theorem (published in Acta Arithmetica 211 (2023); the first
+version of this file called it an unrefereed preprint, which was wrong). Bases with another prime factor are open. The orbit of 8 itself
 is untouched. `../round7_results.json` holds all claims and verdicts. Agent-written and
 agent-refereed; no human review.
 

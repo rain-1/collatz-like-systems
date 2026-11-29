@@ -1,0 +1,1276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=26mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\amin}{a_{\min}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Exc}{\mathrm{Exc}}
+\title{Stopping-time counts slightly beyond the binary length\\ for almost all dyadic ranges}
+\author{}\date{29 November 2026}
+\begin{document}
+\maketitle\vspace{-3em}
+
+\begin{abstract}
+For the $3x+\delta$ maps ($\delta$ odd) the number of $n<2^m$ whose coefficient stopping time
+exceeds $b$ equals $2^mP(b)$ exactly when $b\le m$, by Terras's periodicity theorem; here $P(b)$
+is the Haar probability of surviving $b$ steps. For $b>m$ the relevant parities are not functions of
+$n\bmod 2^m$, and the known rigorous theory says nothing about this count. We state a conjecture
+(Conjecture~$E_0$) that the count law persists to every depth $b\le K\log_2X$, with numerical evidence
+for $n<2^{34}$, and we prove the following partial results. (i) A reduction, uniform in an unknown
+intercept, that brackets the count by finite data depending only on the first $m-j'$ digits.
+(ii) Exact certified brackets at $m=100,1000,3000$ and $j\le12$ digits past the horizon.
+(iii) For all $m\in[M,2M)$ outside a set of size $O(M^{1-\eta/3})$, the count law holds with a
+power-saving relative error at every depth $b\le m+(H/2-\eta)\log_2M$, where
+$H/2=H(\log_32)/2=0.47497\ldots$; outside a set of size $O(M^{1-\eta/6})$ the same holds for actual
+stopping times on every interval of length $X\in[2^m,2^{m+1})$. (iv) A version for unit-multiplier $p$-adic table maps whose multipliers
+are powers of one integer, under two hypotheses that are checked map by map. (v) Bounded-error versions valid in every octave one to three digits past the
+horizon, with exact constants such as $129/1057$. (vi) For one map with multiplier $5$, a two-ended
+improvement of the depth constant from $0.2903$ to $0.4599$, proved in an earlier census note whose
+statement and proof outline we reproduce. (vii) A Fourier reformulation of the conjecture, with the limits of methods that use only
+moduli of Fourier coefficients. (viii) A disproof of the analogous count law for a Collatz-type map
+on $\F_3[t]$. The gain over the horizon is only $O(\log\log X)$ digits, and only for almost every dyadic
+range; Conjecture~$E_0$ itself remains open.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{The horizon}
+Let $\delta$ be an odd integer and let $T_\delta(x)=x/2$ for even $x$ and $T_\delta(x)=(3x+\delta)/2$
+for odd $x$. For an integer $n$ let $A_i(n)$ be the number of odd values among $n,T_\delta(n),\dots,
+T_\delta^{i-1}(n)$. The \emph{coefficient stopping time} is $\tau(n)=\min\{i\ge1:3^{A_i(n)}<2^i\}$
+and the \emph{stopping time} is $\sigma(n)=\min\{i\ge1:T_\delta^i(n)<n\}$, with $\min\emptyset=\infty$.
+Terras~\cite{Ter76} and Everett~\cite{Eve77} showed that the first $k$ parities of $n$ depend only on
+$n\bmod2^k$ and run through all of $\{0,1\}^k$ exactly once as $n$ runs through $\Z/2^k$ (see
+\cite[Theorem~B]{Lag85}). Consequently, writing $P(b)$ for the proportion of residues modulo $2^b$
+whose first $b$ parities keep $3^{A_i}\ge2^i$ for all $i\le b$,
+\begin{equation}\label{eq:inhorizon}
+ \#\{0\le n<2^m:\tau(n)>b\}=2^mP(b)\qquad(b\le m).
+\end{equation}
+For fixed $k$ the stopping-time densities exist, $1-P(k)$ is computed from admissible parity vectors,
+and $P(k)$ decays exponentially with rate $1-H(\log_32)$, where $H$ is the binary entropy; the rate cannot
+be substantially improved \cite[Theorems A, C, D]{Lag85} (Terras). Terras also showed that above an explicit bound in
+$n$ the coefficient and actual stopping times agree whenever $\tau(n)\le k$ \cite[Theorem~H]{Lag85}; Garner
+used this in \cite{Gar81}. The same in-horizon density theory was developed for generalised (Hasse-type)
+maps by M\"oller \cite{Mol78}, Heppner \cite{Hep78}, Allouche \cite{All79}, Matthews and Watts
+\cite{MW84} and Venturini \cite{Ven92}; all of it works at depth at most about $\log x$.
+
+None of this says anything about $\#\{n<2^m:\tau(n)>b\}$ for $b>m$. The reason is precise. For $n<2^m<2^b$
+each $n$ is the least non-negative element of its class modulo $2^b$, which is exactly the element
+that Terras's results on a residue class of length $b$ (\cite[Theorems C and E]{Lag85}) leave out, and a
+density statement at fixed depth gives no information about $n<2^m$ when the depth exceeds $m$. We call
+$b=\log_2X$ the \emph{digit horizon} of the range $[1,X]$. Past it, $\tau(n)>b$ depends on the parities of
+$T^{m+1}(n),\dots,T^b(n)$, which are not functions of $n\bmod2^m$. Kontorovich and Lagarias
+\cite[\S3.1]{KL10} record that the rigorous theory lets the depth vary only up to $\log_2n$, and that
+for depths $\alpha\log n$ with $\alpha>1$ a result saying that the stochastic model matches the iteration is
+missing.
+
+\subsection{What was known beyond the horizon}
+Two rigorous results go far beyond $\log_2n$ steps, both for \emph{typical} orbits. Tao \cite{Tao22}
+proved that almost all $N$ in logarithmic density have orbits that go below $f(N)$ for any $f\to\infty$;
+his $2$-adic input is in-horizon, and the long-range part is a $3$-adic mixing argument. Inselmann
+\cite[Theorem~1.1]{Ins24} proved that for every $\eps>0$ the set of $m$ with
+$(\sqrt3/2)^km^{1-\eps}\le T^k(m)\le(\sqrt3/2)^km^{1+\eps}$ for all $0\le k\le\log_2m/(1-\log_2\sqrt3)$
+has natural density one; its proof works with sets whose complement has density $O(N^{-D})$ for some
+$D>0$. Both are statements about the bulk of the integers: Tao's exceptional set has logarithmic density
+zero, and Inselmann's approximation holds to within factors $m^{\pm\eps}$. The stopping-time survivors
+we count have density about $X^{-(1-H)}=X^{-0.05}$ for $3x+1$; they use about $0.63b$ odd steps rather
+than $b/2$, so they lie inside Inselmann's exceptional set, and Tao's theorem, which concerns the eventual
+minimum of the orbit, says nothing about how many starts survive $b$ steps. Neither theorem gives their
+number.
+
+\subsection{What this paper does}
+We state Conjecture~$E_0$ (Section~\ref{sec:conj}): the number of $n\le X$ with $\sigma(n)>b$ is
+$XP(b)(1+o(1))$, up to the starts that never drop, for every $b\le K\log_2X$ and every fixed $K$. It
+implies a logarithmic bound on stopping times and hence, for $3x+1$, the absence of divergent orbits; it is
+far out of reach. What we prove is that the count law holds a little way past the horizon:
+\begin{itemize}
+\item a reduction (Theorem~\ref{thm:R}) that brackets the count at depth $m+j$ by sums of
+ extreme values, over all intercepts $B$, of the number of points of a progression
+ $\{3^At+B\}$ in an in-horizon $2$-adic set; the bracket uses no information about the digits past
+ the horizon;
+\item exact certified brackets from it (Theorem~\ref{thm:C}), e.g.\ within $1\%$ for $m=1000$ and
+ every $j\le12$;
+\item an almost-every-octave theorem (Theorems~\ref{thm:D} and~\ref{thm:actual}): outside $O(M^{1-\eta/3})$
+ (respectively $O(M^{1-\eta/6})$) exponents $m\in[M,2M)$, the count law holds with power-saving error up to depth
+ $m+(H/2-\eta)\log_2M$ (respectively $\log_2X+(H/2-\eta)\log_2\log_2X$), both for the coefficient stopping time on dyadic blocks at any offset
+ and for the actual stopping time on every interval of length $X\in[2^m,2^{m+1})$;
+\item its general form for $p$-adic table maps (Theorem~\ref{thm:G1});
+\item every-octave statements with a fixed, non-vanishing relative error (Theorem~\ref{thm:U});
+\item for the map split5\_3 a two-ended argument that raises the depth constant from $0.2903$ to
+ $0.4599$ (Theorem~\ref{thm:twoends}), proved in the census note on that map;
+\item a Fourier form of the conjecture and what it excludes (Section~\ref{sec:fourier});
+\item a disproof of the analogue for a polynomial map over $\F_3$ (Section~\ref{sec:poly}).
+\end{itemize}
+
+\subsection{What is new, and what is not}
+The in-horizon identity~\eqref{eq:inhorizon}, the decay rate of $P(b)$, the agreement of $\sigma$ and
+$\tau$ above an explicit bound, and the generalised-map density theory are classical
+\cite{Ter76,Eve77,Lag85,Mol78,Hep78,All79,MW84,Ven92}. The counts $2^bP(b)$ for $3x+1$ are OEIS
+A076227 \cite{OEIS}. The tools (Fourier inversion, Parseval, the cyclic lemma, the structure of
+$\langle3\rangle$ in $(\Z/2^K)^\times$, the Erd\H{o}s--Tur\'an inequality, linear forms in logarithms) are
+standard. A literature search (Section~\ref{sec:lit}) found no earlier asymptotic count of the
+stopping-time survivors themselves at depths beyond $\log_2X$. On that basis, and only to the extent of
+that search, the following appear to be new: the asymptotic power-saving count of survivors past the
+horizon in almost every octave (Theorems~\ref{thm:D}, \ref{thm:actual}, \ref{thm:G1}); the mechanism of a
+bound uniform in the intercept averaged over the multiplier as the octave varies; the every-octave
+constants; the certified brackets; and the two-ended constant for split5\_3. We do not claim progress on
+the $3x+1$ problem. The gain is $O(\log\log X)$ digits, against the $C^*\log X$ digits with
+$C^*=1/(1-H)\approx20$ that a counting proof of a logarithmic stopping-time bound would need, and only for
+almost every octave.
+
+\subsection{Provenance}
+The results were obtained in a census of Collatz-type systems. The notes in the folders
+\texttt{microrange}, \texttt{fourier}, \texttt{funcfield} and \texttt{countlaw\_wide} were each refereed twice by
+independent agents; the transfer note \texttt{round5/microrange/actual\_counts.md} (the source of
+Theorem~\ref{thm:actual} and of the constant $H/2$ in Theorem~\ref{thm:D}) and the sections of the split5\_3 note
+used in Section~\ref{sec:split} have no recorded referee report. No human referee has checked any of them. The
+sources are the folders
+\texttt{census/round5/microrange}, \texttt{census/round5/fourier}, \texttt{census/round5/funcfield},
+\texttt{census/round6/countlaw\_wide} and the note \texttt{census/round2/rewriting/split5\_3\_s27.md}; the
+conjecture is in \texttt{census/round4/lead/CONJECTURE.md}. Each section names its source.
+
+\section{Notation, the count law and the conjecture}\label{sec:conj}
+
+\subsection{Notation}
+Fix an odd integer $\delta$ and write $T=T_\delta$. Put $\lambda=\log_32=0.6309\ldots$ and
+$\amin(i)=\lceil i\lambda\rceil$, the least $a$ with $3^a\ge2^i$ (for $i\ge1$, $i\lambda$ is irrational, so
+$3^a\ge2^i$ iff $a>i\lambda$). Let
+\[
+H=-\lambda\log_2\lambda-(1-\lambda)\log_2(1-\lambda)=0.9499555\ldots,\qquad \frac H2=0.4749777\ldots,
+\]
+and $C^*=1/(1-H)=19.982\ldots$
+The \emph{survival test through $b$ steps} is $F(n,b)$: $A_i(n)\ge\amin(i)$ for $1\le i\le b$. Thus
+$F(n,b)\iff\tau(n)>b$. The parities, the counts $A_i$ and the test are defined for every $2$-adic integer.
+
+\begin{lemma}[Terras's identity]\label{lem:terras}
+For $d\ge0$, $r\in\Z$ and $s\in\Z$, the integers $r$ and $r+2^ds$ have the same first $d$ parities, and
+$T^d(r+2^ds)=3^{A_d(r)}s+T^d(r)$. Hence residues modulo $2^d$ correspond bijectively to parity words of
+length $d$.
+\end{lemma}
+\begin{proof}
+Induction on $d$; the case $d=0$ is trivial. Assume the claim for $d$ and let $s'\in\Z$. Applied with
+$s=2s'$ it gives that $r$ and $r+2^{d+1}s'$ share the first $d$ parities and that
+$T^d(r+2^{d+1}s')=2\cdot3^As'+y$ with $A=A_d(r)$, $y=T^d(r)$. This has the parity of $y$, so the parity at
+step $d+1$ also agrees, and the next step maps it to $3^As'+y/2$ if $y$ is even and to
+$(3(2\cdot3^As'+y)+\delta)/2=3^{A+1}s'+T(y)$ if $y$ is odd; in both cases this is $3^{A_{d+1}(r)}s'+T^{d+1}(r)$.
+The bijection follows by induction as well: the two lifts $r$, $r+2^d$ of a residue modulo $2^d$ have
+$d$-th iterates differing by the odd number $3^{A_d(r)}$, so they differ in the parity at step $d+1$.
+\end{proof}
+
+Let $W_b$ be the number of residues $r\bmod2^b$ with $F(r,b)$ (equivalently, of parity words of length
+$b$ whose every prefix of length $i$ has at least $\amin(i)$ ones), and $P(b)=W_b/2^b$. Over $\Z_2$ one has
+$T_\delta(x)=\delta T_1(x/\delta)$, so the parity word of $x$ under $T_\delta$ is that of $x/\delta$ under
+$T_1$, and $W_b$ and $P(b)$ do not depend on $\delta$. For a finite interval $I$ of integers put
+\[
+N_\tau(I,b)=\#\{n\in I:\tau(n)>b\},\qquad N_\sigma(I,b)=\#\{n\in I:\sigma(n)>b\}.
+\]
+For $I$ of length $2^m$ and $b\le m$, Lemma~\ref{lem:terras} gives $N_\tau(I,b)=2^mP(b)$ exactly.
+
+\begin{lemma}[size of $W_b$]\label{lem:W}
+For every $b\ge1$, $b^{-1}\binom{b}{\amin(b)}\le W_b\le(b+1)2^{Hb}$, and for $b\ge28$
+\[
+\frac{2^{Hb-1}}{b(b+1)}\ \le\ \frac1b\binom{b}{\amin(b)}.
+\]
+In particular $P(b)=2^{-(1-H)b+O(\log b)}$.
+\end{lemma}
+\begin{proof}
+Lower bound (\texttt{actual\_counts.md}, \S2). Take a word $e_1\dots e_b$ with exactly $\amin(b)$ ones and
+partial sums $s_i=\sum_{l\le i}(e_l-\lambda)$. Then $s_b=\amin(b)-b\lambda>0$ and $s_i\ne0$ for
+$1\le i\le b$ by irrationality. Rotating the word to begin just after an index where $s_i$ is least
+(with $s_0=0$ included) gives a word all of whose nonempty prefix sums are positive, i.e.\ a surviving
+word. Each surviving word arises from at most $b$ words in this way. For the binomial coefficient use
+$\binom nk\ge2^{nH(k/n)}/(n+1)$ (the term $\binom nk(k/n)^k(1-k/n)^{n-k}$ is the largest of the $n+1$ terms
+of the binomial expansion of $1$), $\lambda<\amin(b)/b<\lambda+1/b$, and $|H'(x)|=|\log_2((1-x)/x)|\le1$ for
+$1/2\le x\le2/3$, which contains $[\lambda,\lambda+1/b]$ when $b\ge28$.
+Upper bound: a surviving word has at least $b\lambda>b/2$ ones, and $\binom ba\le2^{bH(a/b)}\le2^{bH}$ for
+$a/b\ge\lambda>1/2$.
+\end{proof}
+The decay rate is Terras's (\cite[Theorem~D]{Lag85}, including the statement that it cannot be
+substantially improved);
+the values $W_b$ are OEIS A076227 \cite{OEIS}. The proofs below use only Lemma~\ref{lem:W}.
+
+\subsection{Conjecture $E_0$}
+Let $\Exc$ be the set of $n\ge1$ with $\sigma(n)=\infty$ whose orbit is eventually periodic (for $3x+1$
+this is $\{1\}$ as far as is known; for $3x+5$ it contains $123,171,187,259,347$).
+
+\begin{conjecture}[Conjecture $E_0$, the count law beyond the horizon]\label{conj:E0}
+For every $K>0$ there is a function $\eps(X)\to0$ such that for all $X\ge2$ and all integers
+$1\le b\le K\log_2X$,
+\[
+\bigl|N_\sigma([1,X],b)-XP(b)\bigr|\ \le\ \eps(X)\,XP(b)+\#(\Exc\cap[1,X])+\eps(X).
+\]
+\end{conjecture}
+
+Three remarks on the form. (1) \emph{Index convention.} The count uses $\sigma>b$, which pairs with
+$P(b)$. The first display of the conjecture in the census used $\sigma\ge b$, which pairs with $P(b-1)$; with
+$P(b)$ it fails already at $b=1$, since every start has $\sigma\ge1$ while $P(1)=1/2$
+(\texttt{actual\_counts.md}). (2) \emph{The additive error.} A first version of the conjecture had an
+additive error $X^{\eps(X)}$. That version allows $X^{\eps(X)}\ge1$ exceptional starts at every depth, so it
+does not imply Proposition~\ref{prop:E0M}; the form above is the corrected one
+(\texttt{round5/fourier}, R-D). (3) The census states the conjecture for every unit-multiplier $p$-adic
+table map with negative drift, with $P(b)$ the Haar survival probability of that map, and for the starts
+$n/\delta$ under $3x+1$ (the maps $3x+\delta$ above). We restrict to $3x+\delta$ in the statement.
+
+\begin{proposition}[$E_0$ implies a logarithmic stopping-time bound]\label{prop:E0M}
+Assume Conjecture~\ref{conj:E0} for $T_\delta$. Then for every $\eta>0$, $\sigma(n)\le(C^*+\eta)\log_2n$
+for all sufficiently large $n\notin\Exc$. Consequently no orbit of $T_\delta$ tends to $+\infty$, and if $\Exc$ is
+finite then every sufficiently large $n$ has $\sigma(n)<\infty$.
+\end{proposition}
+\begin{proof}
+(\texttt{round5/fourier}, R-D, adapted to the index convention $\sigma>b$.) Take $K=C^*+\eta+1$. Suppose
+$n\ge2$, $n\notin\Exc$ and $\sigma(n)>b:=\lceil(C^*+\eta)\log_2n\rceil$, so $b\le K\log_2n$. Every element of
+$\Exc\cap[1,n]$ has $\sigma=\infty>b$, and so has $n$; hence $N_\sigma([1,n],b)-\#(\Exc\cap[1,n])\ge1$.
+By Lemma~\ref{lem:W}, $nP(b)\le n\,2^{-(1-H)b+O(\log b)}\le n^{-\eta(1-H)+o(1)}$, because $(1-H)C^*=1$. So
+Conjecture~\ref{conj:E0} at $X=n$ gives $1\le(1+\eps(n))nP(b)+\eps(n)\to0$, a contradiction for large
+$n$. Hence $\sigma(n)\le\lceil(C^*+\eta)\log_2n\rceil$ for all large $n\notin\Exc$; applying this with $\eta/2$ in
+place of $\eta$ gives the stated bound. An orbit tending to $+\infty$ is not eventually periodic and has infinitely many tail minima $x$ (with
+$x\le$ every later value), each with $\sigma(x)=\infty$ and not in $\Exc$, and they are unbounded; this
+contradicts the bound.
+\end{proof}
+
+For $3x+1$, whose positive orbits stay positive, the conclusion includes the absence of divergent orbits, so Conjecture~\ref{conj:E0} is at least
+as hard as that part of the $3x+1$ problem. The minimal statement it would deliver, ``$\sigma(n)\le
+C\log n$ for all large $n$'', is open for every system studied here.
+
+\subsection{Numerical evidence}
+Table~\ref{tab:evidence} compares, for $b>m$, the observed number of starts $n$ in the octave
+$[2^m,2^{m+1})$ with $\sigma(n)\ge b$ (that is, surviving through step $b-1$) against $2^m$ times the
+proportion of starts with $\sigma\ge b$ in the top octave of the computation, where $b$ is inside the
+horizon. The source is \texttt{round4/lead/CONJECTURE.md}, with data from \texttt{survive.c} (exact
+$128$-bit arithmetic) and \texttt{analyse.py}. Both sides use the convention $\sigma\ge b$, so the comparison is consistent; the
+predictor is an empirical version of $2^mP(b-1)$ rather than the exact Haar value. Only cells with expected count at least $5$ are used. A
+$\chi^2$ per cell near $1$ or below means that the deviations are at the level of counting noise. Here
+split5\_3 is the map $n\mapsto n/2$ ($n$ even), $5n+3$ ($n\equiv1\bmod4$), $n+3$ ($n\equiv3\bmod4$), and
+K7 is the map $z\mapsto z/2$ ($z$ even), $(3z+1)/2$ ($z\equiv3\bmod4$), $(z-1)/4$ ($z\equiv1\bmod4$);
+for these two the predictor uses their own top-octave frequencies (an empirical version of their own Haar
+survival probability).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+system & range & $b/m$ & cells & observed & expected & $\chi^2$/cell\\
+\midrule
+$3x+1$ & $n<2^{34}$ & 1.00--1.25 & 86 & 138{,}702{,}577 & 138{,}702{,}313.5 & 0.04\\
+ & & 1.25--1.50 & 62 & 3{,}126{,}955 & 3{,}126{,}885.3 & 0.20\\
+ & & 1.50--1.75 & 45 & 194{,}888 & 195{,}161.6 & 0.33\\
+ & & 1.75--2.00 & 26 & 17{,}612 & 17{,}642.4 & 0.25\\
+ & & 2.00--2.25 & 23 & 4{,}503 & 4{,}543.1 & 0.10\\
+ & & 2.25--2.50 & 13 & 914 & 939.0 & 0.09\\
+ & & 2.50--3.00 & 20 & 509 & 528.7 & 0.26\\
+split5\_3 & $n<2^{36}$ & 1.00--1.25 & 86 & 41{,}632 & 41{,}680.8 & 0.46\\
+ & & 1.25--1.50 & 36 & 869 & 834.3 & 0.92\\
+K7 & $z<2^{34}$ & 1.00--1.25 & 86 & 836{,}267 & 836{,}223.6 & 0.11\\
+ & & 1.25--1.50 & 60 & 19{,}453 & 19{,}605.3 & 0.77\\
+ & & 1.50--1.75 & 36 & 1{,}382 & 1{,}270.3 & 1.78\\
+ & & 1.75--2.00 & 11 & 94 & 93.2 & 0.99\\
+$3x-1$ & $n<2^{28}$ & 1.0--1.5 & 123 & 17{,}871{,}534 & 17{,}871{,}721.5 & 0.13\\
+ & & 1.5--2.0 & 60 & 89{,}032 & 88{,}576.0 & 0.37\\
+ & & 2.0--2.5 & 29 & 3{,}079 & 3{,}025.3 & 0.68\\
+ & & 2.5--3.2 & 13 & 245 & 302.0 & 1.08\\
+$3x+5$ & $n<2^{28}$ & 1.0--1.5 & 123 & 17{,}871{,}243 & 17{,}871{,}721.5 & 0.19\\
+ & & 1.5--2.0 & 60 & 88{,}940 & 88{,}576.0 & 0.46\\
+ & & 2.0--2.5 & 29 & 2{,}962 & 3{,}025.3 & 1.34\\
+ & & 2.5--3.2 & 13 & 258 & 302.0 & 0.56\\
+\bottomrule
+\end{tabular}
+\caption{Observed starts with $\sigma\ge b$ in octaves against the prediction from the top octave, at
+depths $b>m$. For $3x-1$ and $3x+5$ the prediction uses the $3x+1$ top-octave frequencies.}\label{tab:evidence}
+\end{table}
+
+Further checks recorded in the source: no start in $[64,2^{32})$ of $3x+1$ survives $600$ halvings; for
+$3x-1$ none in $[64,2^{28})$ does; for $3x+5$ exactly five do ($123,171,187,259,347$), all ending in the
+cycles with minima $187$ and $347$. The tests reach three times the horizon for small octaves and $1.5$
+times for large ones, because $P(b)$ is measured only up to $b=33$--$35$. Cells near the critical ratio
+$b/m\approx C^*$ have expected counts below $1$ and cannot be tested by counting. The slight deficits in
+the last rows are within noise but are noted. Section~\ref{sec:poly} gives a reason for caution:
+generic polynomial analogues match the Haar prediction up to about twice the horizon and then fail.
+
+\section{The reduction, uniform in the intercept}\label{sec:R}
+
+Source: \texttt{round5/microrange/README.md} \S2 and \texttt{actual\_counts.md} \S2.
+
+Fix $m$, $j\ge1$ and a split parameter $j'$ with $j\le j'\le m$. Put $d=m-j'$ and $K=j+j'$. For an integer
+$A$ define the thresholds $\theta_i=\amin(d+i)-A$ ($1\le i\le K$) and the \emph{continuation set}
+\[
+S_{d,A}=\{x\bmod2^K:\ A_i(x)\ge\theta_i\ \text{for }1\le i\le K\}\subseteq\Z/2^K,
+\]
+computed for the map $T_1$; it depends only on $(d,A)$, that is, on in-horizon data. For an odd $u$, an
+intercept $B\in\Z/2^K$ and $S\subseteq\Z/2^K$ put
+\[
+\Phi(u,B;S)=\#\{0\le s<2^{j'}:\ (us+B)\bmod2^K\in S\},\qquad \bar\Phi(S)=2^{j'}|S|/2^K=2^{-j}|S|.
+\]
+Let $\mathrm{Cnt}_d(A)$ be the number of $r\bmod2^d$ with $F(r,d)$ and $A_d(r)=A$.
+
+\begin{theorem}[reduction; \texttt{microrange} Theorem R]\label{thm:R}
+Let $I$ be any interval of $2^m$ consecutive integers. Then
+\[
+\sum_A\mathrm{Cnt}_d(A)\min_B\Phi(3^A\delta^{-1},B;S_{d,A})\ \le\ N_\tau(I,m+j)\ \le\
+\sum_A\mathrm{Cnt}_d(A)\max_B\Phi(3^A\delta^{-1},B;S_{d,A}),
+\]
+and $2^mP(m+j)=\sum_A\mathrm{Cnt}_d(A)\,\bar\Phi(S_{d,A})$. Here $\delta^{-1}$ and $3^A$ are read modulo
+$2^K$, and min and max are over all $B\in\Z/2^K$. Consequently
+$|N_\tau(I,m+j)-2^mP(m+j)|\le\max_A r_A\cdot2^mP(m+j)$, where
+$r_A=\max_B|\Phi(3^A\delta^{-1},B;S_{d,A})-\bar\Phi|/\bar\Phi$ and the maximum is over the $A$ with
+$\mathrm{Cnt}_d(A)>0$ and $S_{d,A}\ne\Z/2^K$.
+\end{theorem}
+
+\begin{proof}
+Every $n\in I$ is uniquely $r+2^dv$ with $0\le r<2^d$, and for each $r$ the admissible $v$ form exactly
+$2^{j'}$ consecutive integers $v_0(r),\dots,v_0(r)+2^{j'}-1$. By Lemma~\ref{lem:terras} the first $d$ steps
+of $n$ are those of $r$, so $F(n,m+j)$ requires $F(r,d)$. Given that, put $A=A_d(r)$; then
+$x=T^d(n)=3^Av+T^d(r)=3^A(v-v_0)+B_r$ with $B_r=T^d(r)+3^Av_0$, and $A_{d+i}(n)=A+A_i(x)$. So $F(n,m+j)$
+holds iff $A_i(x)\ge\theta_i$ for $i\le K$. The first $K$ parities of $x$ under $T_\delta$ are those of
+$x/\delta$ under $T_1$, which depend only on $x\delta^{-1}\bmod2^K$. So $F(n,m+j)$ holds iff
+$(3^A\delta^{-1}s+B_r\delta^{-1})\bmod2^K\in S_{d,A}$, $s=v-v_0$. The number of good $s<2^{j'}$ is
+$\Phi(3^A\delta^{-1},B_r\delta^{-1};S_{d,A})$, which lies between the minimum and the maximum over $B$.
+Summing over $r$ gives the inequalities. For the identity, let $s$ run over all of $\Z/2^K$: since
+$s\mapsto us+B$ is a bijection, the count is $|S_{d,A}|$, and summing over $r$ gives $W_{m+j}=2^{m+j}P(m+j)$.
+Divide by $2^j$. The last statement follows from $\sum_r\bar\Phi=2^mP(m+j)$ and the fact that
+$\Phi=\bar\Phi=2^{j'}$ for every $B$ when $S_{d,A}=\Z/2^K$.
+\end{proof}
+
+\begin{remark}[why this is not circular]
+The intercept $B_r$ carries exactly the information past the horizon that we do not have: its low bits are
+the continuation of the orbit. The theorem asks nothing about $B_r$. It needs, for each multiplier $3^A$
+that occurs, that every line $\{3^As+B:s<2^{j'}\}$ meet the in-horizon set $S_{d,A}$ in nearly the
+Haar proportion. That is a finite statement about $3^A\bmod2^K$ and $S_{d,A}$. The $j'$ top digits $s$ of
+$n$, multiplied by $3^A$, are made to stand in for $j'+j$ digits of the continuation.
+\end{remark}
+
+\begin{lemma}[the continuation sets; \texttt{microrange} Lemma P]\label{lem:P}
+Let $d\ge1$ and $A=\amin(d)+k$ with $k\ge0$ (the depth-$d$ survivors have $A_d\ge\amin(d)$). Then
+$\theta_i=\lceil\varphi+i\lambda\rceil$ with $\varphi=d\lambda-A=\{d\lambda\}-1-k<0$. Hence
+$\theta_i\le\amin(i)$, $S_{d,A}\supseteq S_{0,0}$ and $|S_{d,A}|\ge W_K$. The set $S_{d,A}$ is not all of
+$\Z/2^K$ only if $k<K\lambda-1+\{d\lambda\}$, so at most $n_s=\lfloor K\lambda\rfloor+1$ \emph{slots} $k$
+matter. For fixed $k$, $S_{d,A}$ depends only on $\{d\lambda\}$ and is constant between the breakpoints
+$1-\{i\lambda\}$, $i\le K$; so each slot has at most $K+1$ \emph{patterns}.
+\end{lemma}
+\begin{proof}
+$\amin(d+i)=\lceil d\lambda+i\lambda\rceil$, so $\theta_i=\lceil(d\lambda-A)+i\lambda\rceil$ and
+$\varphi<0$ gives $\theta_i\le\lceil i\lambda\rceil$. Smaller thresholds give a larger set, and $S_{0,0}$ is
+the set of residues surviving $K$ steps. If $\theta_K\le0$ every $x$ qualifies; $\theta_K\ge1$ means
+$\varphi+K\lambda>0$. The thresholds change only when $\varphi+i\lambda$ crosses an integer, i.e.\ at the
+stated breakpoints of $\{d\lambda\}$.
+\end{proof}
+
+The census verified Theorem~\ref{thm:R} against brute-force counts in $1369$ cases
+($3x+1$: every $m\in[16,34]$; $3x-1$, $3x+5$: every $m\in[16,32]$; $j=1,\dots,8$; four split depths), and
+checked $\sum\mathrm{Cnt}\,\bar\Phi=2^mP(m+j)$ independently (\texttt{check\_exact.py}; rerun for this paper,
+see Section~\ref{sec:verif}). At the median the bracket is $13$ times narrower than the trivial in-horizon
+sandwich.
+
+\section{Certified counts}\label{sec:C}
+
+Source: \texttt{round5/microrange} \S3, \texttt{round6/countlaw\_wide} (C$_G$).
+
+\begin{theorem}[certified instances; \texttt{microrange} Theorem C]\label{thm:C}
+Let $\delta=\pm1$ and $I=[0,2^m)$. For $m\in\{100,1000,3000\}$ and every $1\le j\le12$,
+\[
+N_\tau(I,m+j)=2^mP(m+j)(1+\theta),\qquad |\theta|\le0.0193,
+\]
+and $|\theta|\le0.0093$ at $m=1000$. For every $m\in[35,1000]$ and $j=4$, $|\theta|\le0.0062$. The
+individual brackets are those of Table~\ref{tab:C}.
+\end{theorem}
+
+\begin{proof}
+Evaluate Theorem~\ref{thm:R} with $K=28$ (Table~\ref{tab:C}; $K=22$ for the range $m\in[35,1000]$) in
+exact integer arithmetic: $\mathrm{Cnt}_d(A)$ by lattice-path dynamic programming with Python integers,
+$\max_B$ and $\min_B\Phi$ over all $2^K$ intercepts by a digit-tree construction of $S$ and a sliding
+window, in C (\texttt{certify.py}, \texttt{disc.c}; outputs \texttt{data/certified.txt},
+\texttt{data/certified\_odd.txt}). For $\delta=-1$ the multiplier is $-3^A$, and
+$\Phi(-u,B)=\Phi(u,B-u(2^{j'}-1))$ (substitute $s\mapsto2^{j'}-1-s$), so the extreme values coincide with
+those for $\delta=1$.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $j$ & $j'$ & lower & upper & in-horizon sandwich\\
+\midrule
+100 & 1 & 27 & $+0.00000$ & $+0.00000$ & $[+0.0000,+0.0000]$\\
+100 & 4 & 24 & $-0.00145$ & $+0.00138$ & $[-0.4412,+0.1210]$\\
+100 & 8 & 20 & $-0.00759$ & $+0.00625$ & $[-0.8772,+0.4331]$\\
+100 & 12 & 16 & $-0.01923$ & $+0.01878$ & $[-0.9679,+0.6875]$\\
+1000 & 1 & 27 & $-0.00003$ & $+0.00003$ & $[-0.0409,+0.0409]$\\
+1000 & 4 & 24 & $-0.00020$ & $+0.00020$ & $[-0.3667,+0.1693]$\\
+1000 & 8 & 20 & $-0.00116$ & $+0.00121$ & $[-0.6640,+0.3253]$\\
+1000 & 12 & 16 & $-0.00930$ & $+0.00885$ & $[-0.8970,+0.5458]$\\
+3000 & 1 & 27 & $-0.00002$ & $+0.00002$ & $[-0.0458,+0.0458]$\\
+3000 & 4 & 24 & $-0.00021$ & $+0.00020$ & $[-0.3704,+0.1820]$\\
+3000 & 8 & 20 & $-0.00134$ & $+0.00134$ & $[-0.6656,+0.3144]$\\
+3000 & 12 & 16 & $-0.01022$ & $+0.00964$ & $[-0.8900,+0.5504]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified relative brackets $(\text{bound}-2^mP(m+j))/2^mP(m+j)$ from Theorem~\ref{thm:R} at
+$K=28$, for $3x+1$ (and identically for $3x-1$), against the trivial in-horizon sandwich. All $j\le12$
+were computed; a selection is shown.}\label{tab:C}
+\end{table}
+
+At $m=100$, $j=1$ the bracket is exact because $\amin(101)=\amin(100)$, so nothing can die at step $101$.
+For $m=1000$ the theorem is a statement about the parities of $T^{1001}(n),\dots,T^{1012}(n)$ for all
+$n<2^{1000}$, which no in-horizon argument determines. For other $\delta$ the multiplier $3^A\delta^{-1}$
+changes which consecutive powers of $3$ the bracket sees; the census computed $\delta=5,-3,7$ only at
+$m=1000$, $K=24$, $j\le8$, with half-widths of the same order (e.g.\ $0.0050$, $0.0049$, $0.0054$ at $j=8$,
+against $0.0048$ for $\delta=1$ at the same $K=24$). The general form of Theorem~\ref{thm:R} (Theorem~\ref{thm:RG} below) was
+evaluated in the same way for three further maps (Table~\ref{tab:CG}).
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{rcccccc}
+\toprule
+ & \multicolumn{2}{c}{K7 ($p=2$, $K=28$)} & \multicolumn{2}{c}{split5\_3 ($p=2$, $K=28$)} &
+ \multicolumn{2}{c}{m3\_b ($p=3$, $K=17$)}\\
+$j$ & $m=100$ & $m=1000$ & $m=100$ & $m=1000$ & $m=100$ & $m=1000$\\
+\midrule
+1 & $\pm0.00051$ & $\pm0.00036$ & $\pm0.00342$ & $\pm0.00728$ & $\pm0.00002$ & $\pm0.00003$\\
+4 & $[-0.0063,0.0075]$ & $[-0.0019,0.0021]$ & $[-0.0188,0.0153]$ & $[-0.0170,0.0229]$ & $[-0.0006,0.0006]$ & $[-0.0005,0.0006]$\\
+7 & $[-0.0183,0.0247]$ & $[-0.0107,0.0103]$ & $[-0.0953,0.1081]$ & $[-0.0885,0.1044]$ & $[-0.0072,0.0065]$ & $[-0.0065,0.0065]$\\
+10 & $[-0.0519,0.0742]$ & $[-0.0414,0.0425]$ & $[-0.2664,0.3509]$ & $[-0.2249,0.2691]$ & $[-0.0676,0.0669]$ & $[-0.0501,0.0515]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified relative brackets for three census maps in their own coding
+(\texttt{countlaw\_wide}, \texttt{cert.py}; m3\_b is a base-$3$ map with multiplier group generated by
+$4$).}\label{tab:CG}
+\end{table}
+
+\section{Almost every octave}\label{sec:D}
+
+\subsection{An averaged discrepancy bound}
+Source: \texttt{microrange} Lemma F. Write $e(x)=e^{2\pi ix}$ and $\|x\|$ for the distance to the nearest
+integer.
+
+\begin{lemma}[averaged uniform discrepancy]\label{lem:F}
+Let $Q=2^K$, $S\subseteq\Z/Q$, $N=2^{j'}$ with $j'\ge j=K-j'\ge1$, and let $c$ be odd. For $u$ uniformly
+distributed on the coset $c\langle3\rangle$ of $(\Z/Q)^\times$,
+\[
+\E_u\max_B|\Phi(u,B;S)-\bar\Phi(S)|\ \le\ g_K\sqrt{|S|(1-|S|/Q)},\qquad g_K=4\Bigl(1+\tfrac{(K-1)\ln2}{2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\hat S(\xi)=\sum_{x\in S}e(-x\xi/Q)$ and $G(\eta)=\sum_{s<N}e(s\eta/Q)$. Fourier inversion gives
+$\Phi(u,B)=Q^{-1}\sum_\xi\hat S(\xi)e(\xi B/Q)G(u\xi)$, whose $\xi=0$ term is $\bar\Phi$. Hence for every $B$
+\[
+|\Phi(u,B)-\bar\Phi|\le Q^{-1}\sum_{\xi\ne0}|\hat S(\xi)|\,|G(u\xi)|,
+\]
+and the right side does not depend on $B$. If $v_2(\xi)\ge j'$, then $u\xi=2^{j'}\eta''$ with
+$\eta''\not\equiv0\bmod2^j$, and $G(u\xi)$ is a sum over $N/2^j$ full periods of a nontrivial character,
+hence $0$. Otherwise let $e=v_2(\xi)<j'$ and $L=K-e\ge j+1\ge2$. As $u$ runs over $c\langle3\rangle$, $u\xi=2^ea$
+where $a$ runs uniformly over a coset of the image $H_L$ of $\langle3\rangle$ in $(\Z/2^L)^\times$; here
+$|H_L|\ge2^{L-2}$ (and $|H_2|=2$), because $v_2(3^{2^t}-1)=t+2$ for $t\ge1$. With $|G(\eta)|\le1/(2\|\eta/Q\|)$
+and $\|2^ea/Q\|=\|a/2^L\|$,
+\[
+\E_u|G(u\xi)|\le|H_L|^{-1}\!\!\sum_{a\ \mathrm{odd}\bmod2^L}\frac1{2\|a/2^L\|}
+=\frac{2^L}{|H_L|}\sum_{\substack{b\ \mathrm{odd}\\ b<2^{L-1}}}\frac1b\le4\Bigl(1+\tfrac{(L-1)\ln2}{2}\Bigr)\le g_K,
+\]
+using $1/b\le\frac12\int_{b-2}^b dx/x$ for odd $b\ge3$. Finally Cauchy--Schwarz and Parseval
+($\sum_\xi|\hat S(\xi)|^2=Q|S|$) give $\sum_{\xi\ne0}|\hat S(\xi)|\le\sqrt{(Q-1)(Q|S|-|S|^2)}\le
+Q\sqrt{|S|(1-|S|/Q)}$.
+\end{proof}
+
+The census computed the left side exactly in $432$ cases ($K=8,\dots,14$, $j=1,2,3$, all slot patterns, three
+cosets); the largest ratio of left to right side was $0.064$, so the constant is far from sharp.
+
+\subsection{The almost-every-octave theorem}
+
+\begin{theorem}[\texttt{microrange} Theorem D, with the entropy constant of \texttt{actual\_counts.md}
+\S2]\label{thm:D}
+Fix an odd $\delta$ and $0<\eta<H/2$. For all sufficiently large $M$, all but at most $M^{1-\eta/3}$ integers
+$m\in[M,2M)$ have the following property: for every interval $I$ of $2^m$ consecutive integers and every
+integer $1\le b\le m+(H/2-\eta)\log_2M$,
+\[
+\bigl|N_\tau(I,b)-2^mP(b)\bigr|\ \le\ M^{-\eta/3}\,2^mP(b).
+\]
+\end{theorem}
+
+\begin{proof}
+For $b\le m$ there is nothing to prove. Fix $j\ge1$, put $K=\lfloor\log_2M\rfloor+2$ (so $2^K>2M$),
+$Q=2^K$, $q=2^{K-2}\le M$, $j'=K-j$, and assume $2j\le K$. Let $\eps>0$. For $m\in[M,2M)$ let
+$d=m-j'\ge1$. By Theorem~\ref{thm:R} and Lemma~\ref{lem:P}, for every $I$ the relative error at depth $m+j$ is
+at most $\max_kr(3^{A_k}\delta^{-1},S_k(m))$, where $k$ runs over the $n_s$ nontrivial slots,
+$A_k=\amin(d)+k$, $S_k(m)$ is the pattern of slot $k$ at $d$, and $r(u,S)=\max_B|\Phi(u,B;S)-\bar\Phi|/\bar\Phi$.
+This maximum is over all intercepts, so it does not depend on $I$.
+
+Let $\mathrm{Bad}_k$ be the set of $a\bmod q$ for which $r(3^a\delta^{-1},S)>\eps$ for some pattern $S$ of slot
+$k$. As $a$ is uniform modulo $q$, $3^a\delta^{-1}$ is uniform on the coset $\delta^{-1}\langle3\rangle$ modulo
+$2^K$. Markov's inequality, Lemma~\ref{lem:F}, $\bar\Phi=2^{-j}|S|$ and $|S|\ge W_K$ (Lemma~\ref{lem:P}) give,
+after a union over at most $K+1$ patterns,
+\[
+|\mathrm{Bad}_k|/q\le(K+1)g_K2^j/(\eps\sqrt{W_K}).
+\]
+As $m$ runs over $[M,2M)$, $d$ runs over $M$ consecutive integers, and $A_k=\lceil d\lambda\rceil+k$ is
+nondecreasing, takes each value at most twice ($\lceil(d+2)\lambda\rceil>\lceil d\lambda\rceil$ since
+$2\lambda>1$) and covers at most $M\lambda+2$ integers. Each residue modulo $q$ occurs at most
+$(M\lambda+2)/q+1$ times among them, so at most $2((M\lambda+2)/q+1)|\mathrm{Bad}_k|\le2(\lambda+3)(M/q)
+|\mathrm{Bad}_k|$ values of $m$ put slot $k$ on a bad multiplier. (This is a union over all patterns of the
+slot; it does not assume that pattern and multiplier are independent.) Summing over the slots, the number of
+$m\in[M,2M)$ that are bad for this $j$ is at most
+\[
+2n_s(\lambda+3)(K+1)g_K\,2^jM/(\eps\sqrt{W_K}).
+\]
+For every other $m$, $|N_\tau(I,m+j)-2^mP(m+j)|\le\eps\,2^mP(m+j)$.
+
+Now take $\eps=M^{-\eta/3}$ and $1\le j\le J=\lfloor(H/2-\eta)\log_2M\rfloor$; then $2j<K$. By
+Lemma~\ref{lem:W}, $\sqrt{W_K}\ge2^{HK/2}/(\sqrt2(K+1))\ge(2M)^{H/2}/(\sqrt2(K+1))$. Since
+$\sum_{j\le J}2^j\le2M^{H/2-\eta}$, $n_s=O(K)$ and $g_K=O(K)$, the total number of bad $m$ is
+$O((\log M)^4M^{1-\eta}/\eps)=O((\log M)^4M^{1-2\eta/3})\le M^{1-\eta/3}$ for large $M$.
+\end{proof}
+
+\begin{remark}[constants and history]
+The census first proved Theorem~\ref{thm:D} with $H$ replaced by $h_0=\log_2W_{2000}/2000\ge0.9430$,
+using $W_{a+b}\ge W_aW_b$ (a concatenation of surviving words survives) and the explicit bound
+$\log_2W_K\ge(K-2000)h_0$; a referee pointed out that the Fekete limit alone would not bound each $W_K$.
+The constant $H/2=0.47498$ comes from the cyclic-rotation bound of Lemma~\ref{lem:W}
+(\texttt{actual\_counts.md}; \texttt{countlaw\_wide}, where it is presented as a small strengthening). For the
+$h_0$ version the census found that the explicit constants make the bound useful only from about $M=2^{65}$
+($j=1$, $\eps=0.1$; \texttt{analytic.py}); the constants of the $H$ version were not evaluated. Below that
+range a given octave can be treated only individually, by the computation of Theorem~\ref{thm:C} (done for
+$m\le3000$ only), or by the fixed bounds of Theorem~\ref{thm:U}.
+\end{remark}
+
+\subsection{Why the averaging over octaves is needed}
+For a single $m$ only the depth-$d$ survivors whose slope $3^A/2^d$ is below $2^K$ can die in the next $K$
+steps; so $A\in[\amin(d),\amin(d+K))$, a window of about $0.63K$ consecutive integers
+(\texttt{microrange} O1). The multipliers $3^A\bmod2^K$ that Theorem~\ref{thm:R} needs at one octave are therefore
+about $0.63K$ consecutive powers of $3$; they are not equidistributed modulo $2^{2j-2}$ for $j\ge3$, and
+conditioning on the slope fixes $A$. Theorem~\ref{thm:D} obtains its randomness from the drift of this window
+as $m$ varies. Numerically (at $K=16$, $j=2$) the worst multipliers for slot $k$ are $3^a$ with
+$a\equiv-(8-k)\bmod2^{12}$, that is, $2$-adically close to $3^{-i}$ for small $i$: after $i$ forced odd steps the
+line is nearly an interval. Nothing excludes that the windows of infinitely many $m$ hit such multipliers.
+
+\subsection{Actual stopping times on arbitrary intervals}
+Source: \texttt{round5/microrange/actual\_counts.md}.
+
+\begin{lemma}[coefficient versus actual drop]\label{lem:transfer}
+Let $n\ge1$, $x_i=T_\delta^i(n)$, $p_i=3^{A_i(n)}/2^i$, and
+$g_b=\min\{|1-2^j3^{-a}|:1\le j\le b,\ 0\le a\le j\}>0$. If $\min(\sigma(n),b+1)\ne\min(\tau(n),b+1)$, then
+$n\le|\delta|b/(3g_b)$. Consequently, for every interval $I$ of positive integers,
+$|N_\sigma(I,b)-N_\tau(I,b)|\le|\delta|b/(3g_b)$.
+\end{lemma}
+
+\begin{proof}
+Dividing each affine step by its multiplier gives the identity (with $p_0=1$)
+\[
+\frac{x_j}{p_j}=n+\frac\delta3\sum_{0\le i<j,\ x_i\ \mathrm{odd}}\frac1{p_i}.
+\] If the two tests disagree
+by depth $b$, let $j\le b$ be the earlier of the two first drops. All $p_i$ with $i<j$ are at least $1$, so the
+sum is at most $j\le b$ in absolute value, and $x_j-n=n(p_j-1)+p_j\Delta$ with $|\Delta|\le|\delta|b/3$. The
+two drop tests at step $j$ give different answers, so $|p_j\Delta|\ge n|p_j-1|$, i.e.\
+$|\delta|b/3\ge n|1-p_j^{-1}|\ge ng_b$ (the boundary case $x_j=n$ included). $g_b>0$ by unique
+factorisation.
+\end{proof}
+
+This is the beyond-horizon form of Terras's theorem that coefficient and actual stopping agree above an
+explicit bound \cite[Theorem~H]{Lag85}. To make it polynomial in $b$ one needs a lower bound for
+$|1-2^j3^{-a}|$, i.e.\ a linear form in two logarithms. We use Matveev's theorem in the form quoted in
+Section~\ref{sec:lit}: it gives $g_b\ge c(1+b)^{-C}$ with effective absolute constants $c,C>0$ (the case
+$a=0$ has $g\ge1$). Hence
+\begin{equation}\label{eq:sigmatau}
+|N_\sigma(I,b)-N_\tau(I,b)|=O_\delta\bigl((1+b)^{C+1}\bigr)\quad\text{uniformly in }I.
+\end{equation}
+
+\begin{theorem}[actual stopping times; \texttt{actual\_counts.md}]\label{thm:actual}
+Fix an odd $\delta$ and $0<\eta<H/2$. For large $M$, apart from $O(M^{1-\eta/6})$ integers $m\in[M,2M)$,
+the following holds simultaneously for every integer $X$ with $2^m\le X<2^{m+1}$, every interval $I$ of $X$
+consecutive positive integers, and every integer $1\le b\le\log_2X+(H/2-\eta)\log_2\log_2X$:
+\[
+N_\sigma(I,b)=XP(b)\bigl(1+O_{\delta,\eta}(m^{-\eta/6})\bigr).
+\]
+In particular this holds for $I=[1,X]$, which is the range of Conjecture~\ref{conj:E0}.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:D} with $\eta/2$ in place of $\eta$. Put $L=\lfloor(\eta/4)\log_2M\rfloor$ and
+$s=m-L$. Discard the first $L$ values of $m$ and those for which $s$ is exceptional for Theorem~\ref{thm:D}
+(on the interval of length $M$ containing it; the proof of Theorem~\ref{thm:D} uses only that the
+exponents run over $M$ consecutive integers). That discards $O(M^{1-\eta/6})$ values. For each remaining
+$m$, blocks of length $2^s$ at any offset have relative error $O(M^{-\eta/6})$ for $N_\tau$ through depth
+$s+(H/2-\eta/2)\log_2M$, which covers the asserted range because $\log_2X<m+1=s+L+1$ and
+$L+1+(H/2-\eta)\log_2\log_2X\le(H/2-\eta/2)\log_2M$ for large $M$. Tile $I$ from its left end by whole blocks of
+length $2^s$ and sandwich $N_\tau(I,b)$ between the count on the union of the whole blocks inside $I$ and the
+count on that union extended by one block. Since $2^s/X\le2^{-L}=O(M^{-\eta/4})$, this gives the estimate
+for $N_\tau$. Finally apply \eqref{eq:sigmatau}: the words $110$ and $111$ ($1$ = odd) survive every prefix and
+end above multiplier $1$, so concatenations followed by ones show $2^bP(b)\ge2^{\lfloor b/3\rfloor}$, and in the
+range $XP(b)\ge2^{m/3-O(\log m)}$, which dominates every fixed power of $b=O(m)$.
+\end{proof}
+
+\begin{remark}
+For $\delta>0$ the inequality $\sigma\ge\tau$ is elementary ($T^i(n)=(3^{A_i}n+c_i)/2^i$ with $c_i\ge0$), so
+every lower bound for $N_\tau$ is a lower bound for $N_\sigma$ without Matveev's theorem. On whole octaves
+the Diophantine input can also be avoided at the cost of $O(\log M)$ further exceptional octaves (Lemma~\ref{lem:X}
+below), using only $|3^A-2^E|\ge1$. An exact computation (\texttt{check\_actual\_transfer.py}) shows that for
+$b=3012$ the bound of Lemma~\ref{lem:transfer} is $\lfloor b/(3g_b)\rfloor=22{,}999{,}481$ (minimum at
+$(j,a)=(1054,665)$), and that below it the two tests first disagree only at $n=1$, step $2$, for $3x+1$, and never
+for $3x-1$. So for $3x+1$, $2\le b\le3012$ and every interval $I$ of positive integers,
+$N_\sigma(I,b)=N_\tau(I,b)+[1\in I]$, and for $3x-1$ the counts are equal on every such interval. Since
+$\tau(0)=1$, the brackets of Theorem~\ref{thm:C} for $[0,2^m)$ are brackets for $N_\tau([1,2^m),b)$, and they
+transfer exactly to $N_\sigma([1,2^m),b)$, with the correction $+1$ for $3x+1$.
+\end{remark}
+
+\subsection{General $p$-adic table maps}
+Source: \texttt{round6/countlaw\_wide/THEORY.md} \S\S0--4.
+
+A \emph{table map} is given by a prime $p$, an exponent $k\ge1$, $Q_0=p^k$, and for each residue
+$r\bmod Q_0$ integers $(u_r,v_r,e_r)$ with $u_r\ge1$, $p\nmid u_r$, $e_r\ge0$ and $p^{e_r}\mid u_rn+v_r$ for all
+$n\equiv r$; then $T(n)=(u_rn+v_r)/p^{e_r}$ for $n\equiv r\pmod{Q_0}$. Hypothesis (SG): there are an integer
+$g\ge2$ with $p\nmid g$ and integers $a_r\ge0$ with $u_r=g^{a_r}$ and $\gcd(a_r)=1$; put $\lambda=\log p/\log g$,
+irrational by unique factorisation. In the \emph{digit tree}, with $s$ known low digits of the current value, a
+step is \emph{decided} if every residue modulo $Q_0$ congruent to it modulo $p^{\min(s,k)}$ has the same row;
+it is then applied and consumes $e_r$ digits. A node state is $\sigma=(s,c)$, $c$ the current value modulo
+$p^s$ after all decided steps. Hypothesis (F): every chain of decided steps triggered by one new digit is
+finite (it fails exactly when there is a cycle of division-free decided steps among residue classes). A
+residue $n\bmod p^b$ \emph{survives $b$ digits} if every step decided by its $b$ digits has slope
+$g^{A_t}/p^{E_t}\ge1$; $R_b$ is the set of survivors, $P(b)=|R_b|/p^b$ and
+$N(X,b)=\#\{0\le n<X:n\bmod p^b\in R_b\}$. The \emph{continuation set} of a
+node in state $\sigma$ with slope $L\ge1$ is
+$S_K(\sigma,L)=\{z\bmod p^K:$ from the value $c+p^sz$ every decided step has $L\cdot$(prefix slope)$\ge1\}$.
+
+\begin{lemma}[\texttt{countlaw\_wide} Lemma T$_G$]\label{lem:TG}
+Let $r$ be a node at depth $d$ that survives $d$ digits, in state $(s,c)$, with $A$ factors $g$ and $E=d-s$
+divisions, and value $x_r=(g^Ar+C_r)/p^E$ after its decided steps. Then for $t\ge0$ and $K\ge1$, $r+p^dt$
+survives $d+K$ digits iff $(g^At+\lfloor x_r/p^s\rfloor)\bmod p^K\in S_K(\sigma,g^A/p^E)$.
+\end{lemma}
+\begin{proof}
+Decidedness only grows with the number of known digits, so the decided steps of $r$ are decided, with the
+same rows, for $r+p^dt$, and take it to $x_r+g^Ap^st$. Its low $s$ digits are $c$ and its next $K$ digits are
+$(g^At+\lfloor x_r/p^s\rfloor)\bmod p^K$; the later steps are those in the definition of $S_K$, with every prefix
+slope multiplied by $g^A/p^E$.
+\end{proof}
+
+\begin{theorem}[reduction for table maps; \texttt{countlaw\_wide} Theorem R$_G$]\label{thm:RG}
+Fix $m$, $j\ge1$ and $K>j$ with $d=m+j-K\ge0$. For each surviving node $r$ at depth $d$ let
+$S_r=S_K(\sigma_r,g^{A_r}/p^{E_r})$ and $u_r=g^{A_r}\bmod p^K$, and let
+$\Phi(u,B;S)=\#\{0\le t<p^{K-j}:(ut+B)\bmod p^K\in S\}$. Then
+$\sum_r\min_B\Phi(u_r,B;S_r)\le N(p^m,m+j)\le\sum_r\max_B\Phi(u_r,B;S_r)$ and
+$\sum_rp^{-j}|S_r|=p^mP(m+j)$.
+\end{theorem}
+The proof is that of Theorem~\ref{thm:R}, with Lemma~\ref{lem:TG} in place of Lemma~\ref{lem:terras}.
+
+Let $H_L$ be the image of $\langle g\rangle$ in $(\Z/p^L)^\times$ and $\iota=\sup_L[(\Z/p^L)^\times:H_L]$,
+which is finite by the lifting-the-exponent facts (for $p=2$, $g=3$ or $5$: $\iota=2$). Lemma~\ref{lem:F}
+holds for $u$ uniform on $H_K$ with $g_K$ replaced by $G_K=\iota\frac p{p-1}(1+K\ln p)$, by the same proof.
+
+\emph{Lower bound for continuation sets.} Let $G$ be the largest set of states such that every state of $G$ has
+a surviving $K_0$-digit continuation from slope $1$ ending in $G$, $\mathcal B$ the remaining reachable states,
+and $m_{GG}(K)=\min_{\sigma\in G}\#\{z\in S_K(\sigma,1):\text{the path ends in }G\}$. Hypothesis (P): every
+state of $\mathcal B$ reaches $G$, and either $\mathcal B$ carries no cycle (then $r_0$ is the longest path in
+$\mathcal B$) or every simple cycle in $\mathcal B$ has slope product $<1$ (then $r_0=|\mathcal B|$).
+$m_{GG}$ is supermultiplicative, so $h_*=\lim K^{-1}\log_pm_{GG}(K)$ exists, $h_*\le h$ where
+$h=\lim b^{-1}\log_p|R_b|$, and if $m_{GG}(K)\ge1$ for $K_0\le K<2K_0$ then $\log_pm_{GG}(K)\ge h_0(K-2K_0)$
+with $h_0=\log_pm_{GG}(K_0)/K_0$.
+
+\begin{lemma}[\texttt{countlaw\_wide} Lemma P$_G$]\label{lem:PG}
+Under (P), for every state $\sigma$, every $L\ge1$ and every $K\ge K_1$ (a constant of the map), if
+$S_K(\sigma,L)\ne\emptyset$ then $|S_K(\sigma,L)|\ge m_P(K):=\min_{0\le r'\le r_0}m_{GG}(K-r')$.
+\end{lemma}
+\begin{proof}
+If $\sigma\in G$, $S_K(\sigma,L)\supseteq S_K(\sigma,1)$. Let $\sigma\in\mathcal B$ and $z\in S_K(\sigma,L)$ with
+path $\pi$. If $\pi$ enters $G$, delete every cycle from its $\mathcal B$-part; deleting a cycle with slope
+product $<1$ multiplies every later prefix slope by a factor $>1$, so the shortened path survives, has length
+$r'\le r_0$ and ends in a $G$-state with slope $\ge1$; $S_K(\sigma,L)$ contains it followed by
+$S_{K-r'}(\sigma',1)$. If $\pi$ never enters $G$, it contains at least $K/|\mathcal B|-1$ disjoint cycles of
+slope at most $\gamma<1$, so survival forces $L\ge c\gamma^{-K/|\mathcal B|}$; for $K\ge K_1$ this exceeds
+the threshold of a fixed path of length $\le|\mathcal B|$ from $\sigma$ into $G$, and the first case applies.
+\end{proof}
+
+\begin{theorem}[one-ended count law for table maps; \texttt{countlaw\_wide} Theorem G1]\label{thm:G1}
+Assume (SG), (F) and (P), and fix $0<\eta<h_*/2$. For all large $M$, all but at most $M^{1-\eta/2}$ integers
+$m\in[M,2M)$ satisfy $|N(p^m,b)-p^mP(b)|\le M^{-\eta/3}p^mP(b)$ for every $1\le b\le
+m+(h_*/2-\eta)\log_pM$.
+\end{theorem}
+
+\begin{proof}
+For $b\le m$ this is the in-horizon identity. Fix $j\ge1$, $K=\lfloor\log_pM\rfloor$ (so $q:=\mathrm{ord}(g\bmod
+p^K)\le M$), $\eps>0$, $m\in[M,2M)$, $d=m+j-K$. By Theorem~\ref{thm:RG} the relative error is at most the
+maximum of $r(u_r,S_r)$ over surviving depth-$d$ nodes with $S_r$ neither empty nor full.
+\emph{Types.} Let $v=A_r-\amin(E_r)$ with $\amin(E)=\lceil E\lambda\rceil$. If $S_r$ is not full then
+$0\le v<V_K:=(K+k)\lambda+2$. $S_r$ is determined by $\sigma_r$, $v$ and the vector
+$\Delta(E)=(\amin(E+e)-\amin(E))_{e\le K+k}$, and $\Delta_e(E)=\lfloor e\lambda\rfloor+[\{E\lambda\}+\{e\lambda\}
+\ge1]$ takes at most $K+k+1$ values as $E$ varies. So the sets that occur belong to at most
+$T_K=|\mathrm{states}|\cdot V_K\cdot(K+k+1)$ types $\tau$, each with a fixed set $S_\tau$.
+\emph{Bad multipliers.} With $\mathrm{Bad}_\tau=\{a\bmod q:r(g^a,S_\tau)>\eps\}$, Markov's inequality and the
+two lemmas give $|\mathrm{Bad}_\tau|/q\le G_Kp^j/(\eps\sqrt{m_P(K)})$.
+\emph{Counting octaves.} For fixed $(\sigma,v)$, $A$ is nondecreasing in $m$, takes each value for at most
+$\mu=\lfloor1/\lambda\rfloor+1$ values of $m$ and ranges over at most $M\lambda+1$ integers, so at most
+$\mu(\lambda+2)(M/q)|\mathrm{Bad}_\tau|$ values of $m$ put a type-$\tau$ node on a bad multiplier. The number
+of bad $m$ for this $j$ is at most $T_K\mu(\lambda+2)G_Kp^jM/(\eps\sqrt{m_P(K)})$, and for all other $m$ the
+error is at most $\eps p^mP(m+j)$.
+\emph{Parameters.} Take $h_0\ge h_*-\eta/6$ (possible with $K_0$ large), $\eps=M^{-\eta/3}$ and $j\le
+J=\lfloor(h_*/2-\eta)\log_pM\rfloor<K$. Then $\sqrt{m_P(K)}\ge c'M^{h_0/2}$ and the total over $j\le J$ is at most
+$C(\log M)^4M^{1-h_0/2+\eta/3}M^{h_*/2-\eta}\le C(\log M)^4M^{1-7\eta/12}\le M^{1-\eta/2}$.
+\end{proof}
+
+\begin{corollary}[octaves and actual survival; \texttt{countlaw\_wide} G1$'$]\label{cor:G1p}
+Assume also (H0): every row with $a_r=e_r=0$ has $v_r\ge0$. For all but $2M^{1-\eta/4}+O(\log M)$ of the
+$m\in[M,2M)$, the number of $n\in[p^{m-1},p^m)$ with $T^i(n)\ge n$ at every step decided by the $b$ low digits
+of $n$ equals $(1-1/p)p^mP(b)(1+O(M^{-\eta/6}))$ for every $b\le m+(h_*/2-\eta)\log_pM$.
+\end{corollary}
+\begin{proof}
+The octave count of slope survivors is $N(p^m,b)-N(p^{m-1},b)$; apply Theorem~\ref{thm:G1} with $\eta/2$ on
+$[M,2M)$ and on $[M-1,2M-1)$, and use $(h_*/2-\eta/2)\log_p(M-1)\ge(h_*/2-\eta)\log_pM+1$ for large $M$. Slope
+and actual survival agree on the octave outside $O(\log M)$ values of $m$ by Lemma~\ref{lem:X}.
+\end{proof}
+
+\begin{lemma}[exact survival test; \texttt{countlaw\_wide} Lemma X]\label{lem:X}
+Let $V=\max|v_r|$, $\tau_0$ the maximum number of steps in one digit's chain, and $t\le\tau_0b$ the number
+of decided steps. (i) If $n\ge8tV$ and $|\log(g^{A_i}/p^{E_i})|\ge3tV/n$ for every decided step $i$ with
+$(A_i,E_i)\ne(0,0)$, then for every $i$, $[T^l(n)\ge n\ \forall l\le i]\iff[g^{A_l}\ge p^{E_l}\ \forall l\le i]$.
+(ii) For fixed $c>0$, among $m\in[M,2M)$ at most $O(\log M)$ octaves contain an $n$ violating the hypothesis
+of (i) for some $b\le m+c\log_pm$.
+\end{lemma}
+\begin{proof}
+(i) Write $L_l=g^{A_l}/p^{E_l}$ and $T^i(n)=L_i(n+\delta_i)$ with $\delta_i=\sum_{l<i}v_l/(u_lL_l)$, and induct on
+$i$. If both conditions hold up to $i-1$, then $|\delta_i|\le tV$. If $L_i=1$ then $A_i=E_i=0$, all rows so far
+have $a=e=0$, $\delta_i\ge0$ by (H0), and both conditions hold. If $L_i\ge e^{3tV/n}$ then
+$T^i(n)\ge(1+3tV/n)(n-tV)\ge n$. If $L_i\le e^{-3tV/n}$ then $T^i(n)\le L_i(n+tV)<n$, using $tV/n\le1/8$.
+(ii) For $n\ge p^{m-1}$ the hypothesis fails only if some $(A,E)\ne(0,0)$ with $E\le b$ has
+$0<|A\log g-E\log p|<\eps_m:=3\tau_0bVp^{1-m}$. Since $|g^A-p^E|\ge1$, $|A\log g-E\log p|\ge1/(2p^E)$ for $E\ge1$
+(and $\ge\log2$ for $E=0<A$), so $E>m-C\log m$. Two distinct qualifying pairs for octaves in $[M,2M)$ have a
+difference $(\Delta A,\Delta E)$ with $|\Delta A\log g-\Delta E\log p|<2\eps_M$; $\Delta E=0$ or opposite signs are
+impossible, so $|\Delta E|>M-C'\log M$. All qualifying $E$ lie in an interval of length $M+O(\log M)$, so there
+are at most two of them, each with one $A$, and each spoils $O(\log M)$ octaves.
+\end{proof}
+
+The census computed the exceptional octaves of Lemma~\ref{lem:X} exactly for $10\le m\le3000$ and every system:
+only $m\le17$ are flagged (by the size condition), and no pair $(A,E)$ with $E\le3000+2\log_p3000$ comes within
+the critical distance.
+
+\begin{remark}[the constant $h_*$, and a gap]
+For $3x+\delta$ (one state) $m_{GG}(K)=W_K$ and Lemma~\ref{lem:W} gives $h_*=h=H$. For other single-state
+systems, and for split5\_3, the source proves $h_*=h$ by relabelling the digits with a potential so that the
+log-slope becomes a function of the label plus a coboundary, prefixing a surviving buffer word, applying the
+cyclic lemma, and a method-of-types count; the type count is written there only as a sketch. For the other
+multi-state systems only $h_0$ (computed at $K_0=1500$, $0.010$ to $0.011$ below $h$) is proved, and the proved
+depth constant is $h_0/2$. The constants per system are in \texttt{countlaw\_wide/README.md}. For example the
+proved constant is $h/2=0.2903$ for split5\_3 and $h/2=0.4824$ for m3\_b (single-state), while for K7 and split5\_1
+the values $h/2=0.3745$ and $0.4684$ are only expected, and the proved constants are $h_0/2\approx0.370$ and
+$0.464$ ($h_0$ at $K_0=1500$).
+\end{remark}
+
+\section{Every octave, a bounded error}\label{sec:U}
+Sources: \texttt{round5/fourier} (Theorem U$'$, R-B), \texttt{microrange} O2$'$, \texttt{countlaw\_wide} U$'_G$.
+
+For $L\ge1$ let $\gamma_L(z)=\min_{0\le i\le L}3^{A_i(z)}/2^i$ for $z\in\Z/2^L$ (the minimum prefix slope, the
+value $1$ at $i=0$ included). The sets $S_{d,A}$ of Section~\ref{sec:R} with $K=L$ are the super-level sets
+$\{z:\gamma\gamma_L(z)\ge1\}$ with $\gamma=3^A/2^d\ge1$. For $1\le j<L$ define $D'_{L,j}$ as the maximum, over
+all non-full super-level sets $S$ of $\gamma_L$, all $u\in\langle3\rangle\bmod2^L$ and all $B$, of
+$|\#\{t<2^{L-j}:(ut+B)\bmod2^L\in S\}\,2^j/|S|-1|$.
+
+\begin{theorem}[every octave; \texttt{fourier} Theorem U$'$]\label{thm:U}
+For every $b\ge L$ and $1\le j<L$, $|N_\tau([0,2^{b-j}),b)/(2^{b-j}P(b))-1|\le D'_{L,j}$. In exact arithmetic,
+for $3x+1$:
+\begin{gather*}
+D'_{14,1}=\tfrac{213}{1627}=0.1309,\qquad D'_{16,1}=\tfrac{129}{1057}=0.1221,\\
+D'_{14,2}=\tfrac{213}{749}=0.2844,\qquad D'_{14,3}=\tfrac{349}{749}=0.4660.
+\end{gather*}
+The $L=14$ constants are unchanged when $\langle3\rangle$ is replaced by all odd units, so they hold for
+$3x-1$ and $3x+5$ as well.
+\end{theorem}
+
+\begin{proof}
+Put $d=b-L$ and write $r<2^b$ as $r_1+2^dt$, $r_1<2^d$, $t<2^L$. Then $r<2^{b-j}$ iff $t<2^{L-j}$. By
+Lemma~\ref{lem:terras} (as in the proof of Theorem~\ref{thm:R}), for a surviving $r_1$ with $A$ odd steps the good
+$t$ are those with $3^At+B_{r_1}\in S_{d,A}$, a super-level set of $\gamma_L$; dead $r_1$ contribute nothing.
+If $S_{d,A}$ is full the term is exactly $|S|2^{-j}$; otherwise it is $|S|2^{-j}(1+\theta)$ with
+$|\theta|\le D'_{L,j}$. Sum over $r_1$ and use $2^{b-j}P(b)=\sum_{r_1}|S_{r_1}|2^{-j}$. For $3x+\delta$ the
+multiplier is $3^A\delta^{-1}$, an odd unit.
+\end{proof}
+
+The constants were computed with integer window counts over all units and all super-level sets, slopes being
+ranked with exact fractions (\texttt{exactD.c}, \texttt{exact\_u.py}), and reproduced from independent code in
+\texttt{countlaw\_wide} (\texttt{everyoct.py}) and by the census referees. The same fractions
+$129/1057$, $213/749$, $349/749$ arise from Theorem~\ref{thm:R} plus Lemma~\ref{lem:P} at $K=16$, for every
+$m\ge17-j$ (\texttt{allm\_bound.py}). Observed deviations at $b=14,\dots,30$ are at most $0.146D'$, so the bound is
+lossy. For $j=1$ the trivial sandwich $|R_b|-|R_{b-1}|\le N\le|R_{b-1}|$ is sometimes better at a single $b$; for
+$j=2,3$ Theorem~\ref{thm:U} is better at every $b$ tested, and only it is uniform in $b$. The general form
+(Theorem U$'_G$) gives, for example, $19/52=0.365$ for K7 and $17/25=0.68$ for split5\_3 at $L=16$, $j=1$;
+for maps with small continuation sets (sf3\_13, sf3\_135) it gives nothing at $L=14$. These are statements past the
+horizon, uniform in $b$, but weak: the error does not tend to $0$ and $j$ stays bounded.
+
+\section{Cancellation from both ends: the map split5\_3}\label{sec:split}
+{\sloppy
+
+This section reports two theorems proved in the census note \texttt{round2/rewriting/split5\_3\_s27.md},
+sections ``Almost every octave beyond its binary length'' and ``Cancellation from both ends of a passing word''.
+We reproduce their statements and the structure of their proofs; the proofs are those of the note, and we did not
+re-derive every constant.
+
+\subsection{The map and its coding}
+Let $T(n)=n/2$ ($n$ even), $5n+3$ ($n\equiv1\bmod4$), $n+3$ ($n\equiv3\bmod4$). Encode the shifted height
+$y=n+3$ as $y=2^sz$ with a flag $s\in\{0,1\}$, initially $s=0$, and read a bit given by the parity of $z$:
+\[
+(z,s)\mapsto\bigl((z+3)/2,s\bigr)\ (z\text{ odd}),\qquad (z/2,1)\ (z\text{ even},s=0),\qquad
+(5z/2,0)\ (z\text{ even},s=1).
+\]
+For either initial flag, words of $r$ bits correspond bijectively to residues of $z$ modulo $2^r$. Let $A_j$ be the
+number of updates $z\mapsto5z/2$ in the first $j$ bits. Let $N_m(b)$ count actual survivors in $[2^m,2^{m+1})$
+through $b$ halvings (no value below $n$), and $P(b)$ the Haar probability of survival for the raw multipliers on the
+same halving clock. Put $q=1-2/\log_25$, $p=1-q$, $H=-p\log_2p-q\log_2q=0.58068412\ldots$ and
+$H_2=-\log_2(p^2+q^2)$ (the R\'enyi entropy of order two).
+
+Two inputs are proved earlier in the note. (a) \emph{Exact multiplier test} (section ``A restriction on survivors at
+the two-survivor depth''): for fixed $K$, all large $m$, every start of the octave and every $1\le b\le Km$,
+actual survival through $b$ halvings is equivalent to $5^{A_j}\ge2^{j-s_j}$ for every $0\le j\le b+1$ with
+$j-s_j\le b$; the converse direction uses Matveev's bound for the bases $5,2$. (b) \emph{Prefix counts} (section
+``An exact prefix criterion''): the number $\mathcal A_m$ of words of length $m$ with at most $qj$ ones in every
+prefix of length $j$ satisfies $\mathcal A_m=\Theta(2^{Hm}m^{-3/2})$; the proof uses the Sparre Andersen identity
+$1+\sum\mathcal A_mz^m=\exp(\sum B_mz^m/m)$, $B_m=\sum_{h\le qm}\binom mh$ \cite{SA54}, and a convolution estimate.
+
+\begin{theorem}[one-ended; s27, ``Almost every octave beyond its binary length'']\label{thm:split1}
+Fix $0<\eta<H/2$. For large $M$, apart from $O_\eta(M^{1-\eta/3})$ integers $m\in[M,2M)$, simultaneously for all
+$1\le b\le m+(H/2-\eta)\log_2m$, $N_m(b)=2^mP(b)(1+O_\eta(M^{-\eta/3}))$. Here $H/2=0.29034206\ldots$
+\end{theorem}
+The proof is that of Theorem~\ref{thm:D} adapted to the two entry flags and the pending last halving: with $D=b+1$
+bits, $k=\lfloor\log_2M\rfloor+2$ and $y=r+2^dt$, each prefix contributes a count on a progression of length
+$2^{k-j}$ with slope $5^A$ and arbitrary intercept; every continuation set has size $\gg2^{Hk}/k^{3/2}$ (a
+buffer zero and the cyclic-rotation argument); the averaged bound is Lemma~\ref{lem:F} for $\langle5\rangle$; each
+exponent $A$ occurs at most three times as $m$ varies.
+
+\begin{theorem}[two-ended; s27, ``Cancellation from both ends of a passing word'']\label{thm:twoends}
+Let $c_*=H/2+H_2/\log_25=0.45991803957\ldots$ and fix $0<\eta<c_*$. For all sufficiently large $M$, apart from
+$O_\eta(M^{1-\eta/4})$ integers $m\in[M,2M)$, simultaneously for every integer $1\le b\le m+(c_*-\eta)\log_2m$,
+\[
+N_m(b)=2^mP(b)\bigl(1+O_\eta(M^{-\eta/2})\bigr).
+\]
+\end{theorem}
+
+\begin{proof}[Structure of the proof in the source]
+Set $D=b+1$, $Q=2^D$, let $W_D$ be the number of passing $D$-bit words and $\mu_D$ the uniform probability on their
+shifted starting residues $y/Q$ in $\mathbb R/\Z$; then $P(b)=W_D/Q$. A segment $w$ of length $l$ with $a$ factors of
+five acts by $2^lz'=5^az+C_w$ with $C_w\ge0$; put $r_w=-C_w/5^a$, so $r_{uv}=r_u+(2^{|u|}/5^a)r_v$ and the starting
+residue is $r_w\bmod Q$. Average over $D\in[M,3M]$, with an initial length $d=2\lfloor\log_5M\rfloor$ and a
+terminal length $k=\lfloor\log_2M\rfloor+2$.
+
+(1) \emph{Splitting.} Group the initial words by their number $t$ of ones; within a group the entry flag of the
+middle and $a=\lfloor(d-t)/2\rfloor$ are fixed, and all words admit the same middle and terminal words. With
+$U_{t,D}(\xi)=V_t^{-1}|\sum_ue_Q(\xi r_u)|$, $p_{t,D}$ the $\mu_D$-probability of the group and $T_D(\xi)$ the
+maximum over live prefixes of the normalised terminal sum $|S|^{-1}|\sum_{z\in S}e_{2^k}(\xi5^{-A}z)|$, the
+concatenation identity gives $|\hat\mu_D(\xi)|\le T_D(\xi)\sum_tp_{t,D}U_{t,D}(\xi)$.
+
+(2) \emph{Weights.} From the prefix counts (b) and a rotation argument with $(d+2)^2$ artificial initial bits,
+$p_{t,D}\ll(1+d)^{O(1)}V_tp^{d-t}q^t$.
+
+(3) \emph{Initial phases.} $0\le C_u\le6d\,5^a$, the $C_u$ in a group are distinct, and reciprocity gives
+$e_Q(-\xi C_u/h)=e_h(\xi C_uQ^{-1})e(-\xi C_u/(Qh))$ with $h=5^a\le M$. As $D$ runs over $[M,3M]$, $2^{-D}$ runs
+through the units modulo $h$ in complete periods with bounded relative frequency ($2$ is a primitive root modulo
+$5^i$). Orthogonality gives $\E\,U_{t,D}(\xi)^2\ll(1+d)5^{v_5(\xi)}/V_t$.
+
+(4) \emph{Terminal sets.} As in Theorem~\ref{thm:split1} (size $\gg2^{Hk}/k^{3/2}$, $O(k)$ slots and patterns,
+bounded multiplicity of $A$ modulo $2^{k-2}$): $\E\,T_D(\xi)^2\ll(1+k)^{O(1)}2^{v_2(\xi)}2^{-Hk}$.
+
+(5) Cauchy--Schwarz in (1) with the deterministic weights (2), and
+$\sum_tp^{d-t}q^t\sqrt{V_t}\le\sqrt{d+1}(p^2+q^2)^{d/2}$ (since $V_t\le\binom dt$), give, for $1\le\xi\le M$,
+\[
+\E|\hat\mu_D(\xi)|\ll(\log M)^{O(1)}2^{v_2(\xi)/2}5^{v_5(\xi)/2}M^{-c_*}.
+\]
+
+(6) \emph{Erd\H{o}s--Tur\'an} (Theorem~\ref{thm:ET}) with cutoff $\lfloor M^{3/4}\rfloor$, the valuation factors
+costing $O(\log M)$, gives $\E\Delta_D\ll M^{-c_*}(\log M)^{O(1)}$ for the interval discrepancy $\Delta_D$ of $\mu_D$.
+Markov's inequality discards $O_\eta(M^{1-\eta/3}(\log M)^{O(1)})$ depths at tolerance $M^{-c_*+\eta/3}$. At a
+retained $D>m$ the shifted octave is an interval of length $2^{m-D}\gg M^{-c_*+\eta}$ on the circle, so the relative
+error is $O(M^{-2\eta/3})$; each discarded $D$ affects $O(\log M)$ values of $m$. For $D\le m$ there are whole periods,
+and (a) converts multiplier survival into actual survival.
+\end{proof}
+
+\begin{remark}[status]
+(i) The note cites the Erd\H{o}s--Tur\'an inequality as Theorem~F.4 of the Montgomery--Vaughan draft; it is
+Theorem~F.3 there (F.4 is a different statement), as the literature check found. (ii) Theorem~\ref{thm:twoends}
+counts actual survivors of $y=n+3$ in the note's bit coding. The general two-ended formula
+$c_2=\min(1,h_*/2+\kappa H_2/2)$ of \texttt{countlaw\_wide} reproduces $c_*$ to about $10^{-8}$ for split5\_3, but
+the translation of the proof to the digit coding of Theorem~\ref{thm:G1} is not written out. For every other map the
+two-ended theorem of \texttt{countlaw\_wide} is a sketch conditional on a ballot hypothesis
+$|R_n|\asymp\rho_*^nn^{-3/2}$ (uniform in states and slopes), which is supported numerically but unproved. For
+the single-state $3x+1$ automaton, OEIS A100982 \cite{OEIS} records two-sided rational-Catalan bounds of this order
+(their proof was not checked); lattice-path asymptotics below lines of rational slope are treated by Banderier and
+Wallner \cite{BW} (abstract consulted) and Duchon \cite{Duc00} (not consulted); we know no published reference for the
+irrational-slope case. (iii) At the depth $b=\lceil2.4m\rceil$ where two survivors would settle the global question
+for split5\_3, the circle interval is exponentially short while (5) gives only polynomial accuracy.
+\end{remark}
+
+\par}
+\section{The Fourier form of the conjecture and its limits}\label{sec:fourier}
+Source: \texttt{round5/fourier/README.md}. In this section $p=2$, $R_b\subseteq\Z/2^b$ is the set of survivors of
+$3x+1$ (so $N(X,b):=\#(R_b\cap[0,X))=N_\tau([0,X),b)$), and $\mu_b$ is the uniform probability on
+$\{r/2^b:r\in R_b\}\subset\mathbb R/\Z$, with $\hat\mu_b(\xi)=|R_b|^{-1}\sum_{r\in R_b}e(\xi r/2^b)$. The
+statements hold for any base-$p$ table map with $2$ replaced by $p$.
+
+\begin{proposition}[F1]\label{prop:F1}
+Let $X=k2^{b-m}$ with $1\le k\le2^m$, $\hat S(\xi)=\sum_{r\in R_b}e(-r\xi/2^b)$ and
+$\hat I(\xi)=\sum_{0\le x<X}e(-x\xi/2^b)$. Then
+$N(X,b)-XP(b)=2^{-b}\sum_{\xi\ne0,\ v_2(\xi)<m}\hat S(\xi)\overline{\hat I(\xi)}$.
+\end{proposition}
+\begin{proof}
+Plancherel on $\Z/2^b$, and $\hat I(\xi)=0$ when $v_2(\xi)\ge m$: then $e(-x\xi/2^b)$ depends on $x$ modulo
+$2^{b-v}$ with $b-v\le b-m$, and $[0,k2^{b-m})$ runs through each such class equally often.
+\end{proof}
+So $m$ digits past the horizon involve exactly the frequencies of $2$-adic level $b-v_2(\xi)>b-m$.
+
+\begin{theorem}[F2]\label{thm:F2}
+The following are equivalent: (a) for every fixed $m\ge1$ and $1\le k\le2^m$, $N(k2^{b-m},b)/(k2^{b-m}P(b))\to1$
+as $b\to\infty$; (b) $\mu_b\to$ Lebesgue measure weak-$*$; (c) $\hat\mu_b(\xi)\to0$ for every fixed $\xi\ne0$.
+\end{theorem}
+\begin{proof}
+$N(k2^{b-m},b)/(k2^{b-m}P(b))=\mu_b([0,k/2^m))/(k/2^m)$. (a)$\Rightarrow$(b): a continuous function is uniformly
+approximated by step functions on the grid $2^{-m}\Z$. (b)$\Rightarrow$(c) is immediate; (c)$\Rightarrow$(b) by density
+of trigonometric polynomials; (b)$\Rightarrow$(a) because the boundary of $[0,k/2^m)$ is Lebesgue-null.
+\end{proof}
+
+Thus the weakest form of the conjecture that says anything past the horizon, at a bounded number of digits, is
+exactly pointwise Fourier decay of $\mu_b$. It is open for every system; Theorem~\ref{thm:U} gives only bounded errors.
+
+\begin{proposition}[translation bound F4$'$ and the moduli obstruction]\label{prop:Mod}
+Let $\emptyset\ne R\subseteq\Z/2^b$, $1\le X\le2^b$, $I=[0,X)$ and $N_t=\#(R\cap(t+I))$. Then for every $t$,
+$|N_t-X|R|/2^b|\le E_{\rm abs}:=2^{-b}\sum_{\xi\ne0}|\hat S(\xi)||\hat I(\xi)|$, and $E_{\rm abs}\ge1-X|R|/2^b$.
+Moreover, let $\Phi$ be any property of finite subsets of $\Z/2^b$ that depends only on $\xi\mapsto|\hat S(\xi)|$.
+If a nonempty $R$ has $\Phi$, then for every $r_0\in R$ and every $Y$ the translate $R-r_0+Y$ has $\Phi$ and contains
+$Y$. In particular no theorem of the form ``every $R$ with $\Phi$ misses the interval $J$'' holds unless $\Phi$ is
+never satisfied, and every bound $N\le|R|\hat\phi(0)/2^b+2^{-b}\sum_{\xi\ne0}|\hat S||\hat\phi|$ with a majorant
+$\phi\ge1_J$ is at least $1$.
+\end{proposition}
+\begin{proof}
+The indicator of $t+I$ has transform $e(-t\xi/2^b)\hat I(\xi)$, so Plancherel gives the first bound; choosing
+$t=r_0\in R$ gives $N_t\ge1$. The transform of $R-r_0+Y$ is $e((r_0-Y)\xi/2^b)\hat S(\xi)$, which has the same
+modulus.
+\end{proof}
+
+Consequences. A proof that no $n\in[n_0,X)$ survives $b\ge C\log X$ steps needs $R_b\cap[n_0,X)=\emptyset$, which
+cannot follow from any hypothesis on $|\hat\mu_b|$ alone. For $3x+1$, Conjecture~\ref{conj:E0} implies
+$N_\tau([1,X],b)\le(1+\eps(X))XP(b)+\eps(X)+\#\{n\in\Exc\cap[1,X]:\tau(n)>b\}$ (since $\sigma\ge\tau$), and
+$1\notin R_b$ for $b\ge2$. If $3x+1$ has no positive cycle other than $\{1,2\}$, the last term vanishes and
+$N_\tau([1,X],b)\to0$, i.e.\ $=0$, at depths $b=K\log_2X$ with $K>C^*$; under that proviso
+Conjecture~\ref{conj:E0} for $3x+1$ is out of reach of every argument that uses only the moduli of the
+Fourier coefficients. The phases must enter. The same translation argument shows that the absolute-value Fourier
+criterion ($B_F<1$) can give a relative error below $1$ only when $XP(b)>1/2$.
+
+\begin{theorem}[F3$'$, conditional]\label{thm:F3}
+Suppose that $B_F(b,m):=X^{-1}\sum_{\xi\ne0,\ v_2(\xi)<m}|\hat\mu_b(\xi)||\hat I(\xi)|$ (with $X=2^{b-m}$) satisfies
+$B_F(b,m)\le C2^m|R_b|^{-1/2+\eps}$ for all $b\ge b_0$ and $1\le m\le b$ (Hypothesis H$(\eps)$). Then for $b\ge b_0$
+and every $1\le X\le2^b$, $|N(X,b)-XP(b)|\le C(\log_2X+1)|R_b|^{1/2+\eps}$; hence the count law holds for
+$b\le\log_2X/(1-(1/2-2\eps)H)$.
+\end{theorem}
+\begin{proof}
+Write $[0,X)$ as a disjoint union of at most $\log_2X+1$ translates of blocks $[0,2^i)$ according to the binary
+digits of $X$. For $i<b$, Proposition~\ref{prop:Mod} (the moduli $|\hat I|$ are translation invariant) gives
+$|\#(R_b\cap\text{block})-2^iP(b)|\le2^iP(b)B_F(b,b-i)\le C|R_b|^{1/2+\eps}$; a block with $i=b$ occurs only for
+$X=2^b$ and has deviation $0$. Sum over blocks; the exponent
+condition follows from $|R_b|=2^{Hb+o(b)}$.
+\end{proof}
+
+Even if true, Hypothesis H reaches only $b=\log_2X/(1-H/2)\approx1.90\log_2X$ for $3x+1$ ($1.41\log_2X$ for
+split5\_3), short of $C^*\log_2X$.
+
+\begin{proposition}[Z]\label{prop:Z}
+For $3x+1$, if no power of $3$ lies in $[2^{b-1},2^b)$ then $R_b=R_b+2^{b-1}$, $\hat\mu_b(\xi)=0$ for all odd $\xi$,
+and $N(2^{b-1},b)=|R_b|/2$ exactly.
+\end{proposition}
+\begin{proof}
+Every node alive after $b-1$ steps has slope $3^a/2^{b-1}\ge1$, hence $\ge2$ because $3^a\notin[2^{b-1},2^b)$, so both
+lifts survive step $b$.
+\end{proof}
+This happens for about $37\%$ of $b$ ($b=14,17,19,22,25,\dots$); it is a ``past the horizon'' statement that is
+really in-horizon.
+
+\paragraph{Identity S and numerics (evidence).} For $r\in R_b$ with $A$ odd steps one has $3^Ar+C(r)=2^bx_b(r)$
+with $C(r)=\sum_k3^{A-k}2^{e_k}>0$, so $\hat\mu_b$ is the characteristic function of a survival-conditioned
+$2$-adic Syracuse random variable. Without the conditioning this variable is exactly uniform (Terras's bijection);
+all the content of the conjecture sits in the conditioning. Computations ($b\le28$, exact $R_b$, \texttt{rb.c} and
+FFTs) show: (N1) the low frequencies $1\le\xi\le64$ decay at the square-root rate, $\max|\hat\mu_b|/|R_b|^{-1/2}\in
+[1.28,3.11]$ for $b=16,\dots,28$; (N2) the maximum over odd $\xi$ does not decay, staying near $0.05$ for
+$b=20,\dots,27$ (exactly $0$ at the depths of Proposition~\ref{prop:Z}), $2.3$ to $13$ times the value for a random set
+of the same size; (N3) for $3x+1$ the maximiser in the class $v_2(\xi)=v$ is $\pm2^v3^a$ modulo the period
+$2^{b-2}$ of $|\hat\mu_b|$, with $|a-((b-v)\log_32-1)|\le1$; (N4) Hypothesis H holds on the data, with
+$B_F/(2^m|R_b|^{-1/2})$ between $1.3$ and $1.9$ for $3x+1$ at $b=18,\dots,26$. Tao \cite[Proposition~1.17]{Tao22}
+proves decay of the characteristic function of the unconditioned $3$-adic Syracuse variable uniformly in the
+frequency $\xi$ coprime to $3$. (N2) shows that no such uniform statement holds for the survival-conditioned $2$-adic
+variable in the range tested; any route through characteristic functions must treat the frequencies $\pm2^v3^a$
+separately. We found no statement about this conditioned variable in the literature.
+
+\section{The polynomial analogue is false}\label{sec:poly}
+Source: \texttt{round5/funcfield/README.md} and \texttt{theory.md}.
+
+Let $q=p^f$. A \emph{system} on $\F_q[t]$ is a complete prefix code of digit strings $r$ of lengths $e_r$, with
+multipliers $g_r\in\F_q[t]$, $g_r(0)\ne0$, and twists $c_r$: $T(f)=g_r(f-r)/t^{e_r}+c_r$ when $f\equiv r\pmod{t^{e_r}}$.
+The slope of branch $r$ is $s_r=\deg g_r-e_r$. For a branch word $w=(r_1,\dots,r_n)$ put $E_i=e_{r_1}+\dots+e_{r_i}$,
+$L=E_n$, $S_i=s_{r_1}+\dots+s_{r_i}$, $G_w=g_{r_1}\cdots g_{r_n}$ and
+$H_w=\sum_i(g_{r_{i+1}}\cdots g_{r_n})h_{r_i}t^{E_{i-1}}$ with $h_r=t^{e_r}c_r-g_rr$. Let $\sigma(f)$ be the number of
+digits consumed until the degree first goes below $\deg f$, $P(b)$ the Haar measure of the $x\in\F_q[[t]]$ whose slope
+walk stays $\ge0$ at every step end with $E_k\le b$, and, for $X=q^{D+1}$, $N(X,b)=\#\{f\ne0:\deg f\le D,\
+\sigma(f)>b\}$. The analogue $E_F$ of the conjecture: for every $K$ there is $\eps(X)\to0$ with
+$|N(X,b)-XP(b)|\le\eps(X)XP(b)+X^{\eps(X)}$ for $b\le K\log_qX$; this is weaker than an analogue of $E_0$, so its
+failure is the stronger statement.
+
+\begin{lemma}[cylinders and top digits]\label{lem:cylF}
+(i) The set of $x\in\F_q[[t]]$ whose first $n$ branches are $w$ is $\{x:G_wx+H_w\equiv0\bmod t^L\}$, and on it
+$T^n(x)=(G_wx+H_w)/t^L$; distinct words of the same digit length have disjoint cylinders.
+(ii) $\deg H_w\le L+\kappa+R$ with $\kappa=\max_r\max(\deg g_r-1,\deg c_r)$ and $R=\max_i(S_n-S_i)\ge0$.
+\end{lemma}
+\begin{proof}
+(i) Induction on $n$: applying branch $r$ to $(Gx+H)/t^E$ gives $(g_rGx+g_rH+t^Eh_r)/t^{E+e_r}$; on the cylinder
+of $r$, $x=r+t^ey\mapsto g_ry+c_r$ is a bijection since $g_r$ is a unit of $\F_q[[t]]$, so the cylinder has measure
+$q^{-L}$ and equals the class where the formula is integral. (ii) Term $i$ of $H_w$ has degree at most
+$\sum_{l>i}\deg g_{r_l}+\deg h_{r_i}+E_{i-1}=(S_n-S_i)+(L-E_i)+\deg h_{r_i}+E_i-e_{r_i}$, and
+$\deg h_r-e_r\le\max(\deg g_r-1,\deg c_r)$.
+\end{proof}
+
+\begin{theorem}[Frobenius cycles; funcfield Theorem F]\label{thm:Frob}
+Let $W_L$ be the set of words of digit length $L$ with $G_w=t^L+c_w$, $c_w\in\F_q^\times$. For $w\in W_L$, the
+polynomial $x_w=-c_w^{-1}H_w$ lies in the cylinder of $w$ and satisfies $T^nx_w=x_w$. Hence
+$\#\{f\ne0:\deg f\le L+\kappa,\ \sigma(f)=\infty\}\ge|W_L|/L-1$.
+\end{theorem}
+\begin{proof}
+$G_wx_w+H_w=(t^L+c_w)x_w-c_wx_w=t^Lx_w$, so $x_w$ is in the cylinder and $T^nx_w=x_w$; distinct words give distinct
+points by disjointness. A cyclic rotation $w'$ of $w$ has the same multiset of branches, so $w'\in W_L$; rotating to
+start just after a step where $S_i$ is least gives all prefix slopes $\ge0$, hence $R=0$ and $\deg x_{w'}\le L+\kappa$,
+and $x_{w'}$ lies on the cycle of $x_w$. A cycle contains at most $L$ points $x_w$, so there are at least $|W_L|/L$
+cycles; the point of least degree on a cycle never drops, and at most one cycle is $\{0\}$.
+\end{proof}
+
+\begin{theorem}[$E_F$ fails for A3; funcfield Theorem A]\label{thm:A3}
+Let A3 be the system over $\F_3$ with branches $f\mapsto f/t$, $(1+t^2)(f-1)/t$, $(f-2)/t+1$ for $f(0)=0,1,2$ (slopes
+$-1,+1,-1$, drift $-1/3$ per step). Let $L=2\cdot3^k$, $X=3^{L+2}$ and $h=\log_3(2\sqrt2)=0.94639\ldots$. Then for every
+$b\ge0$, including $b=\infty$,
+\[
+N(X,b)\ \ge\ \frac{(2\sqrt2)^L}{L(L+1)}-1\ \ge\ \frac{X^h}{9(\log_3X)^2}-1,\qquad XP(b)\le X\,3^{-(1-h)b}.
+\]
+Hence for every $K>1$ and $b=K\log_3X$, $N(X,b)/(XP(b))\ge X^{(K-1)(1-h)}/(9(\log_3X)^2)-o(1)\to\infty$, and
+$N(X,b)$ exceeds $X^{\eps(X)}$ for every $\eps(X)\to0$. So $E_F$ fails for every $K>1$, and infinitely many polynomials
+never drop.
+\end{theorem}
+\begin{proof}
+Here $\kappa=1$. Every zero-slope word of length $L=2\cdot3^k$ uses the multiplier $1+t^2$ exactly $L/2=3^k$ times,
+so $G_w=(1+t^2)^{3^k}=1+t^{L}$ in characteristic $3$, and $W_L$ is the set of all zero-slope words:
+$|W_L|=\binom{2N}N2^N$ with $N=3^k$. With $\binom{2N}N\ge4^N/(2N+1)$, $|W_L|\ge(2\sqrt2)^L/(L+1)$, and
+Theorem~\ref{thm:Frob} gives the first bound, since $N(X,b)\ge N(X,\infty)$. The second follows from
+$X^h=8(2\sqrt2)^L$. For $P(b)$: survival forces $S_b\ge0$, the steps are i.i.d.\ $+1$ with probability $1/3$ and $-1$
+with probability $2/3$ (Lemma~\ref{lem:cylF}(i)), and for $\Lambda=\sqrt2$, $P(S_b\ge0)\le\E\Lambda^{S_b}=
+(\Lambda/3+2/(3\Lambda))^b=(2\sqrt2/3)^b=3^{-(1-h)b}$.
+\end{proof}
+
+The same holds for a system Q4b over $\F_4$ ($h=0.98747$) and, with an elementary optional-stopping and
+largest-multinomial argument, for a system S2c over $\F_2$ ($h=0.875848$). Inside the horizon the count law holds for
+these systems, exactly per octave and cumulatively for $b\le\log_qX-\omega(X)$ with $\omega\to\infty$
+(funcfield, Proposition H$'$). Exhaustive counts for generic (non-binomial) systems match the Haar prediction up to
+about $b\approx2D$ and then fail; that is evidence only.
+
+\begin{remark}[what this means for integers]
+The failure comes from the top digits: by Lemma~\ref{lem:cylF}(ii) the leading coefficients of $T^nf$ depend only on
+those of $f$ and on $G_w$, and Frobenius produces exact returns $G_w=t^L+c$. The integer counterpart of an exact return
+is $2^L-3^a=\pm1$, which holds only for $(L,a)=(1,0),(1,1),(2,1),(3,2)$ (elementary, modulo $3$ and $4$), giving the
+$3x+1$ cycles $\{0\}$, $\{-1\}$, $\{1,2\}$, $\{-5,-7,-10\}$. Heuristically, a proof of Conjecture~\ref{conj:E0} that used
+only the cylinder structure, the affine form of the iterates and the Haar law of the branches would apply verbatim
+to A3, where the analogue is false; this is not a formal statement, since the exact degree walk of the polynomial
+case has no integer counterpart. It suggests that a proof for integers must use an Archimedean input, such as a
+lower bound for $|a\log3-L\log2|$, carried into the middle digits by carries. Function-field analogues of $3x+1$ have
+been studied before; we did not survey that literature, and Theorem~\ref{thm:Frob} is very likely folklore. What we
+claim is its use against the count law.
+\end{remark}
+
+\section{External results used, and the literature check}\label{sec:lit}
+
+\subsection{Quoted theorems}
+We list each external result with the form in which it is used, its reference and whether its statement was checked
+against the source. A literature check was carried out for this paper (searches of 29 November 2026; the original papers
+of Terras, Everett, Allouche, Heppner, M\"oller, Matthews--Watts and Venturini were not accessed, and their content is
+taken from Lagarias's survey \cite{Lag85} and annotated bibliography \cite{LagBib}).
+
+\begin{theorem}[Terras, Everett; {\cite[Theorems A, B, D, H]{Lag85}}]\label{thm:Terras}
+For $3x+1$: (B) the first $k$ parities of $n$ are periodic modulo $2^k$ and induce a bijection
+$\Z/2^k\to\{0,1\}^k$; (A) for fixed $k$ the set $\{n:\sigma(n)\le k\}$ has a natural density $F(k)$; (D)
+$1-F(k)$ decays exponentially with rate $1-H(\theta)$, $\theta=1/\log_23$, and the rate cannot be substantially
+improved; (H) for each $k$ there is an explicit bound above which $\sigma(n)=\tau(n)$ whenever $\tau(n)\le k$.
+\end{theorem}
+Status: stated in words from the prose of \cite{Lag85} (HTML edition; the displayed formulas there are images and were
+not read). We prove (B) as Lemma~\ref{lem:terras} and the form of (D) that we use as Lemma~\ref{lem:W}; (H) is used
+only as attribution for Lemma~\ref{lem:transfer}, which we prove.
+
+\begin{theorem}[Matveev, as Theorem 9.4 of \cite{BMS06}]\label{thm:Matveev}
+Let $\mathbb L$ be a real number field of degree $D$, $\alpha_1,\dots,\alpha_n$ positive elements of $\mathbb L$ and
+$b_1,\dots,b_n$ integers with $\Lambda=\alpha_1^{b_1}\cdots\alpha_n^{b_n}-1\ne0$. Then
+$\log|\Lambda|>-1.4\cdot30^{n+3}n^{4.5}D^2(1+\log D)(1+\log B)A_1\cdots A_n$, where $B\ge\max|b_i|$ and
+$A_i\ge\max\{Dh(\alpha_i),|\log\alpha_i|,0.16\}$, $h$ the absolute logarithmic height.
+\end{theorem}
+Status: the literature check confirmed that \cite[Theorem~9.4]{BMS06} is Matveev's estimate \cite{Mat00}; the
+constants above are quoted from memory of that theorem and were not rechecked. We use only the consequence
+$|1-2^j3^{-a}|\ge c(1+\max(j,a))^{-C}$ for $2^j\ne3^a$ (with $n=2$, $\mathbb L=\mathbb Q$, $\alpha_1=2$, $\alpha_2=3$),
+in \eqref{eq:sigmatau} and in input (a) of Section~\ref{sec:split} (bases $5$, $2$). Theorem~\ref{thm:G1} and
+Corollary~\ref{cor:G1p} do not use it.
+
+\begin{theorem}[Erd\H{o}s--Tur\'an; {\cite[Theorem F.3]{MV}}, originally \cite{ET48}]\label{thm:ET}
+For real $u_1,\dots,u_N$, an arc $I=[\alpha,\beta]$ of $\mathbb R/\Z$ and every positive integer $K$,
+$\bigl|\#\{n\le N:u_n\in I\}-(\beta-\alpha)N\bigr|\le\frac N{K+1}+3\sum_{k=1}^K\frac1k\Bigl|\sum_{n=1}^Ne(ku_n)\Bigr|$.
+\end{theorem}
+Status: checked by the literature check against the Montgomery--Vaughan draft (\cite{MV}, Appendix~F); \cite{ET48}
+not consulted. Used only in Theorem~\ref{thm:twoends}, where $\mu_D$ is uniform on finitely many points, so the
+inequality applies after division by their number.
+
+\begin{theorem}[Sparre Andersen identity, \cite{SA54}]
+For a walk $S_n$ with i.i.d.\ real increments whose nonempty partial sums never vanish,
+$\sum_{n\ge0}z^n\Pr(S_1>0,\dots,S_n>0)=\exp\bigl(\sum_{n\ge1}z^n\Pr(S_n>0)/n\bigr)$ as formal power series.
+\end{theorem}
+Status: not consulted; used in the source of Theorem~\ref{thm:twoends} for the prefix counts (input (b)), in the
+counting form $1+\sum\mathcal A_mz^m=\exp(\sum B_mz^m/m)$, whose recurrence $m\mathcal A_m=\sum_{j\le m}B_j\mathcal A_{m-j}$
+was checked exactly there. The statement above is quoted from memory.
+
+\paragraph{Other standard facts.} The cyclic lemma (Raney \cite{Ran60}, not consulted) is used only in the elementary
+form proved in Lemma~\ref{lem:W}. The facts $v_2(3^{2^t}-1)=v_2(5^{2^t}-1)=t+2$ ($t\ge1$) and that $2$ is a primitive
+root modulo $5^i$ are proved by squaring and the binomial theorem. Fekete's lemma and the method of types enter only the
+general constants $h_*$ of Section~\ref{sec:D}. Fourier inversion, Parseval and Cauchy--Schwarz on $\Z/2^K$ are standard.
+
+\subsection{Closest prior work}
+\emph{In-horizon theory.} Everything at depth $b\le\log_2X$: Terras \cite{Ter76,Ter79}, Everett \cite{Eve77},
+\cite[Theorems A--E, H]{Lag85}, Garner \cite{Gar81}; for generalised maps M\"oller \cite{Mol78}, Heppner \cite{Hep78}
+(for Hasse maps, a power-saving bound on $\#\{n\le x:T^N(n)\ge nx^{-\delta_1}\}$ with $N=\lfloor\log x/\log d\rfloor$, at the
+horizon), Allouche \cite{All79} (strictly inside it), Matthews--Watts \cite{MW84}, Venturini \cite{Ven92}; Korec
+\cite{Kor94} by Heppner's method. The stochastic models \cite{KL10} predict $2^mP(b)$ at every depth and record the
+regime $b>\log_2X$ as unproved. Sinai, Kontorovich--Sinai and Lagarias--Soundararajan work with $X\ge2^N$ or
+fixed path lengths (via \cite{LagBib}).
+\emph{Beyond the horizon, typical orbits.} Tao \cite{Tao22} and Inselmann \cite{Ins24}, discussed in the
+introduction.
+\emph{Numerical.} Polli et al.\ \cite{Pol24} prove a truncated pseudo-randomness inside the horizon and give explicitly
+non-rigorous evidence beyond it. Rozier and Terracol \cite{RT26} study the discrepancy between $\sigma$ and the proportion
+of odd terms; the Coefficient Stopping Time Conjecture remains open there.
+
+No result we label open was found settled.
+
+\section{Computational verification}\label{sec:verif}
+\sloppy
+
+All finite statements rest on exact integer or rational arithmetic, except where stated. Scripts are in the census
+folders named. ``Rerun'' means rerun for this paper on 29 November 2026, with exit status $0$.
+
+\begin{itemize}
+\item \texttt{round5/microrange/check\_exact.py} (rerun, 2\,s): Terras's identity for $3x\pm1$, $3x+5$; the conjugacy
+ of parity words under $x\mapsto x/\delta$; the in-horizon identity for all $b\le m\le34$; Theorem~\ref{thm:R} against
+ brute force in $491+439+439$ cases; the fast discrepancy code against the naive definition.
+\item \texttt{certify.py} with \texttt{disc.c} (not rerun; about $15$ minutes): the brackets of Theorem~\ref{thm:C}, in
+ \texttt{data/certified.txt}, \texttt{certified\_odd.txt}, \texttt{certified\_siblings.txt}.
+ \texttt{check\_revision.py} (not rerun) checks the reflection identity, the completeness of these tables and the exact
+ $j=1$ constants.
+\item \texttt{analytic.py} (not rerun): Lemma~\ref{lem:F} exactly in $432$ cases, Lemma~\ref{lem:P} for $K\le24$, the
+ constants of the $h_0$ version of Theorem~\ref{thm:D}.
+\item \texttt{allm\_bound.py} (rerun, about $3$ minutes): the fractions $129/1057$, $213/749$, $349/749$ from
+ Theorem~\ref{thm:R} and Lemma~\ref{lem:P} at $K=16$.
+\item \texttt{check\_actual\_transfer.py} (rerun): the translated-block form of Theorem~\ref{thm:R} for
+ $\delta\in\{-5,-1,1,3,5\}$ on all translates modulo $2^8$; $g_{3012}$ and its witness $(1054,665)$; the bound
+ $22{,}999{,}481$; and the first disagreements of $\sigma$ and $\tau$ below it for $\delta=\pm1$ through depth $3012$.
+\item \texttt{round5/fourier/check\_fourier.py} (rerun): Proposition~\ref{prop:F1}, Lemma T of the source, Theorem U,
+ Proposition~\ref{prop:Z} and the Fej\'er bound, with mutation tests. \texttt{exactD.c} and \texttt{exact\_u.py} (not
+ rerun) compute the constants of Theorem~\ref{thm:U}; \texttt{check\_revision.py} there (not rerun) recomputes the
+ $L=14$ fractions and compares them with exact counts for $b\le30$.
+\item \texttt{round6/countlaw\_wide/check\_all.py} (not rerun; about $12$ minutes; log \texttt{data/log\_check\_rev1.txt}):
+ Theorem~\ref{thm:RG} in $1452$ brute-force cases on $14$ systems and node by node; Lemma F$_G$; (P) for $23$ systems;
+ buffer words; the exceptional octaves of Lemma~\ref{lem:X} for $m\le3000$; the constants of Theorem U$'_G$ against naive
+ evaluation; reproduction of the $3x+1$ certificates. \texttt{cert.py}, \texttt{everyoct.py}, \texttt{cwconst.py}
+ produce Table~\ref{tab:CG}, the U$'_G$ constants and $h,h_0,c_1,c_2$.
+\item \texttt{round2/rewriting/check\_split5\_3\_microrange.py} and \texttt{check\_split5\_3\_two\_ends.py}: the
+ Haar probability recurrence and halving clock against raw multiplier iteration through $b=13$; the progression
+ decomposition for both entry flags; the signed three-part decomposition of $\hat\mu_D$ in a prime field, and the passing
+ residues through $23$ bits against the recurrence (both rerun).
+\item \texttt{round5/funcfield}: \texttt{check\_theoremA.py}, \texttt{check\_s2c.py}, \texttt{check\_frobenius\_cycles.py},
+ \texttt{check\_integer\_catalan.py}, \texttt{check\_cumulative.py} (all rerun, under one second each except the
+ Frobenius check): Theorem~\ref{thm:A3} and its explicit constants, the S2c theorem, periodicity of Frobenius points,
+ the integer equation $2^L-3^a=\pm1$, and Proposition H$'$ on all data cells.
+\item Table~\ref{tab:evidence}: \texttt{round4/lead/survive.c} (exact $128$-bit), \texttt{analyse.py} (not rerun).
+\end{itemize}
+
+Floating point enters only in: the search for pattern representatives in \texttt{analytic.py} (for densities not used
+here), the minimisation over the tilt parameter giving $h$ and $c_2$ in \texttt{cwconst.py} (with a proved upper bound
+$h_{\rm up}$ in $60$-digit decimal arithmetic), and the evidence of Section~\ref{sec:fourier}.
+
+\section{What remains open}\label{sec:open}
+\fussy
+
+\begin{enumerate}
+\item \textbf{Conjecture~\ref{conj:E0}} itself, at any depth $b=\log_2X+\omega(X)$ with $\omega(X)/\log\log X\to\infty$,
+ for every system considered, and in particular at the depth $C^*\log_2X$ that a counting proof of a logarithmic
+ stopping-time bound would need.
+\item \textbf{Every octave with error tending to zero.} Theorems~\ref{thm:D}, \ref{thm:actual}, \ref{thm:G1},
+ \ref{thm:twoends} hold for almost every $m$. For every $m$ only fixed errors are proved (Theorem~\ref{thm:U}, $j\le3$).
+ One would need, for every large $A$, control of the discrepancy of the specific dilations $3^A$ (not their average)
+ against the $2$-adic survivor set. A natural hypothesis, $r(3^A)\le K^C2^j(2^{\mu(A)}/W_K)^{1/2}$ with
+ $\mu(A)=\max_{|i|\le K}v_2(A+i)$, was not tested beyond $K=16$.
+\item \textbf{Fourier decay.} $\hat\mu_b(\xi)\to0$ for each fixed $\xi$ (equivalently, the count law a bounded number of
+ digits past the horizon with error tending to $0$) is open for every system; Hypothesis H is supported numerically only.
+\item \textbf{Two-ended laws} beyond split5\_3: the ballot hypothesis $|R_n|\asymp\rho_*^nn^{-3/2}$, uniformly, is unproved
+ for every system (for $3x+1$ in that uniformity as well), and the transfer of the split5\_3 proof to the digit coding is
+ not written out.
+\item \textbf{Constants.} $h_*=h$ for multi-state systems other than split5\_3; the type count in the source's proof for
+ single-state systems other than $3x+\delta$ is a sketch.
+\item \textbf{Mixed-prime maps} (whose branch depends on $n$ modulo two different primes) have no node-state reduction.
+\item \textbf{Lower bounds.} Whether explicit families beat $\sigma(n)\ge(\log_23-o(1))\log_2n$ was not examined; the
+ theorems here control only $O(\log\log X)$ further digits and cannot change that constant.
+\end{enumerate}
+
+\begin{thebibliography}{99}\small
+\bibitem{All79} J.-P.~Allouche, Sur la conjecture de ``Syracuse-Kakutani-Collatz'', S\'eminaire de Th\'eorie des
+Nombres de Bordeaux 1978--1979, expos\'e 9. (Content via \cite{LagBib}; original not consulted.)
+\bibitem{BW} C.~Banderier and M.~Wallner, Lattice paths below a line of rational slope, arXiv:1606.08412.
+(Abstract only.)
+\bibitem{BMS06} Y.~Bugeaud, M.~Mignotte and S.~Siksek, Classical and modular approaches to exponential Diophantine
+equations I. Fibonacci and Lucas perfect powers, Ann.\ of Math.\ 163 (2006) 969--1018; Theorem~9.4. (Theorem~9.4 checked by the
+literature check.)
+\bibitem{Duc00} P.~Duchon, On the enumeration and generation of generalized Dyck words, Discrete Math.\ 225 (2000).
+(Not consulted.)
+\bibitem{ET48} P.~Erd\H{o}s and P.~Tur\'an, On a problem in the theory of uniform distribution I, II, Indag.\ Math.\ 10
+(1948). (Not consulted.)
+\bibitem{Eve77} C.~J.~Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$, Adv.\ Math.\ 25
+(1977) 42--45. (Content via \cite{Lag85}; original not consulted.)
+\bibitem{Gar81} L.~E.~Garner, On the Collatz $3n+1$ algorithm, Proc.\ Amer.\ Math.\ Soc.\ 82 (1981) 19--22. (Content
+via \cite{Lag85}; not consulted.)
+\bibitem{Hep78} E.~Heppner, Eine Bemerkung zum Hasse-Syracuse-Algorithmus, Arch.\ Math.\ 31 (1978) 317--320. (Content
+via \cite{LagBib}.)
+\bibitem{Ins24} M.~Inselmann, An approximation of the Collatz map and a lower bound for the average total stopping
+time, arXiv:2402.03276 (v3, 2024). (Theorem 1.1 and introduction read by the literature check.)
+\bibitem{KL10} A.~V.~Kontorovich and J.~C.~Lagarias, Stochastic models for the $3x+1$ and $5x+1$ problems and related
+problems, in: The Ultimate Challenge: the $3x+1$ problem, Amer.\ Math.\ Soc., 2010, 131--188; arXiv:0910.1944.
+(Sections 2.2 and 3.1 read.)
+\bibitem{Kor94} I.~Korec, A density estimate for the $3x+1$ problem, Math.\ Slovaca 44 (1994) 85--89. (Abstract.)
+\bibitem{Lag85} J.~C.~Lagarias, The $3x+1$ problem and its generalizations, Amer.\ Math.\ Monthly 92 (1985) 3--23.
+(HTML edition, prose of Sections 2.2--2.6 read.)
+\bibitem{LagBib} J.~C.~Lagarias, The $3x+1$ problem: an annotated bibliography (1963--1999), arXiv:math/0309224, and
+(2000--2009), arXiv:math/0608208.
+\bibitem{Mat00} E.~M.~Matveev, An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic
+numbers II, Izv.\ Math.\ 64 (2000). (Not consulted; via \cite{BMS06}.)
+\bibitem{MW84} K.~R.~Matthews and A.~M.~Watts, A generalization of Hasse's generalization of the Syracuse algorithm,
+Acta Arith.\ 43 (1984) 167--175. (Content via \cite{LagBib}.)
+\bibitem{Mol78} H.~M\"oller, \"Uber Hasses Verallgemeinerung des Syracuse-Algorithmus (Kakutanis Problem), Acta Arith.\ 34
+(1978) 219--226. (Content via \cite{LagBib}.)
+\bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan, Multiplicative Number Theory II, draft, Appendix F, Theorem F.3.
+(Checked by the literature check.)
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, sequences A076227 and A100982. (Read by the literature
+check.)
+\bibitem{Pol24} J.~G.~Polli, E.~P.~Raposo, G.~M.~Viswanathan and M.~G.~E.~da Luz, Stochastic-like characteristics of
+arithmetic dynamical systems: the Collatz hailstone sequences, J.\ Phys.\ Complexity 5 (2024) 015011. (Abstract and part
+of the text.)
+\bibitem{Ran60} G.~N.~Raney, Functional composition patterns and power series reversion, Trans.\ Amer.\ Math.\ Soc.\ 94
+(1960) 441--451. (Not consulted.)
+\bibitem{RT26} O.~Rozier and C.~Terracol, Paradoxical behavior in Collatz sequences, Discrete Math.\ 349 (2026) 115167;
+arXiv:2502.00948. (Abstract.)
+\bibitem{SA54} E.~Sparre Andersen, On the fluctuations of sums of random variables II, Math.\ Scand.\ 2 (1954)
+195--223. (Not consulted.)
+\bibitem{Tao22} T.~Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum Math.\ Pi 10 (2022),
+e12; arXiv:1909.03562. (Introduction and Propositions 1.9, 1.11, 1.14, 1.17 read by the literature check.)
+\bibitem{Ter76} R.~Terras, A stopping time problem on the positive integers, Acta Arith.\ 30 (1976) 241--252. (Content
+via \cite{Lag85} and OEIS A076227; original not consulted.)
+\bibitem{Ter79} R.~Terras, On the existence of a density, Acta Arith.\ 35 (1979) 101--102. (Not consulted.)
+\bibitem{Ven92} G.~Venturini, Iterates of number-theoretic functions with periodic rational coefficients
+(generalization of the $3x+1$ problem), Stud.\ Appl.\ Math.\ 86 (1992) 185--218. (Content via \cite{LagBib}.)
+\end{thebibliography}
+
+\end{document}

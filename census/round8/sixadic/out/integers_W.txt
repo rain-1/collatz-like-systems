@@ -1,0 +1,5 @@
+n <= 2000, horizon 2000: 20 integers on cycles of period <= 2000 (all of them fail W at their period)
+1980 integers with no return within 2000 steps; 97 of them lie in W_H (cocycle argmin at 0)
+cocycle argmin == real argmin for 1980 of 1980
+first members of W_H: [8, 14, 40, 64, 80, 82, 104, 136, 172, 184, 188, 242, 256, 274, 280, 296, 352, 368, 382, 386, 424, 472, 496, 526, 530, 608, 622, 638, 640, 652, 670, 688, 692, 712, 716, 752, 760, 782, 784, 800]
+8 in W_H: True

@@ -1,0 +1,1234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=26mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem*{extK}{Quoted theorem (Konieczny {\normalfont\cite{Kon23}}, Theorem B)}
+\newtheorem*{extC}{Quoted theorem (Cobham {\normalfont\cite{Cob69}})}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dup}{\overline{d}}
+\newcommand{\ldens}{\delta}
+\newcommand{\Leb}{\lambda}
+\title{Automatic sets invariant under Collatz's 1932 permutation\\ in bases $2^x3^y$}
+\author{}\date{29 November 2026}
+\begin{document}
+\maketitle\vspace{-3em}
+
+\begin{abstract}
+Collatz's permutation $G$ of the nonnegative integers is $G(3q)=2q$, $G(3q+1)=4q+1$,
+$G(3q+2)=4q+3$. Whether the orbit of $8$ is infinite is open. We prove that if a set
+$S\subseteq\N_0$ is recognised by a finite automaton reading base-$b$ digits, where
+$b=2^x3^y>1$, and $G(S)\subseteq S$, then $S$ is a finite union of $G$-cycles or the complement
+of one. Hence no finite automaton in such a base, with any number of states and reading the
+digits in either order, separates $11=G(8)$ from $8$ by a forward-closed set. Apart from standard
+facts about automatic sequences, the proof uses one external theorem, Konieczny's asymptotic
+version of Cobham's theorem (Acta Arith.\ 2023), whose statement we quote and whose proof we did
+not check. The rest is proved here. In \emph{every}
+base $b\ge2$ the entry set of an automatic forward-closed set has natural density zero. In bases
+$2^x3^y$ the limiting significands of an infinite forward- or backward-closed set fill a set of
+positive Lebesgue measure, and an automatic set with that property has positive upper density.
+When the entry set is finite, the classical Cobham theorem suffices. Everything is proved for a
+class of twelve maps with slopes $2/3,4/3,4/3$, whose invariant unions of residue classes we
+classify. A final section reports a bounded SAT search for separators and proves that such a
+search cannot decide the fate of~$8$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\N_0=\{0,1,2,\dots\}$ and let $G\colon\N_0\to\N_0$ be
+\[
+G(3q)=2q,\qquad G(3q+1)=4q+1,\qquad G(3q+2)=4q+3\qquad(q\ge0).
+\]
+This is the ``original Collatz problem'': a permutation of $\N_0$ that Collatz considered in 1932.
+It was posed in print by Klamkin in 1963, as recorded in Lagarias's annotated
+bibliography~\cite{Lag1}, and its values are OEIS A006369~\cite{OEIS}. Besides the fixed points
+$0$ and $1$, the known cycles are $(2\;3)$, $(4\;5\;7\;9\;6)$ and the $12$-cycle through
+$44,59,79,105,70,93,62,83,111,74,99,66$. It is not known whether the orbit of $8$,
+\[
+8\mapsto 11\mapsto 15\mapsto 10\mapsto 13\mapsto 17\mapsto 23\mapsto 31\mapsto 41\mapsto
+55\mapsto\cdots,
+\]
+is infinite. Conway discussed this orbit and suggested that the question may be
+unsettleable~\cite{Con13}.
+
+Call $S\subseteq\N_0$ \emph{forward closed} if $G(S)\subseteq S$, and call it a
+\emph{separator} if moreover $11\in S$ and $8\notin S$. A separator exists if and only if the
+orbit of $8$ is infinite. If the orbit is infinite, the ray $\{G^j(8):j\ge1\}$ is a separator. If
+$8$ lies on a cycle, every forward-closed set containing $11$ contains the whole cycle, and hence
+contains~$8$. A separator recognised by a finite automaton would be a finite certificate that the
+orbit of $8$ is infinite. Our main result rules out such certificates in the bases $2^x3^y$.
+
+\begin{theorem}[main theorem, for $G$]\label{thm:G}
+Let $b=2^x3^y$ with $x+y\ge1$. Let $S\subseteq\N_0$ be $b$-automatic with $G(S)\subseteq S$. Then
+$S$ is a finite union of $G$-cycles or the complement in $\N_0$ of a finite union of $G$-cycles.
+In particular $G(S)=S$.
+\end{theorem}
+
+\begin{corollary}\label{cor:sep}
+No set $S$ that is $b$-automatic for some $b=2^x3^y>1$ satisfies $G(S)\subseteq S$, $11\in S$ and
+$8\notin S$. The same holds with $(8,11)$ replaced by $(n,G(n))$ for any $n\in\N_0$.
+\end{corollary}
+
+Here ``$b$-automatic'' means that the base-$b$ expansions of the members of $S$ form a regular
+language. Reading most or least significant digit first gives the same class, so the corollary
+covers automata of any number of states reading in either order. Theorem~\ref{thm:G} is the case
+$R=G$ of Theorem~\ref{thm:main}, which holds for a class of twelve ``3:2 maps''
+(Definition~\ref{def:32}).
+
+\paragraph{Dependence on an external theorem.} The proof of Theorem~\ref{thm:G} uses
+Theorem~B of J.~Konieczny, \emph{An asymptotic version of Cobham's theorem}, Acta Arith.\ 211
+(2023), 323--343~\cite{Kon23}. We quote it exactly in Section~\ref{sec:base}. Its statement was
+checked against the arXiv version (arXiv:2209.09588, v1). We did not have access to the full
+text of the journal version, so we have not confirmed that the theorem keeps its number and
+wording there. Nobody involved in this work has checked its proof. Every other step is proved
+here, except for the standard facts (A1)--(A5) about automatic sets listed in
+Section~\ref{sec:prelim}, the classical Cobham theorem, Weyl's equidistribution theorem and
+Lebesgue's density theorem. Without Konieczny's theorem we obtain the conclusion only when the entry set of $S$ is
+finite (Proposition~\ref{prop:F}), using the classical Cobham theorem.
+
+\paragraph{The other results.}
+\begin{itemize}
+\item Theorem~\ref{thm:D}: for every base $b\ge2$, the \emph{entry set}
+  $D=\{n\notin S:G(n)\in S\}$ of a $b$-automatic forward-closed set has natural density zero,
+  that is, $1_S\circ G=1_S$ off a set of density zero.
+\item Lemmas~\ref{lem:angle} and~\ref{lem:sig}: in base $2^x3^y$ the limiting significands of an
+  infinite forward- or backward-closed set fill a set of Lebesgue measure at least
+  $1/(y(x+2y))$, or $1/x$ when $y=0$. In any base, an automatic set whose limiting significands
+  have positive measure has positive upper density.
+\item Proposition~\ref{prop:F}: if the entry set is finite, the conclusion of
+  Theorem~\ref{thm:main} holds with the classical Cobham theorem in place of Konieczny's, and in
+  fact the entry set is empty.
+\item Theorem~\ref{thm:blocks} and Corollary~\ref{cor:12}: for each of the twelve 3:2 maps $R$,
+  the periodic $R$-invariant sets are $\emptyset$, $\N_0$, and, for six of the maps, one class
+  $\gamma+\Delta\Z$ with $\Delta\in\{5,7\}$ (intersected with $\N_0$) and its complement. Consequently no seed of any of the twelve maps
+  has an automatic separator in these bases.
+\item Section~\ref{sec:search}: a SAT search finds no separator with at most $16$ to $27$
+  states, depending on the base, the digit order and the form of the automaton. Lemma~\ref{lem:N} shows that such a search can never
+  decide whether $8$ is periodic.
+\end{itemize}
+
+\paragraph{Outline of the proof.} Write $f=1_S$. (1) The entry set $D$ meets each orbit at most
+once, so its forward images $G^K(D)$ are pairwise disjoint. Since $G^k$ maps each class
+$r\bmod 3^k$ affinely onto a class mod a power of two, and the weights $2^{-e}$ of these classes
+are conserved under refinement, an automatic $D$ of positive density would give infinitely many
+disjoint sets $G^K(D)$ of logarithmic density bounded below. Hence $f\circ G\simeq f$, where
+$\simeq$ means equality off a set of density zero. (2) When $3\mid b$, backward cylinders show
+that every element of the $2$-kernel of $f$ is, up to $\simeq$, one of finitely many sequences
+built from the $b$-kernel. When $b$ is a power of $2$, the forward branches show in the same way
+that the $3$-kernel of $f$ is finite up to $\simeq$. So $f$ is asymptotically automatic in a second base, multiplicatively
+independent of the first, and Konieczny's theorem gives a periodic $p\simeq f$, which is then
+$G$-invariant. (3) Every $G$-invariant periodic sequence is constant. (4) The sets $S\setminus P$
+and $P\setminus S$, where $P=\{p=1\}$, are automatic, of density zero, and forward or backward
+closed. Lemmas~\ref{lem:angle} and~\ref{lem:sig} show that such sets are finite.
+
+\subsection*{Related work and what is new}
+
+The tools are known. Konieczny's theorem~\cite{Kon23} is the deep step. It strengthens the
+density version of Cobham's theorem of Byszewski and Konieczny~\cite{BK20}: if $k,l$ are
+multiplicatively independent, $f$ is $k$-automatic, $g$ is $l$-automatic and $f\simeq g$, then
+both are $\simeq$ a periodic sequence.
+That version does not suffice here, because our argument produces only \emph{asymptotic}
+automaticity in the second base, not a genuinely automatic sequence $g$. Konieczny also notes
+(\cite{Kon23}, Section~4) that asymptotic automaticity in two bases does not imply asymptotic
+periodicity, so the genuine automaticity of $f$ in the first base is essential. A different
+paper by the same author~\cite{Kon24} studies closure properties of asymptotically automatic
+sequences. That an automaton can be composed with an affine branch map is the device of Shallit
+and Wilson~\cite{SW92}, who proved that, for the $3x+1$ map, the set of $n$ reaching $1$ with
+exactly $i$ odd steps is $2$-automatic. In general form it is the Büchi--Bruyère closure
+theorem~\cite{BHMV94}. Our Lemma~\ref{lem:3a} also follows from Proposition~5.2 of Albayrak and
+Bell~\cite{AB23}.
+
+Venturini~\cite{Ven92} classified ``$g$-ergodic'' sets that are finite unions of congruence
+classes for maps with periodic rational coefficients. According to Lagarias's
+annotation~\cite{Lag1} (entry 176), one of his examples is
+$g(3m)=2m$, $g(3m+1)=4m+3$, $g(3m+2)=4m+1$, with the $g$-ergodic set
+$\{m\equiv0,5\pmod{10}\}$. This map is the map called SW below, and the set is $5\Z$. So the
+invariance of $5\N_0$ under SW, a case of Theorem~\ref{thm:blocks}, is due to Venturini.
+Venturini's work is the natural reference for invariant unions of residue classes. We have not
+seen his paper, and it may already contain Lemma~\ref{lem:periodic} for $G$ or more of
+Theorem~\ref{thm:blocks}. Klarner~\cite{Kla88} (as annotated in~\cite{Lag1}, entry 98) proved the
+opposite phenomenon for a single base: sets generated from seeds by maps $x\mapsto m^{e_i}x+a_i$
+are $m$-recognisable. In our setting the slopes $2/3$ and $4/3$ mix two bases, and this forces
+triviality. Dhiman and Pandey~\cite{DP26} use the same family of tools (Büchi arithmetic and the
+Cobham--Semënov theorem) to show that the iterated transition relation of generalised $3x+1$ maps
+is not definable in $\langle\N,+,V_2\rangle$. They study neither invariant sets nor the 1932
+permutation. Yolcu, Aaronson and Heule~\cite{YAH23} prove a nonexistence result for a different
+certificate class (matrix interpretations of a rewriting system for the $3x+1$ map). Finding a
+regular forward-closed set containing $11$ but not $8$ is an instance of finding a regular
+inductive invariant in regular model checking; see for instance~\cite{ERW}.
+
+Earlier notes of the project in which this work was done proved Theorem~\ref{thm:G} for $b=2$,
+and proved for $b=2^x3^y$ that $S$ or its complement has density zero. These notes are not
+published. The present paper adds the passage from density zero to finiteness
+(Lemmas~\ref{lem:angle} and~\ref{lem:sig}), the bases $3^y$, Theorem~\ref{thm:D} in every base,
+and the treatment of all twelve 3:2 maps.
+
+\emph{Novelty.} A literature search (described in the note before the bibliography) found no earlier statement of
+Theorem~\ref{thm:main}, of Theorem~\ref{thm:G} or Corollary~\ref{cor:sep}, of
+Theorem~\ref{thm:D}, or of Lemmas~\ref{lem:angle} and~\ref{lem:sig} as stated. We claim novelty
+only for these statements and for the dynamical argument that turns forward closure under a
+permutation mixing the primes $2$ and $3$ into (i) a density-zero entry set, (ii) asymptotic
+automaticity in a second base and (iii) finiteness of the exceptional set. The Cobham-type
+rigidity used in step~(ii) is Konieczny's published theorem. The following are known or are
+direct consequences of known results: Konieczny's and Cobham's theorems, Lemma~\ref{lem:3a}
+(from~\cite{AB23}), the automaticity of images under Presburger-definable maps~\cite{BHMV94}, and
+the invariance of $5\Z$ under SW~\cite{Ven92}. Lemmas~\ref{lem:3b} and~\ref{lem:3c} are routine
+refinements of Lemma~\ref{lem:3a}, and we found no exact statement of them.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Densities}
+For $A\subseteq\N_0$ let $\dup(A)=\limsup_{X\to\infty}|A\cap[0,X)|/X$ be the upper natural
+density. $A$ has (natural) density zero if $\dup(A)=0$. For functions $g,h$ on $\N_0$ write
+$g\simeq h$ if $\{n:g(n)\ne h(n)\}$ has density zero. This is Konieczny's relation~$\simeq$. The
+lower logarithmic density is
+\[
+\ldens(A)=\liminf_{X\to\infty}\frac1{\log X}\sum_{n\in A,\ 1\le n\le X}\frac1n ,
+\]
+where $\log$ is the natural logarithm. Clearly $\ldens(A)\le1$, and $\ldens$ is superadditive on disjoint sets, since a $\liminf$ of a
+sum is at least the sum of the $\liminf$s. Moreover, for integers $a\ge1$ and $c\ge0$,
+\begin{equation}\label{eq:scale}
+\ldens(\{an+c:n\in A\})=\ldens(A)/a,
+\end{equation}
+because $\frac1{an+c}=\frac1{an}+O(n^{-2})$ for $n\ge1$, the term $n=0$ contributes $O(1)$, and
+$\log(X/a)\sim\log X$.
+
+\subsection{Automatic sets}
+A set $S\subseteq\N_0$ is \emph{$b$-automatic} if the language of canonical base-$b$ expansions
+(no leading zeros) of its members is regular. A sequence $f\colon\N_0\to\Omega$ with $\Omega$
+finite is $b$-automatic if each of its level sets is. The $b$-kernel of $f$ is
+$\{n\mapsto f(b^\alpha n+r):\alpha\ge0,\ 0\le r<b^\alpha\}$. We use the following standard facts.
+They are in Allouche and Shallit~\cite{AS03}, Chapters~5 and~6, and in Bruyère, Hansel, Michaux
+and Villemaire~\cite{BHMV94}. \emph{We quote them from memory. Neither source was consulted
+for this paper.}
+\begin{enumerate}
+\item[(A1)] Reading most or least significant digit first defines the same class, because regular
+  languages are closed under reversal. A least-significant-first automaton may be taken
+  insensitive to appended high zeros.
+\item[(A2)] For $j\ge1$, $b$-automatic and $b^j$-automatic are the same property.
+\item[(A3)] (Kernel criterion.) $f$ is $b$-automatic if and only if its $b$-kernel is finite.
+\item[(A4)] $b$-automatic sets are closed under Boolean operations. Ultimately periodic sets are
+  $b$-automatic for every $b$.
+\item[(A5)] (Büchi--Bruyère.) A subset of $\N_0^r$ is $b$-recognisable if and only if it is
+  first-order definable in $\langle\N_0,+,V_b\rangle$, where $V_b(n)$ is the largest power of $b$
+  dividing $n$. Every relation first-order definable in $\langle\N_0,+\rangle$ is therefore
+  $b$-recognisable for every $b$. Consequently, if the graph of a map $R$ is definable in
+  $\langle\N_0,+\rangle$ and $S$ is $b$-automatic, then $R(S)$ and $R^{-1}(S)$ are
+  $b$-automatic.
+\end{enumerate}
+The graph of every map in Definition~\ref{def:32} is definable in $\langle\N_0,+\rangle$:
+$y=R(n)$ if and only if $\bigvee_s\exists q\,(n=3q+s\wedge y=2^{a_s}q+c_s)$. Hence, in every
+base, $R(S)$, $R^{-1}(S)$ and the entry set $D=R^{-1}(S)\setminus S$ are automatic whenever $S$
+is. For this use of (A5) only an automaton that multiplies by $2^{a}$ and divides by $3$ with
+remainder is needed. For $b=2$ such a construction is written out in the earlier note mentioned
+above. This is also the device of~\cite{SW92}.
+
+\subsection{The two external theorems}
+\begin{extC}
+If $k,l\ge2$ are multiplicatively independent, then a set of nonnegative integers that is both
+$k$-recognisable and $l$-recognisable is ultimately periodic.
+\end{extC}
+\noindent A.~Cobham, Math.\ Systems Theory 3 (1969), 186--192. \emph{Status:} we did not consult
+the original. The statement agrees with the restatement on p.~1 of~\cite{Kon23}, which was read.
+We apply it to each level set of a finite-valued sequence. Konieczny's theorem is quoted in
+Section~\ref{sec:base}.
+
+\section{3:2 maps}\label{sec:maps}
+
+\begin{definition}\label{def:32}
+A \emph{3:2 map} is a map $R\colon\N_0\to\N_0$ of the form
+\[
+R(3q+s)=2^{a_s}q+c_s\qquad(s\in\{0,1,2\},\ q\ge0),
+\]
+where $(a_0,a_1,a_2)$ is a permutation of $(1,2,2)$, $0\le c_s<2^{a_s}$, and the three classes
+$c_s\bmod2^{a_s}$ partition $\N_0$. Such an $R$ is a bijection, with inverse
+$R^{-1}(2^{a_s}m+c_s)=3m+s$.
+\end{definition}
+
+The partition condition says that the class mod $2$ of the branch with $a_s=1$ and the two classes
+mod $4$ of the branches with $a_s=2$ partition $\N_0$. Choosing the branch $s_0$ with $a_{s_0}=1$
+(three ways), its constant $c_{s_0}\in\{0,1\}$ (two ways), and the order of the two remaining
+constants mod $4$ (two ways) gives exactly twelve 3:2 maps. Three of them occur in the census of
+Collatz-type systems from which this work arose:
+\[
+\begin{array}{lll}
+G\ (\text{Collatz 1932}) & 3q\mapsto2q,\ 3q+1\mapsto4q+1,\ 3q+2\mapsto4q+3,\\
+\mathrm{SW}\ (\text{``perm\_swap''}) & 3q\mapsto2q,\ 3q+1\mapsto4q+3,\ 3q+2\mapsto4q+1,\\
+B\ (\text{``perm\_b''}) & 3q\mapsto4q,\ 3q+1\mapsto4q+2,\ 3q+2\mapsto2q+1.
+\end{array}
+\]
+One checks from the coefficients that $B(n)=G(n+1)-1$, that is, $B=\tau^{-1}G\tau$ with
+$\tau(n)=n+1$. So every statement about $B$ below is the corresponding statement about $G$
+transported by $\tau$, not an additional result.
+
+\subsection{Centre form}
+On the class $s\bmod3$ the branch $x\mapsto2^{a_s}(x-s)/3+c_s$, extended to $\Z$, has the fixed
+point
+\[
+e_s=\frac{3c_s-2^{a_s}s}{3-2^{a_s}},\qquad\text{that is,}\qquad e_s=3c_s-2s\ (a_s=1),\quad
+e_s=4s-3c_s\ (a_s=2).
+\]
+In both cases $e_s\equiv s\pmod 3$, and $R(x)=e_s+\lambda_s(x-e_s)$ with
+$\lambda_s=2^{a_s}/3$ for $x\equiv s\pmod3$. We call $e_s$ the \emph{centres}, and the centre
+with $a_s=1$ the \emph{falling centre}~$\gamma$.
+
+\begin{proposition}[the twelve maps]\label{prop:twelve}
+For each of the twelve 3:2 maps the centre set is $\{\gamma,\gamma+\Delta,\gamma-\Delta\}$ with
+$\Delta\in\{1,5,7\}$. Six maps have $\Delta=1$, four have $\Delta=5$ and two have $\Delta=7$. They are listed in Table~\ref{tab:twelve}.
+\end{proposition}
+
+\begin{proof}
+Apply the formula for $e_s$ to each of the twelve coefficient choices. The result is
+Table~\ref{tab:twelve}, which can be checked by hand line by line.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$R(3q),\ R(3q+1),\ R(3q+2)$ & centres $e_0,e_1,e_2$ & $\gamma$ & $\Delta$ & name\\\midrule
+$2q,\ 4q+1,\ 4q+3$ & $0,\ 1,\ -1$ & $0$ & $1$ & $G$\\
+$2q,\ 4q+3,\ 4q+1$ & $0,\ -5,\ 5$ & $0$ & $5$ & SW\\
+$2q+1,\ 4q,\ 4q+2$ & $3,\ 4,\ 2$ & $3$ & $1$ &\\
+$2q+1,\ 4q+2,\ 4q$ & $3,\ -2,\ 8$ & $3$ & $5$ &\\
+$4q+1,\ 2q,\ 4q+3$ & $-3,\ -2,\ -1$ & $-2$ & $1$ &\\
+$4q+3,\ 2q,\ 4q+1$ & $-9,\ -2,\ 5$ & $-2$ & $7$ &\\
+$4q,\ 2q+1,\ 4q+2$ & $0,\ 1,\ 2$ & $1$ & $1$ &\\
+$4q+2,\ 2q+1,\ 4q$ & $-6,\ 1,\ 8$ & $1$ & $7$ &\\
+$4q+1,\ 4q+3,\ 2q$ & $-3,\ -5,\ -4$ & $-4$ & $1$ &\\
+$4q+3,\ 4q+1,\ 2q$ & $-9,\ 1,\ -4$ & $-4$ & $5$ &\\
+$4q,\ 4q+2,\ 2q+1$ & $0,\ -2,\ -1$ & $-1$ & $1$ & $B$\\
+$4q+2,\ 4q,\ 2q+1$ & $-6,\ 4,\ -1$ & $-1$ & $5$ &\\
+\bottomrule
+\end{tabular}
+\caption{The twelve 3:2 maps, their centres, falling centre $\gamma$ and half-width $\Delta$.}
+\label{tab:twelve}
+\end{table}
+
+\begin{remark}\label{rem:TD}
+Extend $G$ to rationals $x$ with denominator prime to $6$ by $G(x)=e+\lambda(x-e)$, where
+$e\in\{0,1,-1\}$ is the centre with $e\equiv x\pmod 3$, read $3$-adically, and $\lambda=2/3$ if
+$e=0$, $\lambda=4/3$ if $e=\pm1$. Extend each 3:2 map $R$ to $\Z$ by the same branch formulas.
+Then every 3:2 map satisfies $R(x)=\gamma+\Delta\,G\bigl((x-\gamma)/\Delta\bigr)$ on $\Z$. Indeed,
+put $y=(x-\gamma)/\Delta$ and let $y_c\in\{0,\pm1\}$ with $y_c\equiv y\pmod3$. Then
+$\gamma+\Delta y_c\equiv x\pmod 3$ is the $R$-centre of $x$, and it is the falling one exactly
+when $y_c=0$, so its slope $\lambda$ is the slope of $G$ at $y$. Hence
+$R(x)=(\gamma+\Delta y_c)+\lambda(x-\gamma-\Delta y_c)=\gamma+\Delta\bigl(y_c+\lambda(y-y_c)\bigr)
+=\gamma+\Delta\,G(y)$. In particular $\mathrm{SW}(5y)=5G(y)$. Also $G(-n)=-G(n)$ for all
+$n\in\Z$, as one checks on each class mod~$3$. We do not use this remark.
+\end{remark}
+
+\subsection{Structure of forward-closed sets}
+
+\begin{lemma}\label{lem:finite}
+Let $R$ be a bijection of $\N_0$ and let $F$ be finite with $R(F)\subseteq F$ or
+$R^{-1}(F)\subseteq F$. Then $R(F)=F$ and $F$ is a union of $R$-cycles.
+\end{lemma}
+
+\begin{proof}
+An injective self-map of a finite set is a bijection of it, so every point of $F$ has a finite
+orbit contained in~$F$.
+\end{proof}
+
+\begin{lemma}[entry set]\label{lem:entry}
+Let $R$ be a bijection of $\N_0$, let $R(S)\subseteq S$, $f=1_S$ and
+$D=\{n\notin S:R(n)\in S\}$. Then $f\circ R-f=1_D\ge0$. On each orbit, $S$ is empty, the whole
+orbit, or (on a two-sided infinite orbit) a forward ray $\{R^j(x_0):j\ge0\}$. The set $D$ meets
+every orbit at most once and meets no cycle, and the sets $R^j(D)$, $j\ge0$, are pairwise
+disjoint.
+\end{lemma}
+
+\begin{proof}
+$f(Rn)\ge f(n)$ because $S$ is forward closed, with strict inequality exactly on~$D$. Along an
+orbit, $f$ is a nondecreasing $\{0,1\}$-valued function of time. On a cycle it is therefore
+constant. On a two-sided infinite orbit it has at most one step, and the step is at the unique
+point of $D$ on that orbit. Now suppose $R^i(d)=R^j(d')$ with $i<j$ and $d,d'\in D$. Then
+$d=R^{j-i}(d')$. Since $d'\in D$, we have $R(d')\in S$, so $d\in S$ by forward closure. This
+contradicts $d\in D$.
+\end{proof}
+
+\subsection{Cylinders}
+
+\begin{lemma}[forward cylinders]\label{lem:cyl}
+Let $R$ be a 3:2 map and $k\ge0$. For each $0\le r<3^k$ there are $e(r)\in[k,2k]$ and
+$0\le\beta(r)<2^{e(r)}$ with
+\[
+R^k(3^kq+r)=2^{e(r)}q+\beta(r)\qquad(q\ge0).
+\]
+The $3^k$ classes $\beta(r)\bmod2^{e(r)}$ partition $\N_0$. For $k\ge k_0$ and
+$0\le r_0<3^{k_0}$,
+\begin{equation}\label{eq:W}
+\sum_{0\le r<3^k,\ r\equiv r_0\ (3^{k_0})}2^{-e(r)}=2^{-e(r_0)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induction on $k$. For $k=0$ take $e=\beta=0$. Suppose the formula holds at level $k$ for the class
+$r$. Write $q=3q'+d$ with $d\in\{0,1,2\}$. Then $2^e(3q'+d)+\beta=3(2^eq'+t)+s$, where
+$2^ed+\beta=3t+s$ and $0\le s<3$. Since $2^e$ is a unit mod $3$, the three values of $d$ give the
+three values of $s$, once each. Also $t<2^e$, because $2^ed+\beta<3\cdot2^e$. Applying $R$ gives
+$R^{k+1}(3^{k+1}q'+r+3^kd)=2^{e+a_s}q'+(2^{a_s}t+c_s)$, and
+$2^{a_s}t+c_s<2^{a_s}(t+1)\le2^{e+a_s}$. The partition property passes from level $k$ to level
+$k+1$. The level-$k$ class $\{2^eq+\beta\}$ of $r$ is partitioned by the three sets
+$\{3(2^eq'+t)+s:q'\ge0\}$, one for each $d$. The three level-$(k+1)$ classes coming from $r$ are
+their images under $R$, so they partition $R(\{2^eq+\beta\})$. Since the level-$k$ classes
+partition $\N_0$ and $R$ is a bijection, the level-$(k+1)$ classes partition $R(\N_0)=\N_0$. The exponents grow by $1,2,2$, so the weights split as
+$2^{-e}=2^{-e-1}+2^{-e-2}+2^{-e-2}$. Iterating gives~\eqref{eq:W}.
+\end{proof}
+
+\begin{lemma}[backward cylinders]\label{lem:bcyl}
+Let $R$ be a 3:2 map and $i\ge0$. Then $\N_0$ is partitioned into classes $\beta\bmod2^\ell$ with
+$i\le\ell\le2i$ and $0\le\beta<2^\ell$, on each of which
+\[
+R^{-i}(2^\ell m+\beta)=3^im+\rho\qquad(m\ge0)
+\]
+for some $0\le\rho<3^i$. The partition at level $i+1$ refines the partition at level~$i$.
+\end{lemma}
+
+\begin{proof}
+This is the mirror image of the induction in Lemma~\ref{lem:cyl}. For $i=0$ take $\ell=\beta=\rho=0$. Suppose the statement holds at level $i$ for the class
+$\beta\bmod2^\ell$, and let $y=3^im+\rho$. The branch of $R^{-1}$ at $y$ is decided by
+$y\bmod2^a$, where $a=1$ or $2$ is the exponent of the branch class of $y$. Since $3^i$ is a unit
+mod $4$, $y\bmod 2^{a}$ is decided by $m\bmod2^{a}$. Write $m=2^am'+\mu$ with $0\le\mu<2^a$, and
+let $c$ (with $c<2^a$) and $s$ be the constants of the branch. Then
+$y=2^a\cdot3^im'+(3^i\mu+\rho)$ and $3^i\mu+\rho\equiv c\pmod{2^a}$. Since $3^i\mu+\rho\ge0$ and
+$c<2^a$, this gives $3^i\mu+\rho-c\ge0$, and so
+\[
+R^{-1}(y)=3\Bigl(3^im'+\tfrac{3^i\mu+\rho-c}{2^a}\Bigr)+s=3^{i+1}m'+\rho',\qquad
+\rho'=3\,\tfrac{3^i\mu+\rho-c}{2^a}+s .
+\]
+From $3^i\mu+\rho\le3^i(2^a-1)+3^i-1=3^i2^a-1$ we get $(3^i\mu+\rho-c)/2^a\le3^i-1$, so
+$\rho'\le3^{i+1}-1$. The new class is $2^\ell\mu+\beta\bmod2^{\ell+a}$, and its exponent is
+$\ell+a\in[i+1,2(i+1)]$. The new classes partition the old one, because the classes of $m$ mod $2$
+or mod $4$ used at each step partition $\N_0$.
+\end{proof}
+
+\section{The entry set has density zero, in every base}\label{sec:D}
+
+\begin{theorem}\label{thm:D}
+Let $R$ be a 3:2 map, $b\ge2$ any base, and $S\subseteq\N_0$ $b$-automatic with
+$R(S)\subseteq S$. Then the entry set $D=\{n\notin S:R(n)\in S\}$ has natural density zero.
+Equivalently, $1_S\circ R\simeq1_S$.
+\end{theorem}
+
+We need three lemmas about automatic sets of positive upper density. In all three, a DFA is a
+complete deterministic finite automaton, with transition function $\eta$. Feeding it independent uniformly distributed digits
+gives a finite Markov chain on its states.
+
+\begin{lemma}\label{lem:3a}
+If $A$ is $b$-automatic and $\dup(A)>0$, then $\ldens(A)>0$.
+\end{lemma}
+
+\begin{proof}
+Take a most-significant-first DFA for $A$. Feed it a uniformly random nonzero leading digit
+followed by independent uniform digits. With probability tending to $1$, the chain has entered a
+closed irreducible class after $L$ steps. Suppose that no reachable closed class contains an
+accepting state. Then the fraction $p_L$ of accepted canonical words of length $L$ tends to $0$.
+So $|A\cap[0,X)|=o(X)$, because the counts at lengths at most $\log_bX$ sum to $o(X)$. This
+contradicts $\dup(A)>0$. Hence some canonical prefix, of value $P\ge1$, leads to an accepting
+state $t$ in a closed irreducible class $C$ with stationary law $\pi$ and $\pi(t)>0$. The Cesàro
+averages over $L$ of the probability of being at $t$ after $L$ further digits tend to $\pi(t)$.
+The $b^L$ extensions of $P$ by $L$ digits lie in $[Pb^L,(P+1)b^L)$. So those that end at $t$
+(all of them in $A$) contribute at least that probability divided by $P+1$ to the harmonic sum.
+Summing over $L\le\log_bX-O(1)$ gives $\ldens(A)\ge\pi(t)/((P+1)\ln b)$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:3a} also follows from Proposition~5.2 of~\cite{AB23}. That proposition says (we
+paraphrase) that a $k$-automatic set has either positive lower
+natural density or a counting function $O(x^{1-\varepsilon})$ for some $\varepsilon>0$. Positive
+lower natural density implies positive lower logarithmic density.
+\end{remark}
+
+\begin{lemma}[case $3\mid b$]\label{lem:3b}
+Let $3\mid b$, let $A$ be $b$-automatic and $\dup(A)>0$. There are $k_0\ge0$,
+$0\le w_0<b^{k_0}$ and $c>0$ such that $\ldens(A\cap(w+b^k\N_0))\ge c\,b^{-k}$ for all $k\ge k_0$
+and all $0\le w<b^k$ with $w\equiv w_0\pmod{b^{k_0}}$.
+\end{lemma}
+
+\begin{proof}
+Take a least-significant-first DFA, insensitive to high zeros (A1). For a state $s$ let $L_s$ be
+the set of $m$ that are accepted when the digits of $m$ are read starting from $s$. If the low
+$k$ digits $w$ lead to the state $s(w)$, then $A\cap(w+b^k\N_0)=w+b^kL_{s(w)}$. Call $s$
+\emph{fat} if $\dup(L_s)>0$. Within a closed strongly connected class, either all states are
+fat or none is: a path $u$ from $s'$ to $s$ gives $L_{s'}\supseteq[u]+b^{|u|}L_s$, where $[u]$
+is the value of $u$. By subadditivity,
+$\dup(A)\le\sum_{|w|=k}b^{-k}\dup(L_{s(w)})$. If no reachable closed class were fat, the right
+side would be at most the probability that $k$ random digits have not yet led into a closed
+class, which tends to $0$. So some $w_0$ of length $k_0$ leads into a fat closed class $C$. Every
+extension of $w_0$ stays in $C$, and $c=\min_{s\in C}\ldens(L_s)>0$ by Lemma~\ref{lem:3a}, since
+each $L_s$ is $b$-automatic. Finally $\ldens(w+b^kL_s)=b^{-k}\ldens(L_s)$
+by~\eqref{eq:scale}.
+\end{proof}
+
+\begin{lemma}[case $3\nmid b$]\label{lem:3c}
+Let $3\nmid b$, let $A$ be $b$-automatic and $\dup(A)>0$. There are $P\ge1$, $a\ge0$ and $c>0$
+such that $\ldens(A\cap(r+3^k\N_0))\ge c\,3^{-k}$ for all $k\ge a$ and all $r$ with
+$r\equiv P\pmod{3^a}$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:3a}, a canonical prefix of value $P\ge1$ leads, most
+significant digit first, to an accepting state $t$ of a closed irreducible class $C$. Choose $L$
+with $b^L>|C|$. Two distinct words of length $L$ read from $t$ end at the same state, and
+appending a path back to $t$ gives distinct loops $u,v$ at $t$ of the same length $\ell$, so
+$[u]\ne[v]$. Put $a=v_3([u]-[v])$. For $k\ge a$ let $M=3^k$ and lift the chain to
+$C\times\Z/M$: the digit $d$ sends $(s,x)$ to $(\eta(s,d),bx+d)$. Each digit permutes the second
+coordinate, since $3\nmid b$. A word $w$ acts on it by $\varphi_w(x)=b^{|w|}x+[w]$. Let $N$ be the
+order of the permutation $\varphi_v$. The loop $v^{N-1}u$ at $t$ acts by $\varphi_u\varphi_v^{-1}$,
+which is the translation by $[u]-[v]$. Its powers give every translation by a multiple of $3^a$
+modulo $3^k$, because $[u]-[v]$ is $3^a$ times a unit mod~$3$. Hence every $(t,r)$ with
+$r\equiv P\pmod{3^a}$ is reachable from $(t,P\bmod M)$. The measure $\pi(s)/M$ is stationary for
+the lifted chain: for each pair $(s,d)$ with $\eta(s,d)=s'$, each $(s',x')$ has exactly one
+predecessor $(s,x)$. A finite chain with a fully supported stationary law has no transient states.
+So the class $\Gamma$ of $(t,P\bmod M)$ is closed, and its stationary law gives each of its states
+$(t,r)$ mass at least $\pi(t)/M$. The integers formed by the prefix $P$ and $L$ further digits that
+end at $(t,r)$ lie in $A$, are $\equiv r\pmod M$, and lie in $[Pb^L,(P+1)b^L)$. Summing harmonic
+contributions as in the proof of Lemma~\ref{lem:3a} gives the claim with
+$c=\pi(t)/((P+1)\ln b)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Suppose $\dup(D)>0$. $D$ is $b$-automatic (Section~\ref{sec:prelim}).
+
+\emph{Case $3\mid b$.} Write $b=3^yw$ with $3\nmid w$ and $y\ge1$, and take $k_0,w_0,c$ from
+Lemma~\ref{lem:3b} for $A=D$. For $k\ge k_0$ put $K=yk$, and fix a class $r\bmod3^K$ with
+$r\equiv w_0\pmod{3^{yk_0}}$. By the Chinese remainder theorem it contains exactly $w^{k-k_0}$
+classes mod $b^k$ that are $\equiv w_0\pmod{b^{k_0}}$. By superadditivity,
+$\ldens(D\cap(r+3^K\N_0))\ge w^{k-k_0}c\,b^{-k}=c'3^{-K}$ with $c'=cw^{-k_0}$. By
+Lemma~\ref{lem:cyl}, $R^K$ maps $3^Kq+r$ to $2^{e(r)}q+\beta(r)$. Writing
+$D\cap(r+3^K\N_0)=\{3^Kq+r:q\in Q_r\}$, \eqref{eq:scale} gives $\ldens(Q_r)\ge c'$, and therefore
+$\ldens(R^K(D\cap(r+3^K\N_0)))\ge c'2^{-e(r)}$. These images are disjoint for different $r$,
+since $R$ is injective. Summing over the admissible $r$ and using~\eqref{eq:W},
+\[
+\ldens(R^K(D))\ \ge\ c'\,2^{-e(r_0)}\qquad(K=yk,\ k\ge k_0),\qquad r_0=w_0\bmod3^{yk_0}.
+\]
+The bound does not depend on $k$.
+
+\emph{Case $3\nmid b$.} Take $P,a,c$ from Lemma~\ref{lem:3c}. For $K\ge a$, the same computation
+over the classes $r\bmod3^K$ with $r\equiv P\pmod{3^a}$ gives
+$\ldens(R^K(D))\ge c\,2^{-e(P\bmod3^a)}$.
+
+In both cases, infinitely many of the pairwise disjoint sets $R^K(D)$ (Lemma~\ref{lem:entry})
+have $\ldens$ bounded below by the same positive constant. By superadditivity, $\ldens$ of the
+union of sufficiently many of them exceeds $1$, which is impossible.
+\end{proof}
+
+\begin{remark}
+The weights identity~\eqref{eq:W} is what fails for neighbouring maps that do have separators.
+For example, let $Q=\sigma\circ G$, where $\sigma$ swaps $9\leftrightarrow10$ and
+$15\leftrightarrow16$ modulo $18$. For this $Q$ the set
+$\{n:\sigma(n)\text{ odd or }\sigma(n)\equiv2\ (12)\}$ is a periodic separator. Its entry set has
+density $5/36$, and the density of $Q^K(D)$ falls from $0.139$ to $0.039$ as $K$ goes from $0$ to
+$6$. For $G$, by contrast, if $C$ is the class $r\bmod 3^k$, then $G^K(C)$ has density
+$2^{-e(r)}$ for every $K\ge k$, by~\eqref{eq:W} (Section~\ref{sec:verif}). $Q$ is not a 3:2 map.
+\end{remark}
+
+\section{Base change and Konieczny's theorem}\label{sec:base}
+
+\begin{extK}
+``Let $\Omega$ be a finite set, let $k,l\ge2$ be multiplicatively independent integers and let
+$f\colon\N_0\to\Omega$ be a sequence. Suppose that $f$ is $k$-automatic and asymptotically
+$l$-automatic. Then $f$ is asymptotically equal to a periodic sequence.''
+\end{extK}
+
+\noindent The definitions in~\cite{Kon23} are as follows. The $k$-kernel is
+$\mathcal N_k(f)=\{n\mapsto f(k^\alpha n+r):\alpha,r\in\N_0,\ r<k^\alpha\}$. Two sequences are
+asymptotically equal, $f\simeq g$, if $|\{n<N:f(n)\ne g(n)\}|/N\to0$. ``Definition 1.1. Let
+$k\in\N$, $k\ge2$, and let $f\colon\N_0\to\Omega$ be a sequence taking values in a finite set
+$\Omega$. Then $f$ is asymptotically $k$-automatic if and only if
+$|\mathcal N_k(f)/{\simeq}|<\infty$.''
+
+\emph{Status.} Reference: J.~Konieczny, \emph{An asymptotic version of Cobham's theorem}, Acta
+Arith.\ 211 (2023), 323--343, doi:10.4064/aa220927-17-8, and arXiv:2209.09588. The quotations
+above were checked verbatim against the arXiv version v1 twice, independently: once from the
+LaTeX source and once from the PDF. The journal version was not accessible to us. Its title and
+abstract agree with the arXiv version, but we have not checked that Theorem~B keeps this number
+and wording there. Its proof was not checked by anyone involved in this work.
+
+We use two elementary facts about $\simeq$.
+\begin{itemize}
+\item[(a)] If $g\simeq h$, then $q\mapsto g(Mq+L)\simeq q\mapsto h(Mq+L)$ for all integers
+  $M\ge1$, $L\ge0$. Indeed, the exceptional set in $q$ meets $[0,X)$ in at most
+  $|E\cap[0,MX+L)|=o(X)$ points, where $E$ is the exceptional set of $g\simeq h$.
+\item[(b)] If $g\simeq h$ and $R$ is a 3:2 map, then $g\circ R^{\pm1}\simeq h\circ R^{\pm1}$. The
+  exceptional set is $R^{\mp1}(E)$. Since $R(n)\le\frac43n+4$ and $R^{-1}(n)\le\frac32n+2$, and
+  $R^{\pm1}$ is injective, $|R^{\mp1}(E)\cap[0,X]|\le|E\cap[0,2X+4]|$.
+\end{itemize}
+By (b) and induction, $f\circ R\simeq f$ implies $f\circ R^j\simeq f$ for every fixed
+$j\in\Z$.
+
+\begin{lemma}[bridge, $b=2^x3^y$ with $y\ge1$]\label{lem:bridge}
+Let $R$ be a 3:2 map, $S$ $b$-automatic and forward closed, $f=1_S$, and let $\mathcal K$ be the
+(finite) $b$-kernel of $f$. For every $J\ge0$ and $0\le L<2^J$ there are $\kappa\in\mathcal K$,
+$0\le t<x+2y$ and $0\le c<2^t$ with
+\[
+q\mapsto f(2^Jq+L)\ \simeq\ q\mapsto\kappa(2^tq+c).
+\]
+Hence $f$ is asymptotically $2$-automatic.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:D}, $f\circ R\simeq f$, so $f\circ R^{-j}\simeq f$ for each $j\ge0$. Let
+$\ell_i$ be the exponent of the backward class of level $i$ containing $L$ (Lemma~\ref{lem:bcyl}).
+This class contains all $2^Jq+L$ when $\ell_i\le J$, since the classes are nested. The quantity
+$\ell_{ya}+xa$ is $0$ at $a=0$ and increases with $a$ by steps between $x+y$ and $x+2y$. Let $a$
+be largest with $\ell_{ya}+xa\le J$, and put $t=J-\ell_{ya}-xa$. Then $0\le t<x+2y$. Write
+$\ell=\ell_{ya}$ and $L=2^\ell L'+\beta$, where $\beta\bmod 2^\ell$ is the class of $L$, so that
+$L'<2^{J-\ell}=2^{xa+t}$. By Lemma~\ref{lem:bcyl},
+\[
+R^{-ya}(2^Jq+L)=3^{ya}(2^{xa+t}q+L')+\rho=b^a2^tq+n_0,\qquad
+n_0=3^{ya}L'+\rho<3^{ya}2^{xa+t}=b^a2^t .
+\]
+Write $n_0=b^ac+n'$ with $0\le n'<b^a$ and $0\le c<2^t$. Fact (a), applied to
+$f\simeq f\circ R^{-ya}$, gives
+$f(2^Jq+L)\simeq f(b^a(2^tq+c)+n')=\kappa(2^tq+c)$ with $\kappa(n)=f(b^an+n')\in\mathcal K$. There
+are finitely many triples $(\kappa,t,c)$, so the $2$-kernel of $f$ has finitely many classes
+modulo $\simeq$.
+\end{proof}
+
+No uniformity in $a$ is needed, since each $2$-kernel element is treated separately.
+
+\begin{lemma}[bridge, $b=2^x$]\label{lem:bridge2}
+Let $R$ be a 3:2 map, $S$ $2^x$-automatic and forward closed, and $f=1_S$. Then $f$ is
+asymptotically $3$-automatic.
+\end{lemma}
+
+\begin{proof}
+$f$ is $2$-automatic by (A2). Let $\mathcal K_2$ be its (finite) $2$-kernel. Let
+$h(n)=f(2^jn+d)\in\mathcal K_2$ and $r\in\{0,1,2\}$. Write $2^jr+d=3t+s$ with $0\le s<3$. Then
+$t<2^j$, and $2^j(3n+r)+d=3(2^jn+t)+s$. By $f\simeq f\circ R$ and fact (a),
+\[
+h(3n+r)=f\bigl(3(2^jn+t)+s\bigr)\ \simeq\ f\bigl(R(3(2^jn+t)+s)\bigr)
+=f\bigl(2^{j+a_s}n+2^{a_s}t+c_s\bigr),
+\]
+and the right side lies in $\mathcal K_2$, since $2^{a_s}t+c_s<2^{j+a_s}$. Hence each map
+$h\mapsto h(3\cdot+r)$ sends $\mathcal K_2$ into $\mathcal K_2$ up to $\simeq$. By fact (a) this
+is compatible with $\simeq$. Induction on $k$ shows that every element $n\mapsto f(3^kn+r)$ of
+the $3$-kernel of $f$ is $\simeq$ to some element of $\mathcal K_2$.
+\end{proof}
+
+\begin{proposition}\label{prop:periodic}
+Let $R$ be a 3:2 map, $b=2^x3^y$ with $x+y\ge1$, $S$ $b$-automatic and forward closed, and
+$f=1_S$. Then there is a periodic $p\colon\N_0\to\{0,1\}$ with $f\simeq p$ and $p\circ R=p$.
+\end{proposition}
+
+\begin{proof}
+If $y\ge1$, then $f$ is $b$-automatic and asymptotically $2$-automatic
+(Lemma~\ref{lem:bridge}), and $b$ and $2$ are multiplicatively independent because $3\mid b$. If
+$y=0$, then $f$ is $2$-automatic and asymptotically $3$-automatic (Lemma~\ref{lem:bridge2}).
+Either way Konieczny's Theorem~B gives a periodic $p\simeq f$. Then
+$p\circ R\simeq f\circ R\simeq f\simeq p$, by (b) and Theorem~\ref{thm:D}. If $p$ has period
+$m$, then $p\circ R$ has period $3m$. Two periodic sequences that agree off a set of density
+zero agree everywhere. So $p\circ R=p$.
+\end{proof}
+
+\section{Periodic invariant sets}\label{sec:periodic}
+
+\begin{lemma}\label{lem:periodic}
+Let $R$ be a 3:2 map and $p$ a periodic sequence on $\N_0$ with least period $m$ and
+$p\circ R=p$. Then $\gcd(m,6)=1$. For $x\in\Z/m$ and $s\in\{0,1,2\}$ put
+$\psi_s(x)=2^{a_s}(x-s)3^{-1}+c_s$, computed in $\Z/m$. Then $p$ is constant on the connected
+components (``blocks'') of the graph on $\Z/m$ with edges $x\sim\psi_s(x)$. Conversely, every
+$m$-periodic $p$ that is constant on blocks satisfies $p\circ R=p$. For $G$ and $B$ there is only
+one block, so $p$ is constant.
+\end{lemma}
+
+\begin{proof}
+Extended to $\Z$, the periods of a purely periodic sequence form a subgroup, so the gcd of two
+periods is a period. Suppose $2\mid m$. Replace $q$ by $q+m/2$ in $p(3q+s)=p(2^{a_s}q+c_s)$. The
+argument on the right moves by $2^{a_s}m/2$, a multiple of $m$, so $p(n+3m/2)=p(n)$ for all $n$.
+Then $\gcd(m,3m/2)=m/2$ is a period, a contradiction. Suppose $3\mid m$. Shift $q$ by $2m/3$ when
+$a_s=1$ and by $m/3$ when $a_s=2$. The input moves by a multiple of $m$ and the output by $4m/3$.
+The outputs of the three branches cover $\N_0$, so $4m/3$ is a period, and so is
+$\gcd(m,4m/3)=m/3$, again a contradiction.
+
+So $\gcd(m,6)=1$. For any $x\bmod m$ and any $s$, the Chinese remainder theorem gives $n$ with
+$n\equiv x\pmod m$ and $n\equiv s\pmod 3$. Then $R(n)\equiv\psi_s(x)\pmod m$, so
+$p(x)=p(\psi_s(x))$. The converse follows in the same way.
+
+For $G$, $\psi_1(x)=(4x-1)/3$ and $\psi_2(x)=(4x+1)/3$. Since $\psi_1$ is a bijection of $\Z/m$,
+$p(z)=p(z+2/3)$ for all $z$, and $2/3$ generates $\Z/m$ additively. $B$ is the conjugate of $G$
+by the translation $\tau$, which carries blocks to blocks.
+\end{proof}
+
+\begin{theorem}[residue blocks of the twelve maps]\label{thm:blocks}
+Let $R$ be a 3:2 map with falling centre $\gamma$ and half-width $\Delta$
+(Table~\ref{tab:twelve}), let $\gcd(m,6)=1$ and $g=\gcd(\Delta,m)$. The blocks mod $m$ are the
+sets $\{x:(x-\gamma)\bmod g\in O\}$, where $O$ ranges over the orbits of the multiplicative group
+$H=\langle2,3\rangle\subseteq(\Z/g)^*$ acting on $\Z/g$. Hence there is a single block if $g=1$,
+that is, if $\Delta=1$ or $\Delta\nmid m$. If $\Delta\mid m$ and $\Delta>1$, there are exactly two
+blocks, $\gamma+\Delta\Z$ and its complement.
+\end{theorem}
+
+\begin{proof}
+Since each $\psi_s$ is a permutation of $\Z/m$, the blocks are the orbits of the group $\Gamma$
+generated by $\psi_0,\psi_1,\psi_2$. In centre form, $\psi_s(x)=e_s+\lambda_s(x-e_s)$ with
+$\lambda_s=2^{a_s}/3$ read in $\Z/m$. Conjugating by $x\mapsto x-\gamma$ we may assume
+$\gamma=0$. The three maps are then $x\mapsto\frac23x$ and $x\mapsto\frac43x\mp\frac\Delta3$
+(centres $\pm\Delta$). The map $\psi_{-\Delta}\circ\psi_\Delta^{-1}$ is the translation by
+$2\Delta/3$, whose multiples are exactly $g\Z/m$, because $2/3$ is a unit. Each generator has the
+form $x\mapsto\lambda x+t$ with $t\in g\Z/m$, and maps of this form with $\lambda$ in the
+multiplicative group $\langle2/3,4/3\rangle=\langle2,3\rangle\subseteq(\Z/m)^*$ form a group.
+Conversely, $\Gamma$ contains every translation by an element of $g\Z/m$, and for every
+$\lambda\in\langle2,3\rangle$ some element with linear part $\lambda$, hence also
+$x\mapsto\lambda x$. Therefore
+$\Gamma=\{x\mapsto\lambda x+t:\lambda\in\langle2,3\rangle,\ t\in g\Z/m\}$, and the orbit of $x$
+is $\{z:z\equiv\lambda x\pmod g\text{ for some }\lambda\in H\}$. If $g=1$ this is everything.
+Otherwise $g=\Delta\in\{5,7\}$, and $H$ is all of $(\Z/g)^*$, because $2$ generates $(\Z/5)^*$ and
+$3$ generates $(\Z/7)^*$. So the orbits on $\Z/g$ are $\{0\}$ and its complement.
+\end{proof}
+
+For SW ($\gamma=0$, $\Delta=5$) the invariant set $5\Z$ is Venturini's example~\cite{Ven92}, as reported
+in~\cite{Lag1}. The uniform statement for the other maps, and the description of all blocks, are
+what Theorem~\ref{thm:blocks} adds. We have not been able to check whether they also appear in
+\cite{Ven92}.
+
+\section{Limiting significands}\label{sec:sig}
+
+Fix $b=2^x3^y$ with $x+y\ge1$. For $n\ge1$ let $\theta(n)=\log_bn\bmod1\in\R/\Z$. For an infinite
+$A\subseteq\N_0$ let $\Lambda(A)$ be the set of limit points of $\theta(n)$ as $n\to\infty$
+through $A$. It is closed and nonempty. Write $\Leb$ for Lebesgue measure. We use two classical
+facts: Weyl's equidistribution theorem for $(m\alpha)_{m\ge0}$ with $\alpha$ irrational, together
+with the portmanteau inequality $\limsup_N\frac1N\#\{0\le m<N:z+m\alpha\in F\}\le\Leb(F)$ for closed
+$F\subseteq\R/\Z$, and Lebesgue's density theorem.
+
+\begin{lemma}[angle lemma]\label{lem:angle}
+Let $R$ be a 3:2 map, $H\in\{R,R^{-1}\}$, and let $A\subseteq\N_0$ be infinite with
+$H(A)\subseteq A$. Then
+\[
+\Leb(\Lambda(A))\ \ge\ c_b:=\begin{cases}1/(y(x+2y)) & y\ge1,\\ 1/x & y=0.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Put $u=\log_b2$ and $v=\log_b3$, so $xu+yv=1$. On the class $n\equiv s\pmod 3$,
+$R(n)/n\to2^{a_s}/3$ as $n\to\infty$. On the class $c\bmod2^{a}$ of a branch of $R^{-1}$,
+$R^{-1}(n)/n\to3/2^{a}$. Let $\vartheta\in\Lambda(A)$ be the limit of $\theta(n_i)$, with
+$n_i\in A$ and $n_i\to\infty$. Pass to a subsequence on which the branch of $H$ is constant. Then
+$H(n_i)\in A$, $H(n_i)\to\infty$, and $\theta(H(n_i))\to\vartheta\pm\log_b(2^{a}/3)$ for some
+$a\in\{1,2\}$, with the sign $+$ for $R$ and $-$ for $R^{-1}$. So every point of $\Lambda=\Lambda(A)$
+has a successor in $\Lambda$ at an increment $\pm\log_b(2^a/3)$ with $a\in\{1,2\}$. Starting from
+any $\vartheta_0\in\Lambda$ we get $\vartheta_j\in\Lambda$ with
+$\vartheta_{j+1}-\vartheta_j=\pm\log_b(2^{a_j}/3)$.
+
+\emph{Case $y\ge1$.} Let $\Phi(\vartheta)=y\vartheta$ on $\R/\Z$. Since
+$y\log_b(2^a/3)=ayu-(1-xu)\equiv(x+ay)u\pmod1$, we have $\Phi(\vartheta_j)=\Phi(\vartheta_0)\pm m_ju$
+with $m_0=0$ and $m_{j+1}-m_j\in\{x+y,x+2y\}$. The set $M=\{m_j\}$ meets $[0,N)$ in at least
+$N/(x+2y)-1$ points. The number $u$ is irrational, since $b^p=2^q$ with $p\ge1$ is impossible when
+$3\mid b$. The closed set $F=\Phi(\Lambda)$ contains $\Phi(\vartheta_0)\pm mu$ for all $m\in M$.
+By Weyl and the portmanteau inequality, $\Leb(\Phi(\Lambda))\ge1/(x+2y)$. Finally
+$\Leb(\Phi(E))\le y\Leb(E)$, since $\Phi$ maps each of $y$ arcs of length $1/y$ onto the circle
+with derivative~$y$.
+
+\emph{Case $y=0$.} Then $u=1/x$ and $x\log_b(2^a/3)=a-\log_23\equiv-\log_23\pmod1$. With
+$\Phi(\vartheta)=x\vartheta$ we get $\Phi(\vartheta_j)=\Phi(\vartheta_0)\mp j\log_23$ for all $j\ge0$.
+This is a forward orbit of an irrational rotation, so it is dense, and the closed set
+$\Phi(\Lambda)$ is the whole circle. Since $\Leb(\Phi(E))\le x\Leb(E)$, as in the first case,
+$\Leb(\Lambda)\ge1/x$.
+\end{proof}
+
+\begin{lemma}\label{lem:sig}
+Let $b\ge2$ be any base, with $\theta(n)=\log_bn\bmod1$ and $\Lambda$ defined as above for this
+$b$. Let $A\subseteq\N_0$ be infinite and $b$-automatic with $\Leb(\Lambda(A))>0$. Then
+$\dup(A)>0$.
+\end{lemma}
+
+\begin{proof}
+Use significands $\sigma(n)=n/b^{\lfloor\log_bn\rfloor}\in[1,b)$. The map $\theta\mapsto b^\theta$
+is a diffeomorphism from $(0,1)$ onto $(1,b)$, so the set $\Lambda'\subseteq[1,b]$ of limit points
+of $\sigma(n)$, $n\in A$, $n\to\infty$, has positive measure. Take a complete
+most-significant-first DFA with states $\Sigma$, start $\iota$, transition function $\eta$ and
+accepting set $F$. For a state $q$ let
+$Y_q=\overline{\{0.v:\eta(q,v)\in F\}}\subseteq[0,1]$, where $v$ ranges over digit words and
+$0.v$ is the base-$b$ fraction. For a canonical prefix $w=d_1\cdots d_k$ ($d_1\ne0$) let $I_w$ be
+the interval of significands with leading digits $w$, of length $b^{1-k}$, and let $\alpha_w$ be
+the increasing affine map of $[0,1]$ onto $\overline{I_w}$. A significand in the interior of $I_w$
+that is a limit of significands of members $n\to\infty$ of $A$ is a limit of members whose
+expansions begin with $w$. Hence
+\[
+\Lambda'\cap\operatorname{int}I_w\subseteq\alpha_w\bigl(Y_{\eta(\iota,w)}\bigr),
+\qquad\text{so}\qquad
+\frac{\Leb(\Lambda'\cap I_w)}{\Leb(I_w)}\le\Leb(Y_{\eta(\iota,w)}).
+\]
+Let $\mu^*=\max\{\Leb(Y_q):\Leb(Y_q)<1\}$, or $0$ if no such $q$ exists. Take a Lebesgue density
+point $\xi$ of $\Lambda'$ in $(1,b)$. The interval $I_w$ with $|w|=k$ that contains $\xi$ lies in
+$[\xi-b^{1-k},\xi+b^{1-k}]$, so the relative measure of $\Lambda'$ in it tends to $1$ as
+$k\to\infty$. For large $k$ it exceeds $\mu^*$, so the state $q=\eta(\iota,w)$ has
+$\Leb(Y_q)=1$. A closed subset of $[0,1]$ of full measure is $[0,1]$, so
+$\{0.v:\eta(q,v)\in F\}$ is dense in $[0,1]$. So every word $v$ has a word $v'$ with
+$\eta(q,v')\in F$ and $0.v'$ in the open interval $(0.v,0.v+b^{-|v|})$. Such a $v'$ begins
+with $v$. A word of length at most $|v|$ has value in $b^{-|v|}\Z$, and that open interval
+contains no such point. For a longer word with prefix $p$ of length $|v|$, $0.v'$ lies in
+$[0.p,0.p+b^{-|v|}]$, and this meets the open interval only if $p=v$. So every $v$ has an
+extension $z$ with $\eta(q,vz)\in F$, and the shortest has $|z|\le|\Sigma|$. The integers with
+canonical expansions $wvz_v$, for the $b^L$ words $v$ of length $L$, are distinct members of $A$
+below $b^{|w|+L+|\Sigma|}$. Hence $\dup(A)\ge b^{-|w|-|\Sigma|}$.
+\end{proof}
+
+\section{The main theorem}\label{sec:main}
+
+\begin{theorem}[main theorem]\label{thm:main}
+Let $R$ be a 3:2 map and $b=2^x3^y$ with $x+y\ge1$. Let $S\subseteq\N_0$ be $b$-automatic with
+$R(S)\subseteq S$. Then there are $m\ge1$ with $\gcd(m,6)=1$, a union $P$ of residue classes mod
+$m$ with $R(P)=P$ (a union of blocks, Lemma~\ref{lem:periodic}), and finite unions of $R$-cycles
+$F_1\subseteq\N_0\setminus P$ and $F_2\subseteq P$, such that
+\[
+S=(P\setminus F_2)\cup F_1 .
+\]
+In particular $R(S)=S$, and the entry set of $S$ is empty.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:periodic}, $1_S\simeq p$ with $p$ periodic and $p\circ R=p$. Let
+$P=\{p=1\}$. By Lemma~\ref{lem:periodic} it is a union of blocks mod the least period $m$ of $p$,
+with $\gcd(m,6)=1$, and $R^{-1}(P)=P$, hence $R(P)=P$. Put $F_1=S\setminus P$ and
+$F_2=P\setminus S$. Both are $b$-automatic by (A4), and both have density zero because
+$S\simeq P$. Since $R(P^c)=P^c$,
+\[
+R(F_1)\subseteq R(S)\cap R(P^c)\subseteq S\cap P^c=F_1,\qquad
+R^{-1}(F_2)\subseteq R^{-1}(P)\cap R^{-1}(S^c)\subseteq P\cap S^c=F_2,
+\]
+where $R^{-1}(S^c)\subseteq S^c$ because $S$ is forward closed and $R$ is a bijection. If $F_1$
+were infinite, Lemma~\ref{lem:angle} (with $H=R$) and Lemma~\ref{lem:sig} would give it positive
+upper density. The same holds for $F_2$, with $H=R^{-1}$. So both sets are finite, and they are
+unions of cycles by Lemma~\ref{lem:finite}. Then $S=(P\setminus F_2)\cup F_1$, and since $P$,
+$F_1$ and $F_2$ are $R$-invariant, $R(S)=S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G} and Corollary~\ref{cor:sep}]
+For $R=G$, Lemma~\ref{lem:periodic} makes $P$ equal to $\emptyset$ or $\N_0$, so $S=F_1$ or
+$S=\N_0\setminus F_2$. Let $S$ be a separator. If $S$ is a finite union of cycles containing
+$11$, the cycle through $11=G(8)$ contains $8$. If $S=\N_0\setminus U$ with $U$ a finite union of
+cycles and $8\in U$, then $11=G(8)\in U$. Either way we get a contradiction. The same argument
+works for any pair $(n,G(n))$.
+\end{proof}
+
+The same holds for $B$, which is conjugate to $G$. For $B$, ``seed $n$'' corresponds to seed
+$n+1$ for $G$, so the census's open seed $7$ of $B$ is the seed $8$ of $G$.
+
+\begin{corollary}[all twelve maps]\label{cor:12}
+Let $R$ be one of the twelve 3:2 maps, with $\gamma,\Delta$ as in Table~\ref{tab:twelve}, and let
+$A=(\gamma+\Delta\Z)\cap\N_0$. Every $2^x3^y$-automatic $S$ with $R(S)\subseteq S$ has the form
+$(P\setminus F_2)\cup F_1$ with $P\in\{\emptyset,\N_0,A,\N_0\setminus A\}$ (only the first two
+when $\Delta=1$), $F_1\subseteq\N_0\setminus P$ and $F_2\subseteq P$ finite unions of cycles.
+Consequently no $n\in\N_0$ has a $2^x3^y$-automatic separator, that is, a forward-closed
+automatic $S$ with $R(n)\in S$ and $n\notin S$.
+\end{corollary}
+
+\begin{proof}
+The first sentence follows from Theorems~\ref{thm:main} and~\ref{thm:blocks}. Each listed $P$ is
+a union of blocks, so $R(P)=P$ by Lemma~\ref{lem:periodic}. Suppose $n\notin S$ and $R(n)\in S$.
+If $n\in P$, then $n\in F_2$, a union of cycles, so $R(n)\in F_2$. But $S\cap F_2=\emptyset$,
+because $F_1\cap F_2=\emptyset$. If $n\notin P$, then $R(n)\notin P$, so $R(n)\in F_1$, and hence
+$n\in F_1\subseteq S$. Both cases contradict the assumptions.
+\end{proof}
+
+\begin{proposition}[pairs of points]\label{prop:pairs}
+Let $a\ne c$ be nonnegative integers with $c$ not on the forward $G$-orbit of $a$. A
+$2^x3^y$-automatic $S$ with $G(S)\subseteq S$, $a\in S$ and $c\notin S$ exists if and only if $a$
+or $c$ is $G$-periodic.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:G}, $S$ is a finite union of cycles, and then $a$ is periodic, or the
+complement of a finite union of cycles, and then $c$ is periodic. Conversely, if $a$ is
+periodic, its cycle contains $a$ and not $c$. If $c$ is periodic, the complement of its cycle
+contains $a$, since otherwise $c$ would be on the forward orbit of $a$. Finite and cofinite sets
+are automatic in every base.
+\end{proof}
+
+So no automatic certificate can show that two apparently distinct infinite orbits, such as those
+of $8$ and $14$, are distinct, unless it is a certificate of periodicity.
+
+\begin{remark}[why this does not prove too much]
+The theorem constrains only automatic sets. If the orbit of $8$ is infinite, the separator
+$\{G^j(11):j\ge0\}$ exists and is simply not automatic in these bases. Lemma~\ref{lem:angle}
+applied to it says only that its limiting significands in base $2^x3^y$ have positive measure,
+as one expects. The finite unions of known cycles and their complements, which are forward
+closed, are exactly the kind of set the theorem allows. Lemmas~\ref{lem:angle} and~\ref{lem:sig}
+use only the asymptotic branch ratios, so they also apply to the map $Q$ of the remark after
+Theorem~\ref{thm:D}. They predict that every infinite automatic forward-closed set for $Q$ has
+positive upper density. The known separator for $Q$ has density $21/36$, so there is no
+conflict. For $Q$ it is Theorem~\ref{thm:D} that fails.
+\end{remark}
+
+\section{A case that needs only Cobham's theorem}\label{sec:cobham}
+
+\begin{proposition}\label{prop:F}
+Let $R$ be a 3:2 map, $b=2^x3^y$ with $x+y\ge1$, and $S$ $b$-automatic and forward closed with
+finite entry set $D$. Then the conclusion of Theorem~\ref{thm:main} holds, and $D=\emptyset$. The
+proof uses the classical Cobham theorem and neither Konieczny's theorem nor
+Lemmas~\ref{lem:3a}--\ref{lem:3c}, \ref{lem:angle} and~\ref{lem:sig}.
+\end{proposition}
+
+\begin{proof}
+Let $f=1_S$ and $E_k=\{n\notin S:R^k(n)\in S\}$. By Lemma~\ref{lem:entry},
+$E_k=\bigcup_{0\le i<k}R^{-i}(D)$. Since $R^{-1}(n)+4\le\frac32(n+4)$, every $z\in E_k$ satisfies
+$z<(3/2)^k(\max D+4)$, and this is less than $3^k$ for $k\ge k_1$. So, with the notation of
+Lemma~\ref{lem:cyl}, for $k\ge k_1$ and $q\ge1$ we have $3^kq+r\ge3^k$, hence $3^kq+r\notin E_k$,
+and $f(3^kq+r)=f(2^{e(r)}q+\beta(r))$.
+
+\emph{Case $y=0$.} Every element of the $3$-kernel of $f$ with $k\ge k_1$ agrees for $q\ge1$ with
+an element $q\mapsto f(2^eq+\beta)$ of the finite $2$-kernel. So there are finitely many such
+sequences, with two choices for the value at $q=0$, and $f$ is $3$-automatic by (A3).
+
+\emph{Case $y\ge1$.} In the proof of Lemma~\ref{lem:bridge}, the exceptions to
+$f(R^{-ya}z)=f(z)$ are the points $z=R^j(d)$ with $d\in D$ and $1\le j\le ya$, and $ya\le
+\ell_{ya}\le J$. Since $R(n)+12\le\frac43(n+12)$, these satisfy
+$z<(4/3)^J(\max D+12)<2^J$ for $J\ge J_1$. So the elements of the $2$-kernel with $J\ge J_1$
+agree for $q\ge1$ with one of the finitely many $q\mapsto\kappa(2^tq+c)$, and $f$ is
+$2$-automatic.
+
+In both cases $f$ is automatic in two multiplicatively independent bases. Cobham's theorem makes
+$f$ ultimately periodic, equal to a periodic $p$ from some point on. Then $p(R(n))=p(n)$ for all
+large $n$, since $D$ is finite, and hence for all $n$, since both sides are periodic. The rest is
+Lemma~\ref{lem:periodic} and the proof of Theorem~\ref{thm:main}, with ``finite'' in place of
+``density zero''. Lemmas~\ref{lem:angle} and~\ref{lem:sig} are not needed, because
+$S\triangle P$ is finite. Then $S$ differs from an invariant set by unions of cycles, so $R(S)=S$
+and $D=\emptyset$.
+\end{proof}
+
+The two inequalities used are $R^{-1}(2^am+c)+4=3m+s+4\le\frac32(2^am+c+4)$ and
+$R(3q+s)+12\le4q+15\le\frac43(3q+s+12)$, valid for every 3:2 map.
+
+\section{Computational verification}\label{sec:verif}
+\sloppy
+
+All the proofs above are complete and can be checked by hand, given the quoted theorems. The
+computations below check every finite identity used in them. They give independent evidence for
+the statements, but they do not prove the infinite statements. The scripts are in the folders
+\texttt{census/round7/rigidity}, \texttt{census/round8/existence} and
+\texttt{census/round7/search}. Each exits with status $0$ only if all of its assertions hold, and
+each contains negative controls, so it can fail. The scripts \texttt{round7/rigidity/check.py}
+(quick mode), \texttt{round7/rigidity/referee1\_check.py}, \texttt{round8/existence/check\_existence.py}
+(quick mode) and \texttt{round7/search/check.py} were rerun on 29~November~2026 and exited with
+status~$0$.
+
+\paragraph{Author's checks (\texttt{round7/rigidity/check.py}).} This runs three scripts.
+\begin{itemize}
+\item \texttt{check\_cylinders.py}: Definition~\ref{def:32} for $G$, SW and $B$, checked
+  symbolically and as a bijection on a window. The forward and backward cylinders of
+  Lemmas~\ref{lem:cyl} and~\ref{lem:bcyl} to depth $9$, built by the induction of the proofs and
+  cross-checked by direct iteration. The weights identity~\eqref{eq:W} in exact rational
+  arithmetic. The blocks of Lemma~\ref{lem:periodic} for all $m\le400$ (single for $G$ and $B$,
+  and for SW two blocks exactly when $5\mid m$). For the known cycles: the invariance of their
+  unions for $n<5000$, empty entry set, and the exact kernel identity
+  $1_U(3^kq+r)=1_U(2^eq+\beta)$ for $k\le6$, $q\le300$. The identities
+  $y\log_b(2^a/3)-(x+ay)\log_b2=-1$ and $x\log_b(2^a/3)+\log_23=a$ of Lemma~\ref{lem:angle} to
+  $60$ digits for $x+y\le6$.
+\item \texttt{check\_neighbours.py}: for $Q=\sigma\circ G$ (the remark after
+  Theorem~\ref{thm:D}), the separator is closed, $8\notin S$, $Q(8)=11\in S$, the entry set has
+  density $5/36$, $Q$ is not a 3:2 map, and the density of $Q^K(D)$ decreases strictly for
+  $K\le6$. For $G$, the density of $G^K(C)$ is constant for $K\ge4$ when $C=8\bmod81$ and for
+  $K\ge5$ when $C=11\bmod243$, as~\eqref{eq:W} predicts. Further maps outside Definition~\ref{def:32} (a non-surjective map with a
+  cofinite separator, and $2$-to-$1$ maps) each violate a hypothesis of Lemma~\ref{lem:finite} or
+  Lemma~\ref{lem:entry}.
+\item \texttt{check\_small\_automata.py} with \texttt{small\_automata.c}: exhaustive enumeration
+  of all complete DFAs with all accepting sets, testing forward closure under $G$ on $[1,N]$.
+  Every survivor must coincide on $[1,N]$ with a union of the four known positive cycles or its
+  complement. A self-test with $n\mapsto n+2$ must report the odd numbers as a nontrivial
+  survivor. Table~\ref{tab:census} gives the full census. The quick mode reruns the rows for
+  base~$2$ with $3$ states, base~$3$ with $3$ states and window $6561$, and base~$6$ with
+  $2$ states.
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+base & states & order & window $N$ & automata & survivors (all trivial)\\\midrule
+2 & 3 & msd / lsd & 4096 & 5{,}832 each & 2{,}796 / 3{,}664\\
+2 & 4 & msd / lsd & 16384 & 1{,}048{,}576 each & 354{,}304 / 503{,}512\\
+3 & 3 & msd / lsd & 6561 & 157{,}464 each & 52{,}008 / 58{,}036\\
+3 & 3 & msd & 19683 & 157{,}464 & 52{,}008\\
+3 & 4 & msd & 6561 & 268{,}435{,}456 & 50{,}124{,}736\\
+4 & 3 & msd & 16384 & 4{,}251{,}528 & 1{,}194{,}444\\
+6 & 2 & msd / lsd & 7776 & 16{,}384 each & 8{,}324 / 8{,}332\\
+9 & 2 & msd & 6561 & 1{,}048{,}576 & 525{,}316\\
+\bottomrule
+\end{tabular}
+\caption{Small-automaton census for $G$. No nontrivial survivor occurs. This is evidence only,
+since closure is tested on a finite window.}
+\label{tab:census}
+\end{table}
+
+\paragraph{Independent referee check (\texttt{round7/rigidity/referee1\_check.py}).} A referee
+re-derived every proof and wrote this script from scratch, sharing no code with the above. It
+does the following. It enumerates all 3:2 maps (exactly twelve, all bijective) and checks
+$B(n)=G(n+1)-1$. It checks Lemma~\ref{lem:cyl} and~\eqref{eq:W} by direct iteration for all
+twelve maps and $k\le7$, and Lemma~\ref{lem:bcyl} by inverse iteration for $i\le7$. It checks the
+affine form in Lemma~\ref{lem:bridge} for $b\in\{3,6,12,18,24\}$ and $J\le8$. It checks
+Lemma~\ref{lem:periodic} by brute force over all subsets of $\Z/m$, $m\le14$, for all twelve maps.
+It checks the inequalities of Proposition~\ref{prop:F} and fact (b) for $n<2\cdot10^5$, and that
+the periodic points of $G$ in $[1,2\cdot10^4)$ with period at most $400$ are exactly the twenty
+positive points of the known cycles. It runs a second, independent automaton enumeration, including base
+$5$, with positive controls that the pipeline must find ($5\N_0$ for SW in base~$5$, and the odd
+numbers for $n\mapsto n+2$). The referee also reproduced four rows of Table~\ref{tab:census}
+exactly with the author's program, and independently checked the quotation of Konieczny's
+Theorem~B against the arXiv LaTeX source.
+
+\paragraph{The twelve maps (\texttt{round8/existence/check\_existence.py}).} Section~A
+enumerates the twelve maps, checks bijectivity, and computes the centres and the numbers $\gamma,\Delta$ of
+Table~\ref{tab:twelve}. It checks the identity of Remark~\ref{rem:TD} for $|x|\le3000$ and
+detects a wrong scale (it fails, as it should, for SW with $\Delta=1$ in place of $\Delta=5$). Section~C compares a union-find
+computation of the blocks with Theorem~\ref{thm:blocks}, for all twelve maps and all $m<400$
+prime to $6$. It also checks that ignoring $g$ is detected (SW mod~$5$).
+
+\paragraph{What is not verified by computation.} The quoted theorems (Konieczny, Cobham, (A1)--(A5),
+Weyl, Lebesgue density) and the passage from finite identities to the infinite statements. Only
+the quick census rows were rerun for this paper. The other rows of Table~\ref{tab:census} come
+from the logged runs (the row with four states in base~$3$ took about $20$ minutes). Four of them
+(base~$2$ with $4$ states in both orders, base~$4$ and base~$9$) were reproduced exactly by the
+referee.
+
+\section{What remains open}\label{sec:open}
+
+The following are \textbf{not} proved here.
+\begin{enumerate}
+\item \textbf{The orbit of $8$.} Nothing here decides whether it is infinite. The theorem rules
+  out one class of certificates.
+\item \textbf{Bases with a prime factor $p\ge5$} (for example $5,10,15,30$). Theorem~\ref{thm:D}
+  still gives $1_S\circ G\simeq1_S$ in every base, but the argument stops at the base change. The
+  relation $f(3^kq+r)\simeq f(2^eq+\beta)$ links $3$-adic sections to $2$-adic sections, and
+  neither family consists of $b$-kernel sections. So no asymptotically automatic structure is
+  produced in a base independent of $b$, and Konieczny's theorem cannot be applied. The
+  proof of the exactness step fails as well. The proof of Lemma~\ref{lem:angle} uses that, after
+  multiplication by $y$, both increments are multiples of a single irrational rotation. In base
+  $5$ the increments $\log_5(2/3)$ and $\log_5(4/3)$ are rationally independent together with
+  $1$, and this fails. A closed set in which every point has a successor at one of the two
+  increments need not be dense: every point of the arc $[0,0.6]$ of $\R/\Z$ has such a successor
+  in the arc, since $\log_5(4/3)\approx0.179$ and $\log_5(2/3)\equiv-0.252\pmod1$. We do not know
+  whether such a closed set can have measure zero, so we have no substitute for
+  Lemma~\ref{lem:angle} in this base.
+\item \textbf{Boolean combinations across bases.} A union of a $2$-automatic and a $3$-automatic
+  set is in general automatic in no base, and is not covered.
+\item \textbf{A proof without Konieczny's theorem.} Proposition~\ref{prop:F} removes the
+  dependence only when the entry set is finite. Konieczny's proof was not checked by us, and the
+  numbering of Theorem~B in the journal version was not checked against the published text.
+\item \textbf{Maps outside the 3:2 class.} Swapped variants such as $\sigma\circ G$ with $\sigma$
+  exchanging the classes $9$ and $10$ mod $18$ do not satisfy~\eqref{eq:W}, so this argument says
+  nothing about automatic separators for them.
+\item \textbf{Priority for Lemma~\ref{lem:periodic} and Theorem~\ref{thm:blocks}.} We could not
+  check whether Venturini~\cite{Ven92} already contains them.
+\item \textbf{Conjecture~\ref{conj:C1}} below, an effective form of Corollary~\ref{cor:sep}.
+\end{enumerate}
+
+\section{A bounded search for separators, and what it cannot show}\label{sec:search}
+
+This section reports a computer search for separators recognised by small automata. It is
+independent of the proof above, and it explains why such a search can rule out small automata
+but can never decide the fate of $8$. All sets here are sets of positive integers, and a DFA must
+be padding invariant: in most-significant-first (MSB) order the start state loops on $0$, and in
+least-significant-first (LSB) order a state and its $0$-successor have the same acceptance.
+
+\paragraph{Encoding.} The unknown is a DFA with $k$ states in one of three forms: MSB or LSB
+order in base $b\in\{2,3,4,6,12\}$ (and $5$ as an extra), or a mixed form in which $n\in S$ if
+and only if an MSB automaton started in a state chosen by $n\bmod M$ accepts the base-$b$ digits
+of $\lfloor n/M\rfloor$ ($b\in\{2,3\}$, $M=2^i3^j$). The constraints, each necessary for a
+separator, are: $G^j(8)\in S$ for $1\le j\le J_f$; $G^{-j}(8)\notin S$ for $0\le j<J_b$; and
+$x\in S\Rightarrow G(x)\in S$ for $x$ in a sample. They are encoded in CNF, with symmetry broken
+by the BFS normal form of Ulyantsev, Zakirzyanov and Shalyto~\cite{UZS15}, and solved with
+CaDiCaL~1.5.3 through PySAT. A candidate would be passed to an exact test of forward invariance
+that reads $q$ least significant digit first through the affine branches with bounded carries
+(\texttt{exact.py}). No candidate ever arose. The pipeline does find known separators for maps
+that have them. Examples are a map with a separator of four classes mod $12$, a swapped variant
+with a separator of period $2304$, and several other maps.
+
+\paragraph{Results.} Let $K$ be the largest $k$ such that every size $1,\dots,k$ is unsatisfiable.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+base & MSB first & LSB first\\\midrule
+2 & 27 & 22\\
+3 & 23 & 20\\
+4 & 21 & 19\\
+6 & 21 & 17\\
+12 & 20 & 17\\
+5 (not covered by Theorem~\ref{thm:G}) & 20 & 19\\
+mixed, $M=36$, base 2 / base 3 & 19 / 16 & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+So no separator has an automaton of at most $K$ states in these forms. This is
+\emph{proved if CaDiCaL is correct and the symmetry breaking is sound}. The solver produced no
+DRAT proofs, and the implementation of the symmetry breaking was tested but not proved. For bases
+$2^x3^y$ these bounds are superseded by Corollary~\ref{cor:sep}, modulo Konieczny's theorem. The
+mixed form is also covered by the corollary, since $n\mapsto\lfloor n/M\rfloor$ and
+$n\mapsto n\bmod M$ are definable in $\langle\N_0,+\rangle$.
+
+\paragraph{The local nature of the obstruction.} Fix a base and an order. Let $N_{\min}(k)$ be
+the least $N$ such that no padding-invariant $k$-state DFA in normal form satisfies $11\in L$,
+$8\notin L$ and $x\in L\Rightarrow G(x)\in L$ for all $1\le x\le N$. Set $N_{\min}(k)=\infty$ if
+there is no such $N$, and $N_{\min}(\le k)=\max_{k'\le k}N_{\min}(k')$.
+
+\begin{lemma}[Lemma N]\label{lem:N}
+\leavevmode
+\begin{enumerate}
+\item[(a)] If $8$ lies on a cycle $C$, then $N_{\min}(k)\le\max C$ for every $k$.
+\item[(b)] If the orbit of $8$ is infinite, then for every $N\ge11$ there is a set that satisfies
+  the constraints on $[1,N]$ and has an automaton with at most $N+2$ states in MSB order (any
+  base $b$), at most $bN/(b-1)+2$ states in LSB order, and at most $N+2M$ states in the mixed form
+  with modulus $M$. In MSB order this gives $N_{\min}(\le k)\ge k-1$ for $k\ge13$. In every case
+  $N_{\min}(\le k)\to\infty$.
+\item[(c)] $N_{\min}(k)<\infty$ if and only if no separator has a DFA in the normal form of the
+  search with at most $k$ states. So ``$N_{\min}(k)<\infty$ for all $k$'' says exactly that there
+  is no automatic separator in this base and order.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The implications at the elements of $C$, all of which are at most $\max C$, carry $11\in L$
+around the cycle to $8\in L$.
+
+(b) Let $L_N=(\{G^j(8):j\ge1\}\cap[1,N])\cup(N,\infty)$. It contains $11$, and it does not
+contain $8$ because the orbit never returns. It is closed on $[1,N]$: if $x\le N$ lies in $L_N$,
+then $x=G^j(8)$ with $j\ge1$, and $G(x)=G^{j+1}(8)$ is either larger than $N$ or in the orbit
+part of $L_N$. In MSB order, the residual of a word depends only on its value. There is one
+Myhill--Nerode class for each value $0,\dots,N$ and one for all values larger than $N$, so the
+minimal DFA has at most $N+2$ states. In LSB order, let $w$ have length $\ell$ and value $v$. If
+$b^\ell\le N$, the residual depends only on $(v,\ell)$. If $b^\ell>N$, every extension with a
+nonzero digit has value larger than $N$, and the all-zero extensions have value $v$, so there are
+two possible residuals. This gives at most $\sum_{b^\ell\le N}b^\ell+2<bN/(b-1)+2$ classes. In the
+mixed form, for each $c\bmod M$ the set $\{w:Mw+c\in L_N\}$ is a finite subset of
+$[0,\lfloor N/M\rfloor]$ together with everything above $\lfloor(N-c)/M\rfloor$. Its MSB
+automaton therefore has at most $\lfloor N/M\rfloor+2$ states, and disjoint copies give at most
+$N+2M$ states. The minimal automata satisfy the padding conventions. Taking $N=k-2$ in MSB order
+gives the bound stated.
+
+(c) If $N_{\min}(k)=\infty$, the sets $\mathcal A_N$ of $k$-state normal-form DFAs satisfying the
+constraints up to $N$ are finite, nonempty and decreasing in $N$. Their intersection is nonempty,
+and any DFA in it recognises a separator. Conversely, suppose a separator has a DFA with
+$m\le k$ states, and take its minimal DFA, with $m'\le m$ states, all reachable. Since there are
+more transitions than states, some state $s$ has an incoming transition that is neither a tree
+edge of the BFS spanning tree nor the forced start loop. Add a copy $s'$ of $s$ with the same
+outgoing transitions and acceptance, and redirect that transition to $s'$. All states remain
+reachable, and the language and padding conventions are unchanged. Repeating this, and then
+renumbering the states in BFS order, gives a separator DFA in normal form with exactly $k$
+states, so $N_{\min}(k)=\infty$. The same inflation
+works in LSB order and in the mixed form, where at least $(b-1)m'$ transitions are neither tree
+edges nor forced loops.
+\end{proof}
+
+So the search can only ever prove $N_{\min}(k)<\infty$, one $k$ at a time. Any value it finds is
+consistent both with an infinite orbit and with a very long cycle through $8$. The controls show
+Lemma~N(a): for the seed $44$, which lies on the $12$-cycle, $N_{\min}(\le k)$ saturates at
+$111=\max C$ from $k=12$ on. For the seed $8$ in base $2$ MSB, $N_{\min}(\le k)$ keeps growing,
+and it equals $513$ at $k=27$. Of the twenty jump values of $N_{\min}(\le k)$ for $k\le27$, ten
+are points $G^j(8)$ with $|j|\le3000$. Whether the others lie on the orbit of $8$ is unknown. By
+Corollary~\ref{cor:sep} and Lemma~N(c), $N_{\min}(k)<\infty$ for every $k$ in every base $2^x3^y$
+and both orders, modulo Konieczny's theorem. The proof gives no bound.
+
+\begin{conjecture}[open]\label{conj:C1}
+For each base $b=2^x3^y$ and each order there are constants $C,c$ with
+$N_{\min}(\le k)\le Ck^c$ for all $k$.
+\end{conjecture}
+
+\noindent Evidence: in all fourteen cases searched (six bases, including base~$5$, which the
+conjecture does not concern, in two orders each, and the two mixed forms with $M=36$),
+$N_{\min}(\le k)/k^2\le4.7$ for $8\le k$ up to the largest $k$ computed. The maximum, $4.68$, occurs in base $12$ LSB at $k=15$. The
+conjecture would make Corollary~\ref{cor:sep} effective: a $k$-state separator could then be
+excluded by checking an explicit interval. By Lemma~N it would still say nothing about whether
+$8$ is periodic.
+
+\paragraph{Verification for this section.} \texttt{round7/search/check.py} (42{,}755 assertions,
+about one minute, rerun on 29 November 2026 with exit status $0$) does the following. It
+compares \texttt{exact.py} with brute force on $240$ random DFAs. It tests the soundness of the
+symmetry breaking on $230$ random automata. It re-finds the validation separators and verifies
+each of them three ways. It checks that the periodic controls are unsatisfiable, re-proves the
+small bounds for $G$, and recomputes $N_{\min}$ values. \texttt{check\_lemmaN\_bounds.py} builds
+the automata in the proof of Lemma~N(b) for several $N$, bases and moduli, and compares their
+languages with $L_N$. The large bounds in the table are in the logs \texttt{runs/*.jsonl} and
+\texttt{logs/nmin\_*.out}, summarised by \texttt{summarize.py}. Two referee reports confirmed the claims of this section, after
+the corrections they asked for (to Lemma~N(b) and~(c)) had been made.
+
+\section*{Note on the literature search}
+\addcontentsline{toc}{section}{Note on the literature search}
+
+The literature search for this paper (29~November~2026) used only mathematical search terms. It
+covered the following: Konieczny's papers and their journal versions; automatic and regular sets
+invariant under Collatz-type maps; the 1932 permutation and the orbit of $8$; regular model
+checking; Büchi arithmetic and Collatz maps; and a full-text search of Lagarias's two annotated
+bibliographies~\cite{Lag1,Lag2} for ``automat'', ``permutation'' and ``original Collatz''. In the
+bibliography below, each entry records how it was checked.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{AB23} S.~Albayrak and J.~P.~Bell, \emph{Quantitative estimates for the size of an
+intersection of sparse automatic sets}, arXiv:2304.09223. [Proposition~5.2 read in the source.
+Journal status not checked.]
+
+\bibitem{AS03} J.-P.~Allouche and J.~Shallit, \emph{Automatic Sequences: Theory, Applications,
+Generalizations}, Cambridge University Press, 2003. [Not consulted. Standard facts quoted from
+memory.]
+
+\bibitem{BHMV94} V.~Bruyère, G.~Hansel, C.~Michaux and R.~Villemaire, \emph{Logic and
+$p$-recognizable sets of integers}, Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin 1 (1994), 191--238.
+[Not consulted.]
+
+\bibitem{BK20} J.~Byszewski and J.~Konieczny, \emph{A density version of Cobham's theorem}, Acta
+Arith.\ 192 (2020), 235--247, doi:10.4064/aa180626-13-1; arXiv:1710.07261. [Abstract read.]
+
+\bibitem{Cob69} A.~Cobham, \emph{On the base-dependence of sets of numbers recognizable by finite
+automata}, Math.\ Systems Theory 3 (1969), 186--192. [Not consulted. Statement checked against
+its restatement in~\cite{Kon23}.]
+
+\bibitem{Con13} J.~H.~Conway, \emph{On unsettleable arithmetical problems}, Amer.\ Math.\ Monthly
+120 (2013), 192--198. [Not consulted. Known from a search snippet only.]
+
+\bibitem{DP26} Dhiman and Pandey, \emph{Logical undefinability of the generalized Collatz
+transition relation in Büchi arithmetic}, arXiv:2601.12772 (v2, 2026). [Definition~6 and
+Theorem~8 read in the source.]
+
+\bibitem{ERW} J.~Esparza, M.~Raskin and C.~Welzel-Mohr, \emph{Regular model checking
+upside-down}, arXiv:2205.03060; according to a search snippet published in Log.\ Methods
+Comput.\ Sci.\ (2025). [Not consulted. Known from a search snippet only.]
+
+\bibitem{Kla88} D.~A.~Klarner, \emph{$m$-recognizability of sets closed under certain affine
+functions}, Discrete Appl.\ Math.\ 21 (1988), 207--214. [Not consulted. Content as annotated
+in~\cite{Lag1}.]
+
+\bibitem{Kon23} J.~Konieczny, \emph{An asymptotic version of Cobham's theorem}, Acta Arith.\ 211
+(2023), 323--343, doi:10.4064/aa220927-17-8; arXiv:2209.09588. [Definition~1.1 and Theorem~B
+checked verbatim against arXiv v1. Journal page: metadata and abstract read. Journal full text
+not accessed. Proof not checked.]
+
+\bibitem{Kon24} J.~Konieczny, \emph{On asymptotically automatic sequences}, Acta Arith.\ 215
+(2024), 249--287, doi:10.4064/aa230619-26-4; arXiv:2305.09885. [Abstract read.]
+
+\bibitem{Lag1} J.~C.~Lagarias, \emph{The $3x+1$ problem: an annotated bibliography
+(1963--1999)}, arXiv:math/0309224. [Read: full-text search and the relevant entries.]
+
+\bibitem{Lag2} J.~C.~Lagarias, \emph{The $3x+1$ problem: an annotated bibliography, II
+(2000--2009)}, arXiv:math/0608208. [Read: full-text search and the relevant entries.]
+
+\bibitem{OEIS} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequence
+A006369. [Read.]
+
+\bibitem{SW92} J.~Shallit and D.~Wilson, \emph{The ``$3x+1$'' problem and finite automata},
+Bull.\ EATCS 46 (1992), 182--185. [Read in full.]
+
+\bibitem{UZS15} V.~Ulyantsev, I.~Zakirzyanov and A.~Shalyto, \emph{BFS-based symmetry breaking
+predicates for DFA identification}, in: Language and Automata Theory and Applications (LATA
+2015), Lecture Notes in Comput.\ Sci.\ 8977, Springer, 2015. [Not consulted. The normal-form
+property used is quoted from memory.]
+
+\bibitem{Ven92} G.~Venturini, \emph{Iterates of number theoretic functions with periodic rational
+coefficients (generalization of the $3x+1$ problem)}, Stud.\ Appl.\ Math.\ 86 (1992), 185--218.
+[Not consulted. Content as annotated in~\cite{Lag1}, entry 176.]
+
+\bibitem{YAH23} E.~Yolcu, S.~Aaronson and M.~J.~H.~Heule, \emph{An automated approach to the
+Collatz conjecture}, J.\ Automated Reasoning 67 (2023); arXiv:2105.14697. [Abstract read.]
+
+\end{thebibliography}
+
+\end{document}

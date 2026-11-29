@@ -1,0 +1,888 @@
+{
+ "lit:poly1932": {
+  "key": "poly1932",
+  "verdict": "PARTLY_KNOWN",
+  "closest_prior_work": [
+   {
+    "reference": "K. R. Matthews and G. M. Leigh, A generalization of the Syracuse algorithm in F_q[x], J. Number Theory 25 (1987) 274-278, DOI 10.1016/0022-314X(87)90032-1, MR0880462",
+    "url": "http://www.numbertheory.org/PDFS/survey.pdf",
+    "what_it_proves": "For the map T(f)=f/x or ((x^2+1)f+1)/x over GF(2) (and a second map with multiplier (x+1)^3), it proves explicit trajectories diverge. The closed form is T^{5(2^n-1)}(1+x+x^3) = (1+x^{3·2^n+1}+x^{3·2^n+2})/(1+x+x^2), with run lengths that double. I re-checked this closed form for n=0..8.",
+    "overlap": "Same proof device as the repo: a closed form over 1+x+x^2, exponents 3·2^k, Frobenius doubling. Their maps are surjective but not injective, so they are not permutations.",
+    "verified": "READ_SOURCE (original paywalled/403; I read the author's own survey and slides, the RCWA manual section 7.9 and Lagarias's annotation, and verified the formula by computation)"
+   },
+   {
+    "reference": "S. Kohl, RCWA - Residue-Class-Wise Affine Groups, GAP package manual",
+    "url": "https://docs.gap-system.org/pkg/rcwa/doc/manual.pdf",
+    "what_it_proves": "Framework for rcwa mappings and groups over GF(q)[x]. It reproduces the Matthews-Leigh examples (states them non-injective), studies class-transposition groups over GF(2)[x], and shows trivial sink-type infinite cycles (over Z).",
+    "overlap": "Framework only. P lies in RCWA(F_2[t]). No proved infinite cycle of an expanding wild permutation of GF(2)[x].",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "S. Kohl, Restklassenweise affine Gruppen, Dissertation, Univ. Stuttgart 2005",
+    "url": "https://d-nb.info/977164071/34",
+    "what_it_proves": "Defines RCWA(R) for R = Z, Z_(pi), GF(q)[x]. Gives a wild degree-preserving permutation of F_2[x] (only finite cycles, unbounded lengths). Records that the cycle structure of the 1932 Collatz permutation is open.",
+    "overlap": "Context only. The example is degree-preserving, unlike the repo's P.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "D. Nichols, Analogues of the 3x+1 problem in polynomial rings of characteristic 2, Experimental Math., DOI 10.1080/10586458.2016.1227734, arXiv:1610.02545",
+    "url": "https://arxiv.org/abs/1610.02545",
+    "what_it_proves": "A Terras-type stopping-time theorem for mx+1 maps on F_2[t]. Reports Matthews-Leigh divergence for m=t^2+1, extendable to t^n+1 with n even.",
+    "overlap": "Background only; not permutations.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "K. Hicks, G. Mullen, J. Yucas, R. Zavislak, A polynomial analogue of the 3N+1 problem?, Amer. Math. Monthly 115 (2008) 615-622",
+    "url": "https://arxiv.org/pdf/math/0608208",
+    "what_it_proves": "Every orbit of f/x or (x+1)f+1 on GF(2)[x] reaches a constant.",
+    "overlap": "None.",
+    "verified": "READ_ABSTRACT (via the Lagarias annotation and Matthews' survey)"
+   },
+   {
+    "reference": "Behajaina-Paran, FFA 91 (2023); Alon-Behajaina-Paran, FFA 99 (2024); Behajaina-Paran, Discrete Math 348 (2025) arXiv:2312.00390; Gallardo-Rahavandrainy arXiv:2510.07530",
+    "url": "https://arxiv.org/abs/2312.00390",
+    "what_it_proves": "Eventual periodicity and stopping-time results for contracting Collatz-type maps on F_p[x] and related rings.",
+    "overlap": "None; the maps are not permutations and have no infinite orbits.",
+    "verified": "READ_ABSTRACT (2312.00390, 2510.07530 read); FROM_SEARCH_SNIPPET for the FFA papers"
+   },
+   {
+    "reference": "J. C. Lagarias, The 3x+1 problem: an annotated bibliography I and II, arXiv math/0309224, math/0608208",
+    "url": "https://arxiv.org/abs/math/0608208",
+    "what_it_proves": "Survey. The only polynomial-ring entries are Matthews-Leigh and Hicks et al. No permutation of F_q[x] is listed.",
+    "overlap": "Used to check the literature for gaps.",
+    "verified": "READ_SOURCE"
+   }
+  ],
+  "what_is_new": "No prior statement was found in the searches listed of: (1) this bijective, 1932-type permutation of F_2[t], which expands in both time directions, and (2) a proof that one of its orbits (t^3) is infinite, with the closed forms A_k, B_k, the branch word a^{6·2^k} b^{2^{k+1}}, avoidance of branch c, and the sharp bound deg >= 3n/4 + 11/4. It also appears to be the first proved infinite, non-sink orbit for a wild rcwa permutation of F_q[x] that expands in both directions, but that is only \"not found\".",
+  "what_is_not_new": "The proof technique, and the phenomenon of provably divergent explicit trajectories for Collatz-type maps on F_2[x], are due to Matthews-Leigh (1987). They used a closed form over 1+x+x^2 with exponents 3·2^n and doubling runs, the same shape as the repo's A_k. Infinite cycles of rcwa permutations in themselves are trivial (sink form such as P -> x^2 P on a residue class). The rcwa framework over GF(q)[x] is Kohl's.",
+  "corrections_needed_in_repo": "1. Replace \"Novelty not checked\" in round7/poly1932/README.md with a citation of Matthews-Leigh, J. Number Theory 25 (1987) 274-278, as the precedent for the method (closed form over 1+x+x^2, exponents 3·2^n, doubling runs) for non-injective maps. Limit the novelty claim to the bijective 1932-type map. 2. Remark 2 should credit the Frobenius-doubling mechanism to that precedent. 3. Optional: note that sink-type infinite cycles are trivial, so the content is the expanding-both-ways, sink-free map. Cite Kohl's thesis for RCWA(F_q[x]) and the degree-preserving wild example, which explains why the degree-preserving matchings have only finite cycles. No misattributions or wrong citations were found.",
+  "external_dependencies_status": "None. The proof is elementary and self-contained, and it was checked by exact computation in the repo and by the referee. The 1932 permutation's form matches Lagarias/Klamkin. The open status of the orbit of 8 is consistent with Kohl 2005 and Lagarias; post-2010 literature on that was not searched here. Not accessed: the original Matthews-Leigh article (403), the zbMATH/MR reviews, the full FFA papers, and Kohl's 2007/2008 papers (only Lagarias annotations).",
+  "worth_a_paper": false,
+  "summary": "Report: /home/riv/Code/collatz/census/round9/literature/poly1932.md. The theorem is correct, self-contained, and apparently unstated before for a permutation analogue of the 1932 map. But the key device (an explicit closed-form divergent trajectory over 1+x+x^2 with exponents 3·2^n and doubling runs) is exactly Matthews-Leigh 1987, for non-injective Collatz-type maps on F_2[x]. I verified their formula numerically for n=0..8. Verdict PARTLY_KNOWN. It is a nice note or remark, probably not a standalone paper unless it is extended (e.g., to all four expanding matchings or to a structural theorem). The README should cite Matthews-Leigh and narrow its novelty claim accordingly."
+ },
+ "lit:a3_divergence": {
+  "key": "a3_divergence",
+  "verdict": "PARTLY_KNOWN",
+  "closest_prior_work": [
+   {
+    "reference": "K. R. Matthews, G. M. Leigh, A generalization of the Syracuse algorithm in F_q[x], J. Number Theory 25 (1987) 274-278, DOI 10.1016/0022-314X(87)90032-1",
+    "url": "https://doi.org/10.1016/0022-314X(87)90032-1",
+    "what_it_proves": "Defines (m_i f - r_i)/d maps on F_q[x]; presents two (GF(2)) maps with divergent trajectories (zbMATH: in the sense that residue-class limiting frequencies do not exist).",
+    "overlap": "Same framework; known divergent examples are characteristic 2 with zero (x^2+1) or positive ((x+1)^3) drift, not contracting, not F_3.",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "K. R. Matthews, Generalized 3x+1 mappings: Markov chains and ergodic theory, in The Ultimate Challenge (AMS 2010) 79-103, Section 9",
+    "url": "http://www.numbertheory.org/PDFS/survey.pdf",
+    "what_it_proves": "Example 9.1: over GF(2)[x], f/x or ((x^2+1)f+1)/x, |m0 m1| = |d|^|d| (boundary case); orbit of 1+x+x^3 proved divergent with closed form at times 5(2^n-1); infinitely many cycles. Says the conjectural picture over GF(q)[x] is not clear.",
+    "overlap": "Closest prior provably divergent polynomial trajectory; zero drift, characteristic 2; same self-similar style of proof.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "J. C. Lagarias, The 3x+1 problem: an annotated bibliography (1963-1999), entry 122; and II (2000-2009), entry 35",
+    "url": "https://arxiv.org/abs/math/0309224",
+    "what_it_proves": "Annotates Matthews-Leigh: GF(2) examples, divergent trajectories with regular behaviour; HMYZ convergence.",
+    "overlap": "Confirms no odd-characteristic or contracting example in ML.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "D. Nichols, Analogues of the 3x+1 problem in polynomial rings of characteristic 2, Exp. Math. 27 (2018) 100-110, arXiv:1610.02545",
+    "url": "https://arxiv.org/abs/1610.02545",
+    "what_it_proves": "Terras-type stopping-time distribution for (mf+1)/t over F_2[t]; divergence has probability 0 for deg m <= 2; genuine divergence open for most m.",
+    "overlap": "Characteristic 2 only; in that family negative drift forces deg m = 1 (convergent HMYZ map).",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "B. Snapp, M. Tracy, The Collatz problem and analogues, J. Integer Seq. 11 (2008) Article 08.4.7",
+    "url": "https://cs.uwaterloo.ca/journals/JIS/VOL11/Snapp/snapp.html",
+    "what_it_proves": "((x+1)f - f(0))/x: convergence over Z_2[x], nontrivial cycles over Z_n[x], n != 2 (x^{p-1}+1 periodic for p odd).",
+    "overlap": "Odd characteristic but non-degree-raising map; no divergence.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "A. Behajaina, E. Paran, The Collatz problem in F_p[x] and F_p[[x]], FFA 91 (2023) 102265; The Collatz map analogue in polynomial rings and in completions, Discrete Math. 348 (2025) 114273, arXiv:2312.00390",
+    "url": "https://arxiv.org/abs/2312.00390",
+    "what_it_proves": "For (x+1)f - f(0) / f/x, every polynomial over a ring of positive characteristic is eventually periodic; cycle counts.",
+    "overlap": "Odd characteristic, opposite phenomenon, different map.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "L. H. Gallardo, O. Rahavandrainy, A variant of Collatz's conjecture over binary polynomials, arXiv:2510.07530; Rev. Un. Mat. Argentina (2026) 295-302",
+    "url": "https://arxiv.org/abs/2510.07530",
+    "what_it_proves": "Convergence for an x(x+1) variant over F_2[x]; cites Matthews' divergent example ((x+1)^3 A + 1)/x.",
+    "overlap": "Only a citation of Matthews; positive drift, characteristic 2.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "K. Hicks, G. Mullen, J. Yucas, R. Zavislak, A polynomial analogue of the 3N+1 problem?, Amer. Math. Monthly 115 (2008) 615-622",
+    "url": "https://doi.org/10.1080/00029890.2008.11920572",
+    "what_it_proves": "All orbits of ((x+1)f+1)/x over GF(2)[x] reach a constant within n^2+2n steps.",
+    "overlap": "Convergence in contracting direction; no overlap.",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "S. Kionke, A geometric approach to divergent points of higher dimensional Collatz mappings, Monatsh. Math. 182 (2017) 851-863, arXiv:1511.05893",
+    "url": "https://arxiv.org/abs/1511.05893",
+    "what_it_proves": "Divergent cones and density bounds for Collatz maps on Z^d; behaviour over algebraic integers differs from the integer conjecture.",
+    "overlap": "Conceptual neighbour (divergence despite average contraction), different ring and mechanism.",
+    "verified": "READ_ABSTRACT"
+   }
+  ],
+  "what_is_new": "No prior statement found of a provably divergent trajectory of a polynomial Collatz-type map in the strictly contracting regime (sum of multiplier degrees < q, i.e. negative mean drift under uniform constant terms), in any characteristic, and nothing over F_3[t]. Also not found: the map A3, its seed, the six-step renormalisation T^6(f_K)=f_Theta(K), the recurrence proof via (1+s)^{3^m}=1+s^{3^m}, the sqrt(2n/3) rate, and the periodic-or-divergent dichotomy on the invariant family. Q4b (F_4, drift -1/4) was also not found, but its orbit lives in F_2[t] where the drift is +1/2, so it is a weaker negative-drift example. Its novelty rests on census D1 (multiplier 1+t^3), which is plausible but depends on the Matthews-Leigh full text, which could not be accessed.",
+  "what_is_not_new": "The framework of (m_i f - r_i)/d maps on F_q[x] and the existence of provably divergent, self-similar trajectories for such maps (Matthews-Leigh 1987, GF(2), zero drift for x^2+1 and positive drift for (x+1)^3; Matthews 2010 survey Section 9). Matthews also remarked explicitly that the conjectural picture over GF(q)[x] is unclear. Odd-characteristic polynomial Collatz maps (Snapp-Tracy; Behajaina-Paran) are known, but only for non-degree-raising maps, where they give cycles and eventual periodicity.",
+  "corrections_needed_in_repo": "(1) The Snapp-Tracy citation is J. Integer Seq. 11 (2008) Article 08.4.7, not 08.4.4. It needs fixing in census/round3/polynomial/README.md and snapptracy.md. (2) Nichols should be cited as Exp. Math. 27 (2018) no. 1, 100-110 (online 2016), not 'Exp. Math. (2016)'. (3) Give the full Matthews-Leigh reference: JNT 25 (1987) 274-278, DOI 10.1016/0022-314X(87)90032-1. It is now verified rather than quoted 'from memory', and the zbMATH review takes 'divergent' to mean non-existence of residue frequencies. (4) In a3_divergent_orbit.tex, the Remark 'related systems' says 'we have not surveyed that literature'. Replace it with a precise prior-work sentence citing ML 1987 and Matthews 2010 Section 9, and say that no negative-drift or F_3 example was found. (5) stopping_time_applications.tex cites only Nichols as prior work: add ML 1987 and Matthews 2010, and note that the Q4b orbit lies in F_2[t], where the drift is +1/2. (6) Update publication status in the census/round3/polynomial README: Gallardo-Rahavandrainy is in Rev. Un. Mat. Argentina (2026), DOI 10.33044/revuma.5555; Alon-Behajaina-Paran is in FFA 99 (2024) 102473; Behajaina-Paran is in FFA 91 (2023) 102265 and Discrete Math. 348 (2025) 114273. The Matthews survey is freely available and has now been read. (7) In the A3 README remark, make explicit that 'negative mean drift' refers to the uniform (Haar) law. The divergent orbit's own branch words (111111, 121212, 102101) give an empirical drift of about +1/3 per step. No result the repo calls open was found solved, and nothing in the A3 theorem is misattributed.",
+  "external_dependencies_status": "None. The proof is self-contained: Frobenius identities in characteristic 3, C(n,n-1)=n, and exact finite computations checked by two independent scripts. No preprint or external theorem is relied on.",
+  "worth_a_paper": true,
+  "summary": "A3 is a Matthews-Leigh-type map on F_3[t] (d=t, multipliers 1, 1+t^2, 1, contracting regime), and the claim is a provably divergent orbit at mean drift -1/3. Provably divergent polynomial Collatz trajectories are known from Matthews-Leigh 1987, but only over GF(2) at zero or positive drift. Matthews' 2010 survey (read in full, Section 9) confirms this and says the GF(q)[x] picture is unclear. Nichols, Snapp-Tracy, HMYZ, Behajaina-Paran and Alon-Behajaina-Paran treat characteristic 2, or odd-characteristic maps that never raise degree, and prove convergence or eventual periodicity. Fourteen searches plus the zbMATH and OpenAlex lookups found no divergent example in the negative-drift regime, nothing over F_3[t], and nothing resembling the renormalisation and Frobenius-recurrence proof. Verdict: PARTLY_KNOWN. The framework and the phenomenon of provable polynomial divergence are known; the contracting-regime F_3 example appears new. Caveats: the Matthews-Leigh full text was paywalled, so I read only its zbMATH review; the drift is negative only under the uniform law, and the orbit's own drift is positive (about +1/3 per step); Q4b is a weaker example because its orbit lies in F_2[t], where the drift is +1/2. No external theorems are used. Corrections: the Snapp-Tracy article number (08.4.7), Nichols' journal year (2018), publication updates for several papers, and the a3 tex prior-work remark. It is worth a short note. Report: /home/riv/Code/collatz/census/round9/literature/a3_divergence.md"
+ },
+ "lit:rigidity": {
+  "key": "rigidity",
+  "verdict": "NEW",
+  "closest_prior_work": [
+   {
+    "reference": "J. Konieczny, An asymptotic version of Cobham's theorem, Acta Arithmetica 211 (2023) 323-343, doi:10.4064/aa220927-17-8; arXiv:2209.09588",
+    "url": "https://impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/211/4/115317/an-asymptotic-version-of-cobham-s-theorem",
+    "what_it_proves": "Theorem B: if f is k-automatic and asymptotically l-automatic (k,l multiplicatively independent), then f is asymptotically equal to a periodic sequence. Theorem A: if f is asymptotically automatic in two bases, it is asymptotically shift-invariant.",
+    "overlap": "The external tool behind the repo's Step 2. The paper contains no dynamics and no Collatz content.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "J. Byszewski, J. Konieczny, A density version of Cobham's theorem, Acta Arith. 192 (2020) 235-247; arXiv:1710.07261",
+    "url": "https://arxiv.org/abs/1710.07261",
+    "what_it_proves": "If f is k-automatic, g is l-automatic and f agrees with g almost everywhere, then both agree almost everywhere with a periodic sequence.",
+    "overlap": "The predecessor of Konieczny's Theorem B. It is not enough on its own here, because the repo obtains only asymptotic l-automaticity.",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "J. Shallit, D. Wilson, The '3x+1' problem and finite automata, Bull. EATCS 46 (1991) 182-185",
+    "url": "https://cs.uwaterloo.ca/~shallit/Papers/wilson.pdf",
+    "what_it_proves": "For the 3x+1 map, the set S_i of n that reach 1 with exactly i odd steps is 2-automatic, shown by composing an automaton with 3x+1 read least-significant digit first.",
+    "overlap": "Uses the same composition device. It does not treat invariant sets, separators or the 1932 permutation.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "G. Venturini, Iterates of number theoretic functions with periodic rational coefficients, Stud. Appl. Math. 86 (1992) 185-218",
+    "url": "https://arxiv.org/pdf/math/0309224",
+    "what_it_proves": "Classifies g-ergodic finite unions of congruence classes. One example is g(3m)=2m, g(3m+1)=4m+3, g(3m+2)=4m+1, for which {0,5 mod 10} is g-ergodic.",
+    "overlap": "That map is exactly the repo's perm_swap, and the set is 5Z, so the SW-invariant set in Corollary 2 is already in this paper. It may also cover Lemma 6 for G (not checked).",
+    "verified": "FROM_SEARCH_SNIPPET (read only via Lagarias's annotated bibliography, entry 176; the paper itself was not accessed)"
+   },
+   {
+    "reference": "D. A. Klarner, m-recognizability of sets closed under certain affine functions, Discrete Appl. Math. 21 (1988) 207-214",
+    "url": "https://arxiv.org/pdf/math/0309224",
+    "what_it_proves": "Sets generated from seeds under maps m^e x + a (a single base m) are m-recognizable.",
+    "overlap": "Shows the opposite phenomenon: closure under single-base affine maps produces automaticity, whereas the repo's 2/3, 4/3 slopes force triviality.",
+    "verified": "FROM_SEARCH_SNIPPET (read only via Lagarias's annotation, entry 98)"
+   },
+   {
+    "reference": "M. Dhiman, R. Pandey, Logical undefinability of the generalized Collatz transition relation in Buchi arithmetic, arXiv:2601.12772 (v2 June 2026, no journal reference)",
+    "url": "https://arxiv.org/abs/2601.12772",
+    "what_it_proves": "The relation {(x, T^k(x), 2^k)} for the generalized Collatz map T_{q,d} is not definable in <N,+,V_2>, via Cobham-Semenov.",
+    "overlap": "Same toolbox (Buchi arithmetic and Cobham-Semenov) applied to a Collatz-type map. It concerns the iterated relation in base 2, not invariant sets and not the 1932 permutation.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "S. Albayrak, J. P. Bell, Quantitative estimates for the size of an intersection of sparse automatic sets, arXiv:2304.09223, Prop. 5.2",
+    "url": "https://arxiv.org/abs/2304.09223",
+    "what_it_proves": "A k-automatic set has either positive lower density or counting function O(x^{1-eps}).",
+    "overlap": "Implies the repo's Lemma 3a (positive upper density gives positive log density).",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "E. Yolcu, S. Aaronson, M. Heule, An automated approach to the Collatz conjecture, J. Automated Reasoning (2023); arXiv:2105.14697",
+    "url": "https://arxiv.org/abs/2105.14697",
+    "what_it_proves": "Treats Collatz as termination of a rewriting system on mixed binary-ternary strings. Gives automated proofs of weakenings and one non-existence result for matrix interpretations.",
+    "overlap": "Also a 'no certificate of this shape' style of result, but for a different certificate class and for the 3x+1 map.",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "J. C. Lagarias, The 3x+1 problem: an annotated bibliography (1963-1999) and II (2000-2009), arXiv:math/0309224, math/0608208",
+    "url": "https://arxiv.org/abs/math/0309224",
+    "what_it_proves": "Survey.",
+    "overlap": "I searched the full text for automata, permutation and the original Collatz function. It has no result on automatic invariant sets of the original permutation. It confirms that the map is Klamkin's original Collatz function.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "J. H. Conway, On unsettleable arithmetical problems, Amer. Math. Monthly 120 (2013) 192-198",
+    "url": "https://raganwald.com/assets/fractran/Conway-On-Unsettleable-Arithmetical-Problems.pdf",
+    "what_it_proves": "Discusses the amusical permutation (the inverse of G) and the orbit of 8, and suggests the question may be unsettleable.",
+    "overlap": "Context only.",
+    "verified": "FROM_SEARCH_SNIPPET"
+   }
+  ],
+  "what_is_new": "In the 30 searches listed in the report I found no prior statement of the following: (1) the classification of b-automatic forward-closed sets of Collatz's 1932 permutation (finite unions of cycles or complements) for b=2 or b=2^x3^y, and the consequence that no automaton in these bases separates 11=G(8) from 8; (2) the extension to the class of '3:2 maps'; (3) Theorem D (the entry set of an automatic forward-closed set has density zero, in every base); (4) the bridge lemmas giving asymptotic automaticity in a second base; (5) Lemma 7 (angle lemma) and Lemma 8 (an automatic set whose limiting significands have positive measure has positive upper density). The new part is the dynamical reduction of forward closure under a 2-3 mixing permutation to the hypotheses of Konieczny's Theorem B, together with the exactness step.",
+  "what_is_not_new": "Konieczny's asymptotic Cobham theorem, which is the deep step, is published (Acta Arith. 2023). Classical Cobham (Proposition F) is standard. Lemma 3a follows from Albayrak-Bell Prop. 5.2. Automaticity of images and preimages under Presburger-definable maps is Buchi-Bruyere, and the Shallit-Wilson construction is the same device. Invariance of 5Z under perm_swap is Venturini's 1992 example. The perm_b result is the G result by conjugacy. F3 (no periodic separator) overlaps Venturini-type classifications of invariant unions of congruence classes, which I could not read.",
+  "corrections_needed_in_repo": "1. The main error is in REFEREE1 and the README revision, which say Konieczny's Theorem B is an unrefereed arXiv preprint with no journal version. It was published as Acta Arithmetica 211 (2023) 323-343, doi:10.4064/aa220927-17-8. Fix census/round7/rigidity/README.md (revision section), REFEREE1.md (lines 36-40, 104, 118), census/round7/README.md line 16, census/round8/word/README.md ('Konieczny's arXiv Theorem B'), and the bibliographies of output/tex/smooth_base_invariants.tex, output/tex/binary_certificates_5np.tex and the base-2 PDF note. Relabel the result 'PROVED using Konieczny Thm B (Acta Arith. 2023)'. Keep the note that nobody here checked its proof, and check the theorem numbering against the journal version (I could not access it). 2. Credit Venturini, Stud. Appl. Math. 86 (1992), for the perm_swap-invariant set 5Z ({0,5 mod 10}), and name it as the likely reference for Lemma 6/F3. 3. Note that Lemma 3a also follows from Albayrak-Bell, arXiv:2304.09223, Prop. 5.2. 4. Cite Byszewski-Konieczny (Acta Arith. 192, 2020) as the predecessor and explain why it is insufficient, and cite Shallit-Wilson (1991) for the composition device. 5. Give full references for Bruyere-Hansel-Michaux-Villemaire (Bull. Belg. Math. Soc. Simon Stevin 1 (1994) 191-238) and Allouche-Shallit (CUP 2003), currently quoted from memory. 6. Replace 'novelty not checked' in the tex notes with a pointer to this report. I found nothing the repo calls open that has been solved.",
+  "external_dependencies_status": "Konieczny's Theorem B is published in Acta Arithmetica 211 (2023) 323-343 (journal metadata read). I verified its statement against the arXiv v1 PDF text, and it matches the repo's quotation verbatim. I could not access the journal full text, so the numbering and wording there are not confirmed. The repo applies the theorem correctly: it needs one genuinely automatic base, and Konieczny's Section 4 shows that two asymptotic bases are not enough. Classical Cobham (1969) is correctly stated. Buchi-Bruyere and the standard automata facts are correct as used but are cited from memory. A direct construction also exists for the needed case.",
+  "worth_a_paper": true,
+  "summary": "No prior statement was found of the classification of 2^x3^y-automatic forward-closed sets of Collatz's 1932 permutation, or of the consequence that no finite-automaton separator in these bases exists for the orbit of 8. The result rests on Konieczny's asymptotic Cobham theorem. That theorem was published in Acta Arithmetica 211 (2023), contrary to the repo's REFEREE1 and README, which call it an unrefereed preprint. Its arXiv statement matches the repo's quotation. Some ingredients are known: Lemma 3a (Albayrak-Bell), the perm_swap invariant set 5Z (Venturini 1992), and the automaton composition device (Shallit-Wilson). The result seems suitable for a short note. Report: /home/riv/Code/collatz/census/round9/literature/rigidity.md"
+ },
+ "lit:cycles_95": {
+  "key": "cycles_95",
+  "verdict": "PARTLY_KNOWN",
+  "closest_prior_work": [
+   {
+    "reference": "J. L. Simons, On the (non-)existence of m-cycles for generalized Syracuse sequences, Acta Arith. 131 (2008) 217-254, Section 5 (inverse Collatz problem), Lemma 23",
+    "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/82891",
+    "what_it_proves": "For the inverse map (3x/2, (3x±1)/4), which has the same cycles as T reversed: no m-cycles with m <= 9 local minima other than (1), (2,3), (4,6,9,7,5) and the 44-cycle. Method: chain equations between sub-runs about ±1, a telescoping bound |Λ| < Σ_{i<m} 2/(x_i−2) with one term per local minimum, chaining x_{i+1} <= b x_i^δ, Rhin's bound, and a computer search to X0.",
+    "overlap": "Since r >= 2m, every cycle with at most 95 runs has at most 47 local minima. Cycles with <= 95 runs and <= 9 minima are already covered. Lemma 23 also covers m <= 9 with any run count. Theorem A is new only for cycles with <= 95 runs and 10 to 47 local minima.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "J. L. Simons, Cycles and divergent trajectories for a class of permutation sequences, arXiv:2205.10582v1 (2022), Thm 2 and Cor. 11",
+    "url": "https://arxiv.org/abs/2205.10582",
+    "what_it_proves": "Finitely many computable m-cycles for each m for P(a,b,c,d). For this map with X0 = 10^6: m <= 2 gives only the known cycles. For m = 3, 4, 5 it leaves candidate (K, L) pairs open.",
+    "overlap": "Implies A1 qualitatively, via m <= r/2. The explicit constants are not given. The preprint is internally inconsistent: Thm 2(3) overstates Cor. 11, and the 44-cycle is listed as 10 elements with m = 3. It does not cite the 2008 Lemma 23.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "A. O. L. Atkin, Comment on Problem 63-13*, SIAM Review 8 (1966) 234-236",
+    "url": "https://arxiv.org/abs/math/0309224",
+    "what_it_proves": "A per-period method bounding the least element of a cycle. Per Lagarias's annotation, no cycles of period < 200 apart from periods 1, 2, 5, 12; per Shanks's annotation, Atkin proved there is no period-41 cycle.",
+    "overlap": "Same closing identity, but period-based, not run-based.",
+    "verified": "FROM_SEARCH_SNIPPET"
+   },
+   {
+    "reference": "Klamkin, Problem 63-13*, SIAM Rev. 5 (1963); Shanks, Comments, SIAM Rev. 7 (1965)",
+    "url": "https://arxiv.org/abs/math/0309224",
+    "what_it_proves": "Poses the problem. Shanks followed the orbit of 8 past 10^10 and noticed the link between the periods 1, 2, 5, 12 and the convergents of log2 3.",
+    "overlap": "Problem statement only.",
+    "verified": "FROM_SEARCH_SNIPPET"
+   },
+   {
+    "reference": "J. H. Conway, On unsettleable arithmetical problems, Amer. Math. Monthly 120 (2013) 192-198",
+    "url": "https://doi.org/10.4169/amer.math.monthly.120.03.192",
+    "what_it_proves": "No theorem. The four cycles 'seem to be all'. The orbits of 8 and 14 were followed past 10^400 both ways, and 200,000 iterations past 10^5000. '8 belongs to an infinite cycle' is probably unsettleable.",
+    "overlap": "Background; the iteration counts imply only weak period bounds.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "J. C. Lagarias, The 3x+1 problem and its generalizations, Amer. Math. Monthly 92 (1985) 3-23; annotated bibliographies arXiv:math/0309224, math/0608208; Centennial Problem 1932 (Pi Mu Epsilon)",
+    "url": "https://web.williams.edu/Mathematics/sjmiller/public_html/math/papers/pme100problemspart4formatted2.pdf",
+    "what_it_proves": "History and problem statements. The orbit of 8 is known to exceed 10^400. The annotations cover Atkin, Keller 1999 (finitely many cycles per period for type-V permutations) and Simons 2008.",
+    "overlap": "Background only.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "Tremblay, arXiv:1907.13302 and 1909.00213",
+    "url": "https://arxiv.org/abs/1907.13302",
+    "what_it_proves": "Reconstructs Atkin's per-period inequality and runs heuristic cycle searches.",
+    "overlap": "Period-based only.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "OEIS A006368, A217218, A028393",
+    "url": "https://oeis.org/A217218",
+    "what_it_proves": "Records the conjectures that the 44-cycle is the longest and that the orbit of 8 never repeats.",
+    "overlap": "None.",
+    "verified": "READ_SOURCE"
+   }
+  ],
+  "what_is_new": "No prior statement was found in the searches listed of the following:\n- A complete classification of the positive cycles of T with at most 95 runs. This is new beyond the literature for cycles with 10 to 47 local minima and at most 95 runs.\n- Explicit run-indexed bounds Lmax(r), N0(r), Lb(r,n) and Gamma_r ≈ e^{0.155r}.\n- An argument that uses Matveev/BMS with no numerical assumption X0, because the enumeration up to N0 replaces Simons's X0 search.\n- Corollary A3: a cycle through 8 has at least 96 runs.\n- The period lower bounds for a cycle through 8 (Theorems B and C). The literature gives only the growth of the orbit of 8 (past 10^10, past 10^400, 200,000 iterations) and Atkin's result that there is no cycle of period < 200.",
+  "what_is_not_new": "- The closing identity and the convergent argument (Shanks 1965, Atkin 1966, Simons 2008 and 2022).\n- Effective finiteness for each fixed complexity: per period (Atkin; Keller 1999) and per number of local minima (Simons 2008 §5; Simons 2022 Thm 2(1)). Since r >= 2m, A1 is known qualitatively.\n- Classification of all cycles with at most 9 local minima (Simons 2008, Lemma 23). This covers every <= 95-run cycle with <= 9 minima.\n- The run (sub-subsequence) chain structure, which appears in Simons 2008 §5.2. The three-centre normal form is elementary.",
+  "corrections_needed_in_repo": "1. `results/perm_1932_ledger.md` §2 cites only Simons 2022 Cor. 11(a) (m <= 2). It should cite Simons, Acta Arith. 131 (2008), §5, Lemma 23, which covers m <= 9 for this map in inverse form. Flag that Lemma 23 depends on Rhin's constant (unverified in the repo's own constants audit) and on a computer search to an X0 not stated explicitly in §5.\n2. `round8/cycle_equation/README.md` should name Simons 2008 §5 and Simons 2022 as the closest prior work. It should state r >= 2m, and say that the run and local-minimum classifications are incomparable.\n3. The novelty of Theorem A should be stated precisely: new for cycles with <= 95 runs and 10 to 47 minima. A1 should be described as explicit constants for a finiteness result already implied by Simons via m <= r/2.\n4. Note Simons 2022's inconsistencies: Thm 2(3) overstates Cor. 11; the 44-cycle is listed as 10 elements with m = 3; the stronger 2008 Lemma 23 is not cited.\n5. Do not copy the '144' in Lagarias's annotated bibliography; it is a typo for 44.\n6. `round7/orbit8/README.md` can drop 'quoted from memory' for Conway. The quote is now verified: Conway 2013 §5, '8 belongs to an infinite cycle'.\n7. Khinchin Thms 16-17 is consistent with secondary sources. Mention the exceptional 1/1 convergent, since log2 3 lies in a0 + [1/2, 1).\n\nMethodological remark (not a correction): Simons's telescoping bound has one term per local minimum, not per run. It may let Theorem A be strengthened or restated in terms of local minima.",
+  "external_dependencies_status": "- Matveev's bound, in the form of Bugeaud–Mignotte–Siksek, Annals of Math. 163 (2006) 969-1018, Theorem 9.4 (real case). Published. I checked it verbatim in both the arXiv v1 and the Annals PDF; the numbering is the same in both and it matches the README. The constant is about 5.86e8 for n = 2, D = 1. It derives from Matveev, Izv. Math. 64 (2000) 1217-1269, Cor. 2.3, which is published.\n- Best approximation by convergents (Lagrange; Khinchin Thms 16-17). Standard. Confirmed through secondary sources only (Short, arXiv:0912.1997); I did not consult the book itself.\n- Not used by the repo but relevant if cited: Simons 2008 Lemma 23 relies on Rhin 1987 (unverified) and on a numerical search. Simons 2022 is an arXiv preprint with no journal reference.",
+  "worth_a_paper": false,
+  "summary": "Theorem A, the classification of cycles of the 1932 permutation with at most 95 runs, is partly known. The closest prior work, which the repo has missed, is Simons, Acta Arith. 131 (2008), §5, Lemma 23. It treats the inverse map, which has the same cycles, and classifies all cycles with at most 9 local minima, with any number of runs. Since a cycle with r runs has at most r/2 local minima, Theorem A adds the cycles with at most 95 runs and 10 to 47 local minima. Its explicit, X0-free constants are also not in the literature found. The qualitative finiteness for fixed r (A1) already follows from Simons's per-m results. Atkin (1966) gives only a period classification (no cycles of period < 200), and Conway, Lagarias, Shanks and the OEIS give only background and orbit growth. The Matveev/BMS Theorem 9.4 statement is published and was checked verbatim. Corrections are listed. Report: /home/riv/Code/collatz/census/round9/literature/cycles_95.md"
+ },
+ "lit:split5_3": {
+  "key": "split5_3",
+  "verdict": "PARTLY_KNOWN",
+  "closest_prior_work": [
+   {
+    "reference": "J. C. Lagarias, The 3x+1 problem and its generalizations, Amer. Math. Monthly 92 (1985) 3-23, Theorems B, C, D, F, L",
+    "url": "https://web.williams.edu/Mathematics/sjmiller/public_html/355Sp24/addcomments/Lagarias_3x%2B1AndItsGeneralizations.pdf",
+    "what_it_proves": "Thm D: the density of integers with stopping time >k is at most 2^{-eta k}, eta=1-H(1/log2 3)=0.05004. Thm F: O(x^{1-eta}) integers up to x have infinite stopping time; on p.16 this is applied to the non-descending elements of a divergent trajectory. Thm C: Terras coefficient stopping time. Thm L: the 2-adic inverse parity series Q_infinity.",
+    "overlap": "The repo's O(X^{log2(3/2)}) and O(X^H) counts, the 2-adic dimension H, the occupation lemma and the inverse 2-adic series are split-map analogues. New in the repo: the sharp Theta(2^{Hm}/m^{3/2}) law, the exact dimension, and an all-visits occupation bound. The all-visits bound needs a slope second moment of 3/4<1; for 3x+1 that moment is 5/4.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "O. Rozier and C. Terracol, Paradoxical behavior in Collatz sequences, Discrete Math. 349 (2026) 115167, arXiv:2502.00948",
+    "url": "https://arxiv.org/abs/2502.00948",
+    "what_it_proves": "Defines paradoxical sequences (coefficient below 1 but value at least the start). Thm 3.2: infinite stopping time gives infinitely many paradoxical sequences. Cor 3.3: finitely many paradoxical sequences imply the Collatz conjecture. Eliahou-type constraints (Thm 4.2, Cor 4.3). 593 paradoxical sequences start at <=4614 and none start between 4614 and 2.8e19.",
+    "overlap": "3x+1 analogue of the repo's 'first multiplier crossing = first descent for y>=2^64 through 3e9 runs' and of the exact prefix criterion. For split5_3 both directions of the criterion are proved; for 3x+1 the analogue is open.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "J. L. Simons, On the (non-)existence of m-cycles for generalized Syracuse sequences, Acta Arith. 131 (2008) 217-254",
+    "url": "https://doi.org/10.4064/aa131-3-2",
+    "what_it_proves": "Extends the Simons-de Weger m-cycle method (linear forms in logarithms) to px+q maps, including the uniform 5x+q maps (Lemmas 14 and 16, cycle table 43), and to maps with branch conditions mod d. Matthews's mod-4 example is left open. Cites Farkas's mod-4 split variant.",
+    "overlap": "The closest published framework for the repo's cycle bounds (>6.18e10 steps, >=201 runs). It does not treat split5_3; its 5x+3 map is a different map.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "S. Eliahou, The 3x+1 problem: new lower bounds on nontrivial cycle lengths, Discrete Math. 118 (1993) 45-56; Simons and de Weger, Acta Arith. 117 (2005) 51-70; Hercher, J. Integer Seq. 26 (2023) 23.3.5",
+    "url": "https://doi.org/10.4064/aa117-1-3",
+    "what_it_proves": "Continued-fraction lower bounds on cycle length, and exclusion of m-cycles for small m (m<=75 per Simons 2008, m<=91 per Hercher) by linear forms in logarithms.",
+    "overlap": "The repo's cycle-length and run-count bounds apply this known method to log2 5.",
+    "verified": "FROM_SEARCH_SNIPPET"
+   },
+   {
+    "reference": "H. M. Farkas, Variants of the 3N+1 problem and multiplicative semigroups, Contemp. Math. 387 (2005) 121-127; J. L. Simons, On isomorphism between Farkas sequences and Collatz sequences (preprint 2008)",
+    "url": "https://arxiv.org/pdf/math/0608208",
+    "what_it_proves": "Farkas proves that every trajectory of a mod-12 split variant reaches 1. According to the annotation, Simons defines odd-to-odd families F1(a,b,c,d): (ax+b)/2 for x≡1 mod 4 and (cx+d)/2 for x≡3 mod 4.",
+    "overlap": "Up to removing powers of 2, split5_3 on odd values has the F1 shape with (5,3,1,3). No result found for these parameters. The Simons preprint was not obtained and its publication is unconfirmed.",
+    "verified": "FROM_SEARCH_SNIPPET"
+   },
+   {
+    "reference": "K. R. Matthews, Generalized 3x+1 mappings: Markov chains and ergodic theory, in The Ultimate Challenge (AMS 2010)",
+    "url": "http://www.numbertheory.org/pdfs/survey.pdf",
+    "what_it_proves": "Forward iteration formula; cylinder structure for relatively prime type; Matthews-Watts Conjecture 3.1 (prod m_i vs d^d); Moller's d-adic expansion (Thm 6.4).",
+    "overlap": "split5_3 as a modulus-4 map has multipliers (2,20,2,4), so it is not of relatively prime type and the conjecture does not apply. A naive product test (320>256) would wrongly predict divergence. Framework only.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "J.-L. Verger-Gaugry, Divergent trajectories in the 3x+1 problem and a S-units equation, arXiv:2611.14569 (2026; listed as Unif. Distrib. Theory 21(1) 1-9)",
+    "url": "https://arxiv.org/abs/2611.14569",
+    "what_it_proves": "Assumes a divergent 3x+1 trajectory and applies Bennett-Billerey S-unit finiteness to primes at its 'wave-minima'.",
+    "overlap": "Conceptually related to the repo's S-smooth adjacent-pair finiteness for the run map G (also S-unit finiteness along an orbit). The equations and conclusions differ.",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "T. Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum Math. Pi 10 (2022) e12",
+    "url": "https://arxiv.org/abs/1909.03562",
+    "what_it_proves": "Fourier decay of Syracuse random variables gives almost-bounded orbits in logarithmic density.",
+    "overlap": "Methodologically related to the repo's octave count law past the binary length (Fourier analysis of parity-word offsets averaged over multiplier exponents). The statements differ.",
+    "verified": "FROM_SEARCH_SNIPPET"
+   },
+   {
+    "reference": "E. Y. Chang, Exploring Collatz dynamics with human-LLM collaboration, arXiv:2603.11066",
+    "url": "https://arxiv.org/abs/2603.11066",
+    "what_it_proves": "Not peer reviewed. Lists S-unit equations among its paradigms and reports the subspace theorem 'blocked'. Gives a heuristic dimension of about 0.68.",
+    "overlap": "Nothing comparable to the repo's Evertse-based schedule cutoffs.",
+    "verified": "READ_ABSTRACT"
+   }
+  ],
+  "what_is_new": "No prior statement was found in the listed searches for any result about this specific map. The OEIS has no entry for its cycles or the orbit of 27. Specifically:\n- the five cycles, the verification to 2^66, and the cycle bounds (>6.18e10 steps, >=201 expanding runs);\n- the exact Theta(2^{Hm}/m^{3/2}) survivor law with H=H2(1-2/log2 5)=0.580684 and the exact 2-adic Hausdorff dimension H;\n- a proved occupation lemma and multiplier dichotomy (P_t -> infinity on divergent orbits), which make the two-way prefix criterion (GLOBAL iff every y has finite coefficient stopping time) provable. This is possible because the slope second moment is 3/4<1; the 3x+1 analogue is open;\n- the 25 adjacent 5-smooth pairs and the S-smooth finiteness for the run map;\n- the octave count law past the binary length with constant c*=H/2+H2/log2 5;\n- the sharp-interval Fourier obstruction via Sanders;\n- the use of Evertse's 1984 quantitative p-adic subspace inequality (Theorem 2, eq. 14) to bound the length of rigid or near-critical parity schedules by about log2 of the starting value, and the free-label separation bounds. I found no application of Evertse's inequality or of the subspace theorem to non-periodic Collatz-type trajectories.",
+  "what_is_not_new": "The methods are classical, and each has a 3x+1 prototype:\n- the descent tree and coefficient stopping time with the parity/residue bijection (Terras 1976; Lagarias 1985 Thms B and C);\n- entropy-exponent decay of non-descending densities and the power-saving count of infinite-stopping-time integers (Lagarias 1985 Thms D and F; Everett);\n- Lagarias's own reading of Thm F as a constraint on divergent trajectories;\n- the inverse 2-adic parity series (Lagarias Thm L; Bernstein-Lagarias);\n- continued-fraction cycle-length bounds (Eliahou 1993) and run-count (m-cycle) bounds by linear forms in logarithms (Steiner, Simons-de Weger 2005, Simons 2008, which already covers mod-d branch maps, and Hercher 2023);\n- paradoxical sequences and the finite-paradox reduction (Rozier-Terracol 2026);\n- the split-map shape itself (Farkas 2005; Simons's F1(a,b,c,d) family, per the bibliography annotation);\n- the general tools: Sparre Andersen, the ESS unit-equation theorem, Erdős-Turán, Sanders, Cobham.",
+  "corrections_needed_in_repo": "1. In split5_3_s27.md, split5_3_deep.md and the PDF, cite Lagarias 1985 Theorems D and F (and Terras/Everett) as the 3x+1 prototypes of the O(X^{log2(3/2)}) and O(X^H) counts and of the dimension result. Note that the 3x+1 value 0.9500 is Lagarias's 1-eta. Replace \"Literature novelty not checked\" in split5_3_deep.md with a pointer to this report.\n2. Cite Rozier-Terracol (Discrete Math. 349 (2026) 115167) in the sections on the first multiplier drop and the exact prefix criterion. The repo already cites it in round5 but not here.\n3. Cite Eliahou 1993, Steiner, Simons-de Weger 2005, Simons 2008 and Hercher 2023 for the cycle-bound method.\n4. Cite Farkas 2005 and Simons's F1(a,b,c,d) family as the origin of the split-map shape (in family.md and split5_3_deep.md).\n5. The secondary Matveev link doi:10.1007/s00025-024-02156-w is a k-Fibonacci Diophantine paper (Gómez, Gómez and Luca, Results Math. 2024). Replace it with Bugeaud-Mignotte-Siksek, Ann. of Math. 163 (2006), Thm 9.4, which the repo already uses in round5.\n6. State explicitly that every conclusion resting on Evertse's Theorem 2 is ineffective (\"sufficiently large y\" thresholds in the periodic-stretch theorem, single-departure and excursion cutoffs, free-label separation). The cause is that its constant comes from the p-adic subspace theorem. Likewise, the S-smooth pair finiteness for general S and d is ineffective in the size of the solutions. The repo never says this.\n7. For the inverse parity series, cite Lagarias's Q_infinity (1985, Thm L) alongside Bernstein-Lagarias.\n8. Add Verger-Gaugry arXiv:2611.14569 as related work for the S-unit criterion.\n9. Optional: note that split5_3 is not of Matthews relatively-prime type, so Matthews-Watts Conjecture 3.1 does not apply.\nNo result the repo calls open was found solved. No claimed result was found already published for this map.",
+  "external_dependencies_status": "- Evertse, Compositio Math. 53 (1984) 225-244, Thm 2 eq. (14), p. 228: published. I read the source page. The repo's restatement for K=Q, S={inf,2,5}, T={2} matches exactly, including the no-vanishing-subsum hypothesis. The constant is ineffective.\n- Evertse-Schlickewei-Schmidt, Ann. of Math. 155 (2002) 807-836: published, statement not re-read. The older finiteness results already suffice.\n- Matveev, Izv. Math. 64 (2000) 1217-1269: published (Crossref confirmed). The constant used matches the standard real-case corollary, recalled from memory; the source was not re-read.\n- Sanders, J. Fourier Anal. Appl. 26 (2020) no. 25: published (arXiv listing confirms). The abstract statement matches the repo's use.\n- Sparre Andersen, Math. Scand. 2 (1954): not re-read; standard.\n- von Kanel-Matschke, Mem. AMS 286 (2023) no. 1419: published (search snippet). Table 1 not re-read; the repo recomputes the 5-smooth case.\n- Erdős-Turán (Montgomery-Vaughan F.4) and Cobham: textbook results, not checked.\n- Lagarias 1985 Thm F: read. The repo's description agrees with Lagarias's own reading.\n- Not accessed: Moller 1978, Heppner 1978, Rawsthorne 1985, Lagarias-Weiss 1992, and the Simons Farkas-isomorphism preprint (publication status unknown).",
+  "worth_a_paper": true,
+  "summary": "I wrote the report to /home/riv/Code/collatz/census/round9/literature/split5_3.md.\n\nVerdict: PARTLY_KNOWN. No prior work on the split map 5n+3 / n+3 was found in the listed searches, and the OEIS has none of its cycles. Every technique has a known 3x+1 prototype:\n- the non-descending counts and the 2-adic dimension are analogues of Lagarias 1985 Theorems D and F (read in the source);\n- the first-crossing and prefix criterion mirror Rozier-Terracol 2026 on paradoxical sequences (read);\n- the cycle bounds use the Eliahou and Simons-de Weger/Simons 2008 linear-forms method, and Simons 2008 already treats maps with mod-d branches (read);\n- the split shape goes back to Farkas 2005 and Simons's F1 family (annotation only).\n\nApparently new:\n- the map-specific results, notably a proved occupation lemma and multiplier dichotomy. These rest on a slope second moment of 3/4<1, where 3x+1 has 5/4, so the two-way prefix criterion is provable here while its 3x+1 analogue is open;\n- the sharp survivor asymptotics and the exact 2-adic dimension;\n- the octave count law and the Sanders obstruction;\n- the use of Evertse's 1984 p-adic subspace inequality to cut off rigid parity schedules at about log2 y. No precedent was found for this technique.\n\nEvertse's Theorem 2 (14) was checked against p. 228 and the repo's restatement is correct, but its constant is ineffective and the repo never says so.\n\nCorrections needed: add the missing prototype citations (Lagarias D and F, Rozier-Terracol, Eliahou, Simons, Farkas), replace a wrong secondary Matveev link (it points to a k-Fibonacci paper), state ineffectivity, and add the Q_infinity and Verger-Gaugry references. No scratch processes are left running."
+ },
+ "lit:count_law": {
+  "key": "count_law",
+  "verdict": "NEW",
+  "closest_prior_work": [
+   {
+    "reference": "R. Terras, Acta Arith. 30 (1976) 241-252; 35 (1979) 101-102; C. J. Everett, Adv. Math. 25 (1977) 42-45",
+    "url": "https://doi.org/10.4064/aa-30-3-241-252",
+    "what_it_proves": "Parity vectors are periodic mod 2^k (a bijection); for fixed k, {sigma(n)<=k} has a natural density F(k), computed from admissible vectors; 1-F(k) decays at the exponential rate 1-H(log_3 2), which is sharp; Theorem E: every element of an admissible class except possibly the least has stopping time k; Theorem H: sigma=tau above an explicit bound in n",
+    "overlap": "Exactly the in-horizon theory (N(X,b)=X P(b) when 2^b | X), the constant h=0.94996, and the mechanism behind the repo's sigma/tau transfer (Lemma X, actual_counts eq. (1)). Nothing beyond the horizon: for n<2^b each n is the least element of its class mod 2^b, the one element Theorems C/E exclude.",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "J. C. Lagarias, The 3x+1 problem and its generalizations, Amer. Math. Monthly 92 (1985) 3-23 (CECM HTML edition)",
+    "url": "https://www.cecm.sfu.ca/organics/papers/lagarias/paper/html/paper.html",
+    "what_it_proves": "Survey statements of Theorems A-J (Terras, Everett, Crandall, Steiner), including Theorem D (exponential rate with entropy, cannot be substantially improved), Theorem F (exceptional set bound), the Coefficient Stopping Time Conjecture (open)",
+    "overlap": "Background; no statement about stopping times of n<X at depth > log_2 X",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "M. Inselmann, An approximation of the Collatz map and a lower bound for the average total stopping time, arXiv:2402.03276 (v3, 2024; no journal ref found)",
+    "url": "https://arxiv.org/abs/2402.03276",
+    "what_it_proves": "Theorem 1.1: for density-one m, (sqrt3/2)^k m^{1-eps} <= T^k(m) <= (sqrt3/2)^k m^{1+eps} for all k <= log_2 m/(1-log_2 sqrt3) (about 4.82 log_2 m); says Terras/Everett give only k <= log_2 m. Corollary T_min(m) <= m^eps for almost all m (natural density)",
+    "overlap": "Closest rigorous result beyond log_2 m steps, but for typical orbits with m^{+-eps} accuracy outside a set of density O(N^{-D}). The repo's survivors (density about X^{-0.05}, about 0.63b odd steps) lie in its exceptional set, so it gives no survivor count.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "T. Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum Math. Pi 10 (2022) e12; arXiv:1909.03562",
+    "url": "https://arxiv.org/abs/1909.03562",
+    "what_it_proves": "Col_min(N)<f(N) for almost all N in logarithmic density; Prop 1.9 (valuations close to iid Geom(2) given uniformity mod 2^{(2+c)n}: in-horizon); Prop 1.17 (uniform n^{-A} decay of the 3-adic Syracuse characteristic function)",
+    "overlap": "Beyond log N steps for typical N by a 3-adic method; no survivor counts; its 2-adic input is in-horizon. The repo's method (uniform-in-intercept progression discrepancy averaged over 3^A across octaves) is different.",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "A. V. Kontorovich, J. C. Lagarias, Stochastic models for the 3x+1 and 5x+1 problems (Ultimate Challenge 2010), arXiv:0910.1944; Borovkov-Pfeifer 2000; Rawsthorne 1985",
+    "url": "https://arxiv.org/abs/0910.1944",
+    "what_it_proves": "Stopping-time densities equal random-product model probabilities at fixed k; explicitly say rigorous results need depth <= log_2 n and that model agreement at alpha log n, alpha>1, is missing",
+    "overlap": "The repo's Haar predictor X P(b) is this model's prediction; KL record the beyond-horizon regime as unproved (2010)",
+    "verified": "READ_SOURCE"
+   },
+   {
+    "reference": "Heppner, Arch. Math. 31 (1978) 317-320; Allouche 1979 (Sem. Th. Nombres Bordeaux); Moller 1978; Matthews-Watts 1984; Venturini 1992; Korec, Math. Slovaca 44 (1994)",
+    "url": "https://arxiv.org/abs/math/0309224",
+    "what_it_proves": "Density/stopping results for Hasse-class generalized maps: Heppner at N=floor(log x/log d) with power-saving exceptional sets; Allouche at k=floor(log x/(a log m)), a>1; Korec Col_min(n)<n^beta for beta>log3/log4",
+    "overlap": "In-horizon prior generalisations of the kind countlaw_wide G1 extends past the horizon; typical-n statements, not survivor asymptotics",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "Sinai CPAM 2003; Kontorovich-Sinai Bull. Braz. Math. Soc. 2002; Lagarias-Soundararajan J. London Math. Soc. 2006 (arXiv:math/0509175)",
+    "url": "https://arxiv.org/abs/math/0608208",
+    "what_it_proves": "Structure theorem (paths are exact progressions), Brownian limits after X->infinity, Benford for the first N iterates with X >= 2^N",
+    "overlap": "All in-horizon; no overlap with b > log_2 X",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "Polli, Raposo, Viswanathan, da Luz, J. Phys. Complexity 5 (2024) 015011",
+    "url": "https://iopscience.iop.org/article/10.1088/2632-072X/ad271f",
+    "what_it_proves": "k-truncated pseudo-randomness of parity vectors; numerical, non-rigorous evidence for pseudo-randomness beyond k",
+    "overlap": "Supports that the beyond-horizon regime had no rigorous count as of 2024",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "Rozier-Terracol, Paradoxical behavior in Collatz sequences, Discrete Math. 349 (2026) 115167; arXiv:2502.00948",
+    "url": "https://arxiv.org/abs/2502.00948",
+    "what_it_proves": "Paradoxical sequences (sigma vs proportion of odd terms); supports Terras's conjecture",
+    "overlap": "Relevant to the sigma/tau transfer only; already cited in actual_counts.md",
+    "verified": "READ_ABSTRACT"
+   },
+   {
+    "reference": "OEIS A076227 (surviving Collatz residues mod 2^n), A100982 (with 2026 rational-Catalan bounds comment)",
+    "url": "https://oeis.org/A076227",
+    "what_it_proves": "The counts #surv(n) (2114 at n=16, 7495 at 18, ...), Terras's 1976 recursion; two-sided ballot-order bounds for terminal counts (proof not checked)",
+    "overlap": "Identical to the repo's #surv(K); relevant context for (B2)",
+    "verified": "READ_SOURCE"
+   }
+  ],
+  "what_is_new": "No prior statement was found of an asymptotic, power-saving count of starts n<2^m (or n in an octave, or in any interval of length in [2^m,2^{m+1})) whose coefficient or actual stopping time exceeds b, for depths b strictly beyond log_2 X, uniformly up to b <= log_2 X + c log_2 log_2 X, for almost every octave m (c up to H(log_3 2)/2 = 0.47498 for 3x+1). The survivor set has density about X^{-0.05}. Also new as far as found: the mechanism (Theorem R: progression counts {3^A t+B} against a fixed 2-adic set, uniform in the intercept B, averaged over the multiplier 3^A as m varies), the every-octave bounded-error constants (U', O2': 129/1057, 213/749, 349/749), the certified bracketings at m=100, 1000, 3000, the general p-adic table-map version G1, and the two-ended split5_3 constant 0.45992.",
+  "what_is_not_new": "Everything in-horizon: the periodicity/bijection, densities F(k), the survivor recursion and P(b) (Terras 1976, Everett 1977, Lagarias 1985 Thms A-C; OEIS A076227); the decay rate 1-H(log_3 2) = 0.05004 and its sharpness (Lagarias 1985 Thm D); generalised-map density theory (Moller, Heppner, Allouche, Matthews-Watts, Venturini); the sigma=tau transfer above an explicit bound (Terras's Theorem H, Garner 1981), of which Lemma X and actual_counts eq. (1) are versions; rigorous control of typical orbits far beyond log_2 n steps to within m^{+-eps} on density-one sets (Inselmann 2024, natural density; Tao 2022, logarithmic density); the Fourier tools (Erdos-Turan, Parseval, structure of <3> mod 2^K).",
+  "corrections_needed_in_repo": "(1) split5_3_s27.md cites 'Erdos-Turan inequality, Montgomery and Vaughan, Theorem F.4'. In the linked MV II draft it is Theorem F.3 (F.4 is a short-arc lower bound); fix or cite Erdos-Turan 1948 / Kuipers-Niederreiter. (2) round5/fourier/README.md section 7 cites Tao only as arXiv 'from memory'; it is published (Forum Math. Pi 10 (2022) e12), and the quoted decay statement is Prop. 1.17, correctly stated. (3) Credit Terras's Theorem H (Lagarias 1985 section 2.5) for the sigma/tau transfer in Lemma X and actual_counts.md, and note that Theorems C/E exclude exactly the least element of each class mod 2^b, i.e. every n<2^b. (4) Cite Lagarias 1985 Thm D (Terras) for P(b)=2^{-(1-H)b+o(b)} and its sharpness in microrange Lemma M and lead/CONJECTURE.md; cite OEIS A076227 for #surv(K). (5) countlaw_wide says 'No literature search was done'; cite Moller, Heppner, Allouche, Matthews-Watts, Venturini as in-horizon predecessors for generalised maps, and point to this report. (6) Any external write-up must mention Inselmann (arXiv:2402.03276) and Tao as rigorous beyond-log_2 n results for typical orbits, and claim only 'first asymptotic count of stopping-time survivors beyond the horizon, almost every octave'. Kontorovich-Lagarias 2010 can be cited for the unproved status of that regime. (7) actual_counts.md: Rozier-Terracol is now Discrete Math. 349 (2026) 115167. (8) For (B2), cite OEIS A100982's rational-Catalan bounds (3x+1) and Duchon / Banderier-Wallner (rational slope) as leads, and keep (B2) OPEN. No item the repo calls open was found solved. The microrange 'LB' row was not checked.",
+  "external_dependencies_status": "All dependencies are published or standard; none of the positive theorems rests on an unpublished preprint. Terras periodicity (Acta Arith. 1976; Lagarias Thm B; also re-proved and checked in the repo). Decay rate (Lagarias 1985 Thm D), used only for context, since proofs use the computed h0 or the repo's own Raney/types argument. Fekete, Raney cyclic lemma (Trans. AMS 1960) and the method of types: standard, not rechecked. Lifting the exponent: standard, and checked numerically in the repo. Weyl: standard (D' only). Erdos-Turan: published 1948. The exact form, Theorem F.3 in the MV II draft (N/(K+1) + 3 sum k^{-1}|sum e(k u_n)|), confirms countlaw_wide's form with C=3; s27's theorem number is wrong. Matveev: published (Izv. Math. 2000); the cited Bugeaud-Mignotte-Siksek Ann. Math. 2006 Theorem 9.4 is confirmed to be Matveev's estimate, and countlaw_wide Lemma X avoids it. Sanders (J. Fourier Anal. Appl. 26 (2020)) is used only in a negative remark. Tao Prop. 1.17 (Forum Math. Pi 2022) is context only. Not read in the original: Terras 1976/1979, Everett, Allouche, Heppner, Korec, Moller, Matthews-Watts, Venturini, Borovkov-Pfeifer, Sinai; their content was taken from Lagarias's survey and annotated bibliographies.",
+  "worth_a_paper": true,
+  "summary": "The searches found no prior statement of this result. The repo's count law for 3x+1 (and its table-map and split5_3 extensions) gives an asymptotic, power-saving count of stopping-time survivors n<2^m at depths up to log_2 X + c log_2 log_2 X, for almost every octave, with c up to 0.47498. Everything it builds on is known: Terras/Everett in-horizon theory, the decay rate (Lagarias Thm D), the sigma=tau transfer (Terras Thm H), and the Fourier tools. The nearest beyond-horizon rigorous results are Inselmann 2024 (density-one approximation of T^k(m) up to about 4.82 log_2 m steps) and Tao 2022. Both control only typical orbits to within m^{+-eps} and cannot count the X^{-0.05}-density survivor set. Kontorovich-Lagarias (2010) and Polli et al. (2024) describe the beyond-horizon regime as unproved. Verdict: NEW, with known components, but only in the sense that the listed searches found no prior statement; several originals (Terras 1976, Everett, Allouche, Heppner, Venturini) were read only through surveys. Corrections: the s27 Erdos-Turan citation should be Theorem F.3, not F.4; add the Tao journal reference; credit Terras Thm H, Lagarias Thm D and OEIS A076227; cite the generalised-map predecessors; scope any external novelty claim against Inselmann and Tao; update the Rozier-Terracol reference. A short paper is reasonable if the claims stay modest. Report: /home/riv/Code/collatz/census/round9/literature/count_law.md"
+ },
+ "write:rigidity": {
+  "tex_path": "/home/riv/Code/collatz/output/tex/automatic_invariant_sets_1932.tex",
+  "pdf_path": "/home/riv/Code/collatz/output/pdf/automatic_invariant_sets_1932.pdf",
+  "compiled": true,
+  "pages": 18,
+  "open_issues": "Open points, all stated in Section 9 of the paper and in the bibliography notes:\n(1) The paper depends on Theorem B of Konieczny, Acta Arith. 211 (2023) 323-343. Its wording was checked against arXiv v1 only. The journal full text was not accessible, so its numbering and wording there are unchecked, and nobody here checked its proof. Proposition F removes the dependence only when the entry set is finite.\n(2) Several references were not consulted and are marked as such: Allouche-Shallit, BHMV (Büchi-Bruyère), Cobham 1969 (checked only through Konieczny's restatement), Venturini 1992 and Klarner 1988 (known only through Lagarias's annotations), Conway 2013 and Esparza et al. (search snippets only), and Ulyantsev et al. 2015.\n(3) It is unknown whether Venturini already proves Lemma 6 for G or Theorem 2.\n(4) Still open: bases with a prime factor of at least 5, Boolean combinations across bases, the orbit of 8 itself, maps outside the 3:2 class, and Conjecture C1.\n(5) The SAT bounds assume CaDiCaL is correct (no DRAT proofs) and that the symmetry breaking is sound (it was tested, not proved).\n(6) Two smaller points. The first-author initials for Dhiman-Pandey are not given because they were not recorded. The Albayrak-Bell Proposition 5.2 is quoted from the literature check's paraphrase, not verbatim.\n(7) The source gave Lemma 2' (backward cylinders) only as a sketch. I wrote out the routine induction and said so in the proof; it matches the referee's confirmation.\n(8) One harmless underfull hbox remains in the bibliography (badness 1184); there are no overfull boxes.",
+  "summary": "I wrote an 18-page LaTeX article in the a3_divergent_orbit.tex style, with the author line left blank. It compiled twice with pdflatex in the scratchpad directory with no errors and no overfull boxes, and the PDF is copied to output/pdf.\n\nContents:\n- Main Theorem for all twelve 3:2 maps: S = (P \\ F2) ∪ F1, with the corollary for G (a finite union of cycles or the complement of one) and the corollary that no automaton in base 2^x3^y separates 11 from 8.\n- Theorem D (the entry set has density zero) in every base, with Lemmas 3a, 3b and 3c.\n- The bridge lemmas and the base change through Konieczny's Theorem B. Its statement and definitions are quoted verbatim, and its publication status is given exactly as the literature check found it: published in Acta Arith. 211 (2023), journal wording and numbering not checked, proof not checked.\n- The angle lemma and the significand lemma.\n- Proposition F, the case that needs only classical Cobham.\n- The classification of the twelve maps (table of centres, f and D) and their residue blocks, from round8 THEORY.md, plus a corollary for all twelve maps and the proposition on pairs of points.\n- A section on computational verification. I reran the quick modes of round7/rigidity/check.py, referee1_check.py, round8/existence/check_existence.py and round7/search/check.py with check_lemmaN_bounds.py; all exited 0. The section also states what was not rerun.\n- A clearly marked section on what remains open.\n- A short final section on the SAT search, Lemma N with proof, and Conjecture C1.\n\nI applied every correction from round9/literature/rigidity.md:\n- Konieczny's theorem is cited as published.\n- Venturini is credited for the invariant set 5Z under SW, with the caveat that his paper may also contain Lemma 6 or Theorem 2.\n- The remark that Lemma 3a follows from Albayrak-Bell is added.\n- Byszewski-Konieczny is cited as the predecessor, with the reason it is not enough here.\n- Shallit-Wilson is cited for the automaton-composition device.\n- Full bibliographic data is given for BHMV and Allouche-Shallit.\n- Novelty is claimed only for the statements the check found no earlier statement of.\n\nEach bibliography entry records how it was verified, or that it was not consulted. No other repository files were edited, and nothing was committed."
+ },
+ "write:count_law": {
+  "tex_path": "/home/riv/Code/collatz/output/tex/count_law_beyond_horizon.tex",
+  "pdf_path": "/home/riv/Code/collatz/output/pdf/count_law_beyond_horizon.pdf",
+  "compiled": true,
+  "pages": 22,
+  "open_issues": "1) Matveev's theorem (BMS06 Thm 9.4) is quoted with its constants from memory. The literature check confirmed only that Thm 9.4 is Matveev's bound; the paper says so. Of Matveev we use only the consequence |1-2^j 3^-a| >= c(1+b)^-C. 2) The Sparre Andersen identity, Raney's lemma, the Erdős–Turán original paper, Duchon 2000 and Terras 1976/1979 are marked 'not consulted'. Content of Terras, Everett, Heppner, Allouche, Möller, Matthews–Watts and Venturini is via Lagarias 1985 and the annotated bibliography. 3) The two-ended split5_3 theorem (Thm 8) is reported with the structure of the proof from split5_3_s27.md ('Cancellation from both ends of a passing word'). Not every constant was re-derived, and the paper states this. Translating it to the digit coding of the general theorem is not written out (flagged). 4) Gaps flagged in the paper: for single-state systems other than 3x+delta, the method-of-types count behind h_*=h is only a sketch in the source; the general two-ended law depends on the unproved ballot hypothesis (B2); the every-octave hypothesis on mu(A) is untested beyond K=16. 5) Not rerun for this paper (heavy or long): certify.py, analytic.py, check_revision.py (microrange and fourier), countlaw_wide check_all.py, cert.py, everyoct.py, exactD/exact_u.py, survive.c/analyse.py. The paper states which scripts were rerun and which were not. 6) Small edits to the sources' statements: Lemma W's clean form 2^{Hb-1}/(b(b+1)) is stated for b>=28; Theorem D counts up to (log M)^4 rather than the source's (log M)^3, which is needed once the Raney bound replaces h0. Both are conclusions I checked, not new mathematics. 7) Remaining compiler messages are underfull boxes in the \\sloppy verification and split5_3 sections; there are no overfull boxes and no errors.",
+  "summary": "I wrote /home/riv/Code/collatz/output/tex/count_law_beyond_horizon.tex, a LaTeX article in the a3_divergent_orbit.tex preamble style with a blank author line. I compiled it with pdflatex in a scratch directory (the final runs completed with no errors and no overfull boxes) and copied the 22-page PDF to /home/riv/Code/collatz/output/pdf/count_law_beyond_horizon.pdf.\n\nContents:\n- Introduction, related work and novelty, following census/round9/literature/count_law.md. It credits Terras, Everett and Lagarias Thms A–E and H (including H for the sigma/tau transfer), OEIS A076227, and Möller, Heppner, Allouche, Matthews–Watts and Venturini. It discusses Inselmann and Tao as results on typical orbits and cites Kontorovich–Lagarias §3.1. Novelty is claimed narrowly: the first asymptotic count of the survivors themselves past the horizon, in almost every octave. The paper says plainly that this is not progress on 3x+1.\n- Conjecture E_0 in its corrected form (index convention sigma>b, additive error #Exc+eps). It includes a proof that E_0 implies sigma(n) <= (C*+eta) log2 n, and the numerical evidence table from CONJECTURE.md.\n- Theorem R (reduction, uniform in the intercept, for blocks at any offset) and Lemma P, both with proofs.\n- Theorem C (certified brackets) with tables, and the C_G table for K7, split5_3 and m3_b.\n- Lemma F, Lemma W (Raney-type entropy bound), and Theorem D with full proof and constant H/2 = 0.47498. The sigma/tau transfer lemma; the actual-stopping-time theorem on arbitrary intervals (using Matveev); the general table-map versions R_G, P_G, G1, G1' and Lemma X (no Matveev needed there), with proofs.\n- Every-octave constants U' (129/1057, 213/749, 349/749, 213/1627) with proof, and the U'_G examples.\n- The split5_3 one-ended (0.29034) and two-ended (c_* = 0.459918) theorems, attributed to the named sections of split5_3_s27.md, with the proof structure. It corrects the Erdős–Turán citation from Theorem F.4 to F.3 of Montgomery–Vaughan and notes the coding-transfer caveat.\n- The Fourier form and its limits: F1, F2, the F4' translation bound with the moduli obstruction, F3' (conditional on hypothesis H), Proposition Z, and evidence N1–N4, set against Tao's Proposition 1.17 (Forum Math. Pi 2022).\n- The disproof of the polynomial analogue: cylinder and top-digit lemma, the Frobenius-cycles theorem and Theorem A for A3 with full proof, plus the A', A'' results and a remark on what it means for integers.\n- A section on external results, giving each with its statement and verification status, and the literature summary. Then a computational verification section and a numbered list of open problems.\n- The bibliography contains only references from the literature check, each annotated with how it was consulted. Items not consulted are marked as such.\n\nChecks rerun for this paper today, all exit 0:\n- microrange: check_exact.py, check_actual_transfer.py (confirms 22,999,481 and the disagreements (1,2) for 3x+1 and none for 3x-1), allm_bound.py.\n- fourier: check_fourier.py.\n- funcfield: check_theoremA.py, check_s2c.py, check_frobenius_cycles.py, check_integer_catalan.py, check_cumulative.py.\n- rewriting: check_split5_3_microrange.py, check_split5_3_two_ends.py.\n\nThe constants H/2, c_*, C* and the fractions were recomputed and match. No other repo files were edited, nothing was committed, and no background jobs remain."
+ },
+ "check:rigidity": {
+  "issues": [
+   {
+    "location": "Sec. 4, remark after Thm D, and Sec. 9 (check_neighbours paragraph)",
+    "severity": "ERROR",
+    "issue": "The paper said the density of G^K(C) is constant in K for every 3-adic class C. The check output shows this is false for small K (8 mod 81 gives 1/81, 1/108, 1/144, 1/96, then 1/128 from K=4 on). The true statement, which follows from (W), is that for C = r mod 3^k the density is 2^{-e(r)} for every K >= k.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 9, check_small_automata paragraph",
+    "severity": "ERROR",
+    "issue": "The paper said the quick mode reruns 'the first six rows' of Table 2. In fact it reruns six runs from table rows 1, 3 and 7 (base 2 with 3 states, base 3 with 3 states and N=6561, base 6 with 2 states). Reworded, and the 'not verified' paragraph now says which rows come from logs and which the referee reproduced.",
+    "fixed": true
+   },
+   {
+    "location": "Lemma 2 (forward cylinders), proof",
+    "severity": "ERROR",
+    "issue": "The proof said the three new classes 'partition the image class because R is a bijection'. They partition R(image class of r), not the image class itself. Rewritten so it correctly shows that the level-(k+1) classes partition R(N0)=N0.",
+    "fixed": true
+   },
+   {
+    "location": "Abstract and 'Dependence on an external theorem'",
+    "severity": "OVERCLAIM",
+    "issue": "The paper said one external theorem is used and 'every other step is proved here'. The proof also relies on standard facts (A1)-(A5) quoted from memory (including Buchi-Bruyere), classical Cobham, Weyl and Lebesgue density. These are now named.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 10 (open), item 2",
+    "severity": "OVERCLAIM",
+    "issue": "The paper said that in base 5 a closed set with successors at two independent rotations 'can avoid an arc, so Lemma angle gives nothing'. Avoiding an arc does not prevent positive measure, so the inference was invalid. Reworded: the proof of the lemma fails in base 5; the arc [0,0.6] is an explicit example showing such a set need not be dense (checked numerically); whether such a set can have measure zero is unknown.",
+    "fixed": true
+   },
+   {
+    "location": "Related work, Byszewski-Konieczny statement",
+    "severity": "CITATION",
+    "issue": "The density version of Cobham was stated without its hypothesis that k and l are multiplicatively independent.",
+    "fixed": true
+   },
+   {
+    "location": "Intro bullet on Sec. 11",
+    "severity": "ERROR",
+    "issue": "The paper said 'no separator with at most 17 to 27 states'. The table's mixed form, base 3, M=36 gives K=16. Changed to 16 to 27, depending on base, order and form.",
+    "fixed": true
+   },
+   {
+    "location": "Outline step (2)",
+    "severity": "MINOR",
+    "issue": "The outline said backward cylinders are used in all cases. For b=2^x (Lemma 4') the argument uses forward branches. Reworded.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 9, referee paragraph",
+    "severity": "MINOR",
+    "issue": "'The twenty points of the known cycles': the intro lists 0 as a fixed point too, which makes 21. The script checks n in [1,2*10^4), so this now reads 'twenty positive points'.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 9, check_existence paragraph",
+    "severity": "MINOR",
+    "issue": "An undefined symbol G_5 was used. Replaced with an explanation of the wrong-scale control (Delta=1 in place of Delta=5 for SW).",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 9 opening",
+    "severity": "MINOR",
+    "issue": "'All the quick modes named below were rerun' was vague (referee1_check and search/check.py are not quick modes). It now names the four scripts. I reran all four today and all exited 0: rigidity check.py about 5 s, referee1_check.py about 22 s, check_existence.py quick, search/check.py with 42,755 checks in about 66 s.",
+    "fixed": true
+   },
+   {
+    "location": "Notation throughout (Secs. 3, 5, 6, 7)",
+    "severity": "MINOR",
+    "issue": "Several symbols were reused with different meanings: f for both 1_S and the falling centre; D for both the entry set and the half-width; B for both the map perm_b and the kernel offset; R_0 and R' next to the map R; delta for both log density and the DFA transition function; x for both the exponent in 2^x and the seed in Cor. 2. Renamed: falling centre gamma, half-width Delta, offset L, n_0 and n', transition function eta, seed n.",
+    "fixed": true
+   },
+   {
+    "location": "Remark 1 (R = gamma + Delta G((x-gamma)/Delta))",
+    "severity": "MINOR",
+    "issue": "The slope lambda was not defined, and the extension of R to Z was left implicit. Both are now defined.",
+    "fixed": true
+   },
+   {
+    "location": "Lemma 2' proof and the sentence after it",
+    "severity": "MINOR",
+    "issue": "The proof contained the repo-internal phrase 'The source of this lemma states ... briefly', and an orphan sentence followed it ('no shift is needed'). Removed.",
+    "fixed": true
+   },
+   {
+    "location": "Remark after Lemma 3a",
+    "severity": "MINOR",
+    "issue": "The phrase 'In the paraphrase of our literature check' was replaced by '(we paraphrase)'.",
+    "fixed": true
+   },
+   {
+    "location": "Lemma angle, case y=0",
+    "severity": "GAP",
+    "issue": "The step from Phi(Lambda) being the whole circle to Leb(Lambda) >= 1/x needs the inequality Leb(Phi(E)) <= x Leb(E), which was not stated. Added.",
+    "fixed": true
+   },
+   {
+    "location": "Lemma sig statement",
+    "severity": "MINOR",
+    "issue": "Section 6 fixes b=2^x3^y, but Lemma sig is for any base b. It now says that theta and Lambda are taken in that base b.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 2.1, log density",
+    "severity": "MINOR",
+    "issue": "The base of log was not specified, while the constant pi(t)/((P+1) ln b) assumes the natural log. Now stated.",
+    "fixed": true
+   },
+   {
+    "location": "Thm 3 (residue blocks), proof",
+    "severity": "GAP",
+    "issue": "The proof showed only one inclusion for Gamma = {lambda x + t}. Added the reverse inclusion (Gamma contains all translations in gZ/m and every linear part in <2,3>).",
+    "fixed": true
+   },
+   {
+    "location": "Lemma N(c), proof",
+    "severity": "MINOR",
+    "issue": "After inflating the DFA, its states must be renumbered in BFS order to be in normal form. Now said.",
+    "fixed": true
+   },
+   {
+    "location": "Conjecture C1, evidence",
+    "severity": "MINOR",
+    "issue": "The 'fourteen cases' include base 5, which the conjecture does not concern. Made explicit.",
+    "fixed": true
+   },
+   {
+    "location": "Bibliography [ERW]",
+    "severity": "CITATION",
+    "issue": "Added the journal venue the literature report gives (LMCS 2025), marked as known from a search snippet.",
+    "fixed": true
+   },
+   {
+    "location": "Bibliography [DP26]",
+    "severity": "CITATION",
+    "issue": "The authors' first names or initials are missing. Not looked up, because the rules forbid putting personal names into searches.",
+    "fixed": false
+   },
+   {
+    "location": "Konieczny Theorem B (Sec. 5, bibliography)",
+    "severity": "CITATION",
+    "issue": "The quote matches arXiv v1 exactly, as the literature report confirms, and the paper labels the theorem published and refereed (Acta Arith. 211). The theorem's number and wording in the journal version are still unchecked, and its proof is unchecked. The paper states both honestly; they cannot be fixed without access to the journal.",
+    "fixed": false
+   },
+   {
+    "location": "Related work: Venturini, Conway, Klarner, UZS15, AS03, BHMV94",
+    "severity": "CITATION",
+    "issue": "These sources were not consulted directly (they come from annotations, snippets or memory). The paper says so for each one. Priority of Lemma 5 and Thm 3 over Venturini 1992 is still unknown, and the paper says so in Sec. 10.",
+    "fixed": false
+   }
+  ],
+  "ready_for_human_reader": true,
+  "summary": "The paper is ready to show a human mathematician, provided it is presented as resting on Konieczny's Theorem B, which the paper says plainly. I read every proof line by line against census/round7/rigidity/rigidity_theorem.md, census/round8/existence/THEORY.md, census/round7/search/README.md and the referee reports, and against census/round9/literature/rigidity.md. No theorem statement in the paper is wrong, and no hypothesis is missing compared with the sources.\n\nWhat I checked by hand:\n- Table 1 (centres, falling centre, half-width): recomputed for all twelve maps; correct.\n- The forward and backward cylinder bounds, Lemmas 3a to 3c, Theorem D, the bridge lemmas, Lemma 5 and Theorem 3, the angle and significand lemmas, the assembly of the main theorem, Proposition F's inequalities, and Lemma N: all correct.\n- Numbers (cycles, the orbit of 8, Table 2, the SAT bounds, 5/36, 21/36, 0.139 to 0.039, 513, 4.68): all agree with the sources and logs.\n- Novelty: the claims match the literature report's boundary, and credit to Venturini, Albayrak-Bell, Byszewski-Konieczny, Shallit-Wilson and Buchi-Bruyere is given. Nothing is called proved that the sources label as evidence or open; the SW two-block case that round 7 called evidence is proved in round 8 (Theorem 2).\n\nThe most serious problems were:\n- The claim that the density of G^K(C) is constant in K, which is false for small K (corrected to K >= level of C).\n- A wrong description of which census rows the quick mode reruns.\n- A wording slip in the partition step of Lemma 2.\n- Two overclaims: that only one external theorem is used, and an invalid inference in the base-5 open-problem discussion.\n- Several clashes of notation.\nAll of these are fixed in /home/riv/Code/collatz/output/tex/automatic_invariant_sets_1932.tex.\n\nThe paper compiles cleanly (two passes, no warnings, 18 pages) to /home/riv/Code/collatz/output/pdf/automatic_invariant_sets_1932.pdf. I reran the four check scripts the paper names; all exited 0.\n\nLeft open:\n- Initials for the Dhiman-Pandey reference.\n- The journal numbering of Konieczny's Theorem B.\n- Priority relative to Venturini 1992.\nThe paper discloses all three. Nothing was committed, and no background jobs are running."
+ },
+ "research:r112_prepare": {
+  "driver": "/home/riv/Code/collatz/census/round9/r112/run_r112.sh",
+  "validation": "The job is ready but not run: 5 of 504 chunks are finished, as the validation sample. Nothing is running and nothing was committed.\n\n**Bound.** NMAX = max_{r<=112} N0(r) = 2,116,332,363,182. It is attained at r = 112 through the convergent q = 397,573,379, with Lmax(112) = 5.11e18. N0(95) is unchanged at 112,868,648,266; from r = 96 on, N0 jumps to 1.81e12.\n\n**check_bounds.py exits 0 (output in validation/check_bounds.out).**\n- tables_95.h and tables_112.h regenerate byte-identically, and tables_95.h is identical to round8's.\n- The independent recomputation of N0 copied from REFEREE1 (integer-series theta, fixed-point Lb, bisection Matveev cutoff) gives exactly the same NMAX, and the same N0(r) and limiting q for every r from 96 to 112.\n- THR/QK are sound for R0 = 112, 304 REM entries and 400 REM2 samples are no smaller than exact values, and three deliberate errors are each detected.\n\n**Old results.** enum95, rebuilt from this folder's source, reproduces three round8 r95 chunks byte for byte: [2, 1e9+2), [57e9+2, 58e9+2) and the last chunk.\n\n**New job on the old range.** enum112 on chunks 000, 057 and 100 (each a union of r95 chunks) finds the same cycles as r95. Its counts satisfy drop112 >= drop95 and prune112 <= prune95 + full95, as expected since a higher run cap prunes less.\n\n**Sample.** Chunks 000, 057, 100, 300 and 503 ran through the real driver in 1075 s, one at a time:\n\n| chunk | range | time | s per 1e8 candidates |\n|---|---|---|---|\n| 000 | [2, 1e9+2) | 182 s | 18.2 |\n| 057 | 1e9 chunk at 5.7e10 | 141 s | 14.1 (machine load about 12) |\n| 100 | 5e9 chunk at 1e11 | 362 s | 7.2 |\n| 300 | 5e9 chunk at 1.1e12 | 307 s | 6.1 |\n| 503 | last chunk, 1.33e9 | 83 s | 6.2 |\n\nThere were 0 overflows, and the only cycles found have minima 2, 4 and 44. `verify_r112.py --partial` exits 0 and `--selftest` catches all six deliberate errors.\n\n**Driver test (on a scratch copy).** Background start, kill mid-chunk (no enumerator left, partial files removed), graceful stop, resume, a deliberately altered output being re-run, and skipping of finished chunks all worked.\n\n**Projection.** About 37-44 CPU-hours in total (1.5-1.8 CPU-days, less than round8's 3-day estimate). `status` gives 41.3 CPU-h remaining, about 10-11 h wall with 4 free cores. Chunks take about 6-7 min alone, well under 20 min.",
+  "summary": "I prepared and validated the job in /home/riv/Code/collatz/census/round9/r112/, but did not launch it; nothing is running.\n\n**Files**\n- **Bounds and tables:** cf.py, bounds.py and gen_tables.py are copied unchanged from round8. tables_112.h and tables_95.h are regenerated from them.\n- **Enumerator:** enum_cycles.c is round8's, with the table header chosen at compile time and an argument check added. enum112 and enum95 are the compiled binaries.\n- **check_bounds.py:** checks the r <= 112 tables, including the independent recomputation of the bound.\n- **make_chunks.py and chunks.txt:** 504 chunks covering [2, 2116332363183). Below 1e11+2 they are 1e9 each and line up with round8's r95 chunks; above that they are 5e9 each.\n- **run_r112.sh:** commands start, run, only, stop, kill and status. It runs at most 4 processes, each started with \"ulimit -v 2000000; nice -n 19\". Each finished chunk is appended to progress.txt with its counts, SHA-256 and time, under a lock. A chunk counts as done only if its last record, the file checksum and its RANGE line agree, so restarts skip finished chunks and redo anything killed or altered.\n- **verify_r112.py:** checks every chunk's checksum, range and counts, coverage with no gaps or overlaps, overflows, the cycles found (rechecked by exact iteration), and agreement with r95. When everything passes it prints the theorem.\n- **README.md:** how to start, stop, resume and verify, and what the result proves.\n- **validation/:** the r95 reproductions, speed probes, timing.txt and the bounds-check output.\n\n**What the full run will prove.** Every positive cycle with at most 112 runs, other than (1), is (2 3), (4 5 7 9 6) or the 12-cycle through 44. So a cycle through 8 has at least 113 runs. That does not get closer to settling the orbit of 8: round8 Theorem C already shows it would need 193,746,884 runs or more.\n\n**To launch.** Run `./run_r112.sh start` in that folder. Check progress with `./run_r112.sh status`, and when all chunks are done run `python3 verify_r112.py`. The 5 sample chunks are already in progress.txt and will be skipped.",
+  "chunks_total": 504,
+  "projected_cpu_hours": 41
+ },
+ "check:count_law": {
+  "issues": [
+   {
+    "location": "Sec. 1.5 Provenance",
+    "severity": "OVERCLAIM",
+    "issue": "The paper said every source file was 'refereed twice each by independent agents'. That holds for microrange, fourier, funcfield and countlaw_wide. actual_counts.md (the source of Theorem actual and of the H/2 constant in Theorem D) and the split5_3_s27 sections behind Section 6 have no referee report in the repo. The provenance now says so.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 2.3 Numerical evidence, Table 1 and caption",
+    "severity": "ERROR",
+    "issue": "The text described the table as counting sigma(n) > b against 2^m P(b). survive.c and analyse.py actually count sigma >= b (c[b] = #{sigma >= b}) and compare with 2^m times the empirical top-octave frequency of sigma >= b. That is an empirical 2^m P(b-1), not the exact Haar P(b). The text and caption now describe what was computed, and the K7/split5_3 sentence is adjusted to match.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 1.2 (Tao, Inselmann)",
+    "severity": "OVERCLAIM",
+    "issue": "The paper attributed exceptional sets of density O(N^{-D}) and m^{+-eps} accuracy to both theorems, and said the survivors lie in the exceptional sets of both. Tao's exceptional set has logarithmic density zero, and his theorem is about the eventual minimum. Only Inselmann's exceptional set provably contains the survivors, which is also what the literature report says. Reworded.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 7, consequences of Prop. Mod",
+    "severity": "GAP",
+    "issue": "The claim 'E_0 for 3x+1 implies N_tau(X,b) = 0 at b = K log2 X, K > C*' ignores elements of Exc with tau > b, such as the minimum of an unknown long cycle. The source makes the same jump. The inequality now includes the term #{n in Exc : tau(n) > b} and the conclusion is stated under the proviso that 3x+1 has no positive cycle besides {1,2}. The vague 'can certify a count only when XP > 1/2' is now 'B_F < 1 can give a relative error below 1 only when XP(b) > 1/2'.",
+    "fixed": true
+   },
+   {
+    "location": "Remark after Lemma P_G/G1 (the constant h_*)",
+    "severity": "OVERCLAIM",
+    "issue": "The paper listed h/2 = 0.3745 (K7) and 0.4684 (split5_1) as example constants right after saying that only h0/2 is proved for multi-state systems without (Pot). For these two maps the proved constants are h0/2, about 0.370 and 0.464. Both values are now given and labelled.",
+    "fixed": true
+   },
+   {
+    "location": "Remark 'constants and history' after Theorem D",
+    "severity": "ERROR",
+    "issue": "The remark said that between m = 3000 and M = 2^65 'only Theorem C, octave by octave, is available'. But Theorem C was computed only for m <= 3000. The 2^65 figure was computed for the h0 version, not the H version. The every-octave Theorem U also applies there. Corrected.",
+    "fixed": true
+   },
+   {
+    "location": "Intro bullet on Theorems D and actual",
+    "severity": "OVERCLAIM",
+    "issue": "The bullet gave depth log2 X + (H/2 - eta) log2 log2 X for both theorems. Theorem D gives m + (H/2 - eta) log2 M, which can be slightly smaller. Both depths are now stated separately.",
+    "fixed": true
+   },
+   {
+    "location": "Abstract (vi)",
+    "severity": "OVERCLAIM",
+    "issue": "The abstract said the two-ended split5_3 theorem is 'proved in an earlier census note that we reproduce'. Section 6 gives only the statement and proof structure, without re-deriving every constant. Now reads 'whose statement and proof outline we reproduce'.",
+    "fixed": true
+   },
+   {
+    "location": "Abstract (iv)",
+    "severity": "MINOR",
+    "issue": "The table-map version needs the hypotheses (F) and (P), which are checked map by map. The abstract now says so.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 1.1 and after Lemma W (Terras Theorem D)",
+    "severity": "CITATION",
+    "issue": "The paper said the decay rate 'cannot be improved'. Lagarias's Theorem D says 'cannot be substantially improved', and Section 9 of the paper already uses that wording. Made consistent.",
+    "fixed": true
+   },
+   {
+    "location": "Lemma 1 (Terras's identity), proof",
+    "severity": "MINOR",
+    "issue": "The induction was garbled: it introduced s = s0 + 2s' and then argued about 's even'. Rewritten as a clean induction that covers both parities and the bijection.",
+    "fixed": true
+   },
+   {
+    "location": "Prop. 1 (E_0 implies logarithmic bound), proof",
+    "severity": "MINOR",
+    "issue": "The proof gives sigma(n) <= ceil((C*+eta) log2 n), not sigma(n) <= (C*+eta) log2 n as stated. Added a line applying it with eta/2.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 2.1 notation",
+    "severity": "MINOR",
+    "issue": "A_i(n) and tau were defined only for n >= 1, but Theorems R, C and D count over arbitrary integer intervals, including 0. They are now defined for every integer.",
+    "fixed": true
+   },
+   {
+    "location": "Remark after Theorem actual (transfer of Theorem C)",
+    "severity": "MINOR",
+    "issue": "The claim that 'the brackets of Theorem C transfer exactly' did not address n = 0 (tau(0) = 1, sigma(0) = infinity) or the restriction to positive intervals. Now explicit: the brackets transfer to N_sigma([1,2^m), b), with the correction +1 for 3x+1.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 3, sibling certificates",
+    "severity": "MINOR",
+    "issue": "The comparison value 0.0048 for delta = 1 is the K = 24 value, not the K = 28 value of Table 2. Now stated.",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 5, text after Theorem U",
+    "severity": "ERROR",
+    "issue": "The text said 'For m=1 the trivial sandwich' where the parameter is j (notation clash with the source). It also said the observed deviations were 'below 0.146 D'' at b = 22..30, but the source gives a maximum of 0.146 D' over b = 14..30. Both corrected.",
+    "fixed": true
+   },
+   {
+    "location": "Theorem F3' proof",
+    "severity": "MINOR",
+    "issue": "The block with i = b (X = 2^b) was not covered. Added: its deviation is 0.",
+    "fixed": true
+   },
+   {
+    "location": "Theorem (Matveev), Sec. 9",
+    "severity": "CITATION",
+    "issue": "The constant 1.4*30^{n+3} n^{4.5} in BMS06 Theorem 9.4 is stated for a real number field. Added 'real' and 'positive elements'. The constants remain marked as quoted from memory. Pages 969-1018 added to BMS06.",
+    "fixed": true
+   },
+   {
+    "location": "Sparre Andersen identity statement, Sec. 9",
+    "severity": "MINOR",
+    "issue": "The wording 'probabilities that all partial sums of length n are positive' was garbled. Replaced by the formal identity sum_n z^n Pr(S_1>0,...,S_n>0) = exp(sum_n z^n Pr(S_n>0)/n).",
+    "fixed": true
+   },
+   {
+    "location": "Sec. 4.4 Remark on Lemma X / notation",
+    "severity": "MINOR",
+    "issue": "The symbols tau_0 and u_r are reused (tau is the stopping time; u_r is a table row and also a multiplier). The collisions are harmless and were left as they are.",
+    "fixed": false
+   },
+   {
+    "location": "Sec. 6 (split5_3 two-ended theorem)",
+    "severity": "GAP",
+    "issue": "The paper reproduces only the proof structure. Constants such as the cutoff M^{3/4} and the exponents in (2) to (5) were not re-derived. The source sections have no referee report in the repo. This is disclosed in the text and cannot be closed by editing.",
+    "fixed": false
+   },
+   {
+    "location": "Sec. 9 / Sec. 10 (verification)",
+    "severity": "MINOR",
+    "issue": "I reran check_exact.py: exit 0, with 491+439+439 = 1369 cases and median width ratio 0.0751 (about 13x narrower), matching the paper. The other 'rerun' claims (allm_bound, check_actual_transfer, funcfield checks) were not re-executed in this review.",
+    "fixed": false
+   }
+  ],
+  "ready_for_human_reader": true,
+  "summary": "I checked /home/riv/Code/collatz/output/tex/count_law_beyond_horizon.tex line by line against its sources: microrange README and actual_counts.md, fourier README, countlaw_wide README and THEORY, the split5_3_s27 sections, CONJECTURE.md with analyse.py and survive.c, and the funcfield theory, as well as the literature report.\n\n**What checks out.**\n- **Statements and hypotheses:** every theorem statement matches its source in content and hypotheses. That covers R, C, D in the H/2 form, the actual-stopping-time theorem, R_G, G1, G1', Lemma X, U, the split5_3 one- and two-ended theorems, F1, F2, Mod, F3', Z, Frobenius and A3.\n- **Proofs I re-derived:**\n  - Theorem R and Lemma P.\n  - Lemma W, including the b >= 28 entropy step.\n  - Lemma F's constant g_K.\n  - Theorem D's counting and exponent arithmetic: K^4 M^{1-2eta/3} <= M^{1-eta/3}.\n  - The sigma/tau transfer.\n  - The tiling argument for arbitrary intervals.\n  - G1's exponent: 1 - 7eta/12.\n  - The A3 bounds.\n\n  All are correct.\n- **Numbers:** every number in Tables 2 and 3 and in Theorems C and U matches the source data.\n- **Novelty and citations:** the novelty claims agree with the literature report, and external theorems are quoted with their status.\n- **Rerun:** I reran check_exact.py; it passed (1369 cases, median bracket about 13x narrower than the sandwich).\n\n**What I fixed in the .tex.**\n- The evidence table was described with the wrong convention. The data count sigma >= b against empirical top-octave frequencies, not sigma > b against the exact P(b).\n- Three overclaims:\n  - the provenance said every source was refereed twice, but actual_counts.md and the split5_3 sections have no referee report;\n  - Tao's and Inselmann's exceptional sets were treated as the same kind of set;\n  - proved and expected depth constants were mixed up for K7 and split5_1.\n- An inaccurate remark about which octaves only Theorem C covers.\n- A gap in the moduli-obstruction consequence: elements of Exc with tau > b were ignored. It is now stated with a proviso.\n- A j/m notation slip and a misquoted b-range for the observed deviations after Theorem U.\n- Smaller items:\n  - Terras's 'substantially improved' wording;\n  - the eta/2 step in Proposition 1;\n  - the induction in Lemma 1;\n  - the n = 0 bookkeeping in the transfer of Theorem C;\n  - the i = b block in F3';\n  - 'real number field' in Matveev's theorem;\n  - the Sparre Andersen formula;\n  - one bibliographic page range.\n\nThe paper compiles cleanly (three pdflatex passes, no errors or overfull boxes). The result is at /home/riv/Code/collatz/output/pdf/count_law_beyond_horizon.pdf. Nothing was committed and no background jobs are left running.\n\n**What remains open.** The split5_3 two-ended theorem is reproduced only in outline, from an unrefereed note. Matveev's constants are quoted from memory. Several 'rerun' claims in the verification section were not re-executed in this review. All of these are disclosed in the text.\n\n**Verdict:** the paper is ready to show to a human mathematician as a carefully hedged draft."
+ },
+ "research:sibling_average": {
+  "theorems": [
+   {
+    "name": "Theorem 1 (exact counting and inheritance)",
+    "statement": "Summing over D <= X prime to 6, sum P_L(D) = sum_{|w|=L} phi6(X/d_w) and sum cyc_L(D) = sum_d new_L(d) phi6(X/d). The cycles of T_D are exactly the sets (D/d)C, where d | D and C is a new cycle of T_d.",
+    "status": "PROVED (checks K1, K2a-b, K3)"
+   },
+   {
+    "name": "Theorem 2 (averages in X)",
+    "statement": "|sum_{D<=X} cyc_L(D) - (X/3) Z_L| <= (2/3) Cyc_L <= (2/3) 3^L/L, where Z_L = sum_d new_L(d)/d = (1/L) sum over primitive words of 1/d_w. So the average number of L-cycles over D <= X is Z_L + O(3^L/(LX)). Also S_L = sum_{m|L} m Z_m.",
+    "status": "PROVED (check K2c)"
+   },
+   {
+    "name": "Theorem 3 (two-sided bounds in L)",
+    "statement": "Z^-_L <= Z_L <= |Div_L|(7/4 + M_L/2), where Z^-_L = (1/L) sum_E |W'_E|/|N_E| and Div_L is the set of divisors of the numbers 3^L - 2^E. The upper bound also holds uniformly in X (constant 5). Asymptotically 2^{-kappa L} L^{-O(1)} <= Z_L <= 2^{(2.13+o(1))L/ln L}, kappa = 1 - H(2 - log2 3) = 0.020930. Z_L >= the number of integer cycles of T of length L, so the gap cannot be closed without settling D = 1.",
+    "status": "PROVED (asymptotic forms quote Matveev and Nicolas-Robin; inequalities checked for L <= 22)"
+   },
+   {
+    "name": "Theorem 4 / Proposition 4.1 (densities)",
+    "statement": "delta_L, the density of D with an L-cycle, exists and satisfies max 1/d <= delta_L <= sum_{d in D_L} 1/d <= Z_L; delta_L = 1 iff T has an integer L-cycle. The density of D with a cycle of length in [23,200] is >= 0.6138 (>= 0.3786 for [50,200], 0.0567 for [100,200], 0.0213 for [150,200]). So 'almost all D have no cycle of length in [23,200]' is false.",
+    "status": "PROVED (rigorous interval inclusion-exclusion, check K4)"
+   },
+   {
+    "name": "Theorem 5 (admissible length)",
+    "statement": "A cycle of exact length L with reduced denominator d has d | 3^L - 2^{L+R}. Hence T_D has no new cycle of length < lambda(D) = min{L : D | 3^L - 2^E, L <= E <= 2L}, and lambda(D) > log_4 D. {D : lambda(D) <= L1} is exactly the set of divisors of the numbers 3^L - 2^E with L <= L1.",
+    "status": "PROVED (checks K5 and lam_stats.py; all 4654 census cycles consistent)"
+   },
+   {
+    "name": "Theorem 6 (new cycles of almost all D)",
+    "statement": "For any c < 1/(2 ln^2 2) = 1.0407, all but X^{0.961c+o(1)} of the D <= X have no new cycle of length <= c ln D ln ln D. Round 8's F2 reached c' log_3 D.",
+    "status": "PROVED modulo Wigert's divisor bound"
+   },
+   {
+    "name": "Theorem 7 (primes)",
+    "statement": "For prime p, every cycle of T_p of length L < lambda(p) is p times an integer cycle of T. #{p <= X : lambda(p) <= L1} <= pi(Y) + (ln4/lnY) L1(L1+1)(L1+2)/3. Hence for almost all primes (exceptions O(X/ln^4 X)), the cycles of T_p of length <= min(15600, p^{1/3}/ln p) are exactly p x {0, +-1, +-(2 3), +-(4 5 7 9 6), +-44-cycle}. No prime p <= 10^6 is exceptional.",
+    "status": "PROVED"
+   },
+   {
+    "name": "Obstruction (THEORY section 5)",
+    "statement": "If T_d has an L-cycle then so does every T_{kd}. So any bound below 1 for the density of D with a cycle of length >= L0 implies T has no such cycle; 'some T_D has finitely many cycles' implies T has finitely many cycles; sum Z_L < infinity implies the same. The mean Z_L is carried by rare D (multiples of |N_E|).",
+    "status": "PROVED"
+   },
+   {
+    "name": "Explanation of round-8 deviations",
+    "statement": "Of round 8's aggregate deficit (1881 found against 2657 predicted for D <= 1000, 23 <= L <= 200), 729.8 of the 776.1 missing cycles is the d=1 term: the model's 2.19 expected integer cycles of T, inherited by all 333 D. Another 198 comes from T_11 and T_23 through their multiples. New cycles alone: 1099 against 1042. Round 8's ratios 0.85-4.1 for L <= 22 come from power words (11-77% of S_L) and discrete integer cycles; the d > 1000 part matches the uniform model at each L (e.g. 0.1239 against 0.1240 at L=13). 7 of the 8 under-represented D are multiples of 11 or 23. lambda(D) has median 0.82 sqrt(D) (1.13 sqrt(p) for primes, heuristic 1.18).",
+    "status": "EVIDENCE (exact bookkeeping on the round-8 data)"
+   }
+  ],
+  "summary": "I set up /home/riv/Code/collatz/census/round9/sibling_average/ with README.md (results table and honest limits) and THEORY.md (proofs, PROVED/EVIDENCE/OPEN labels). check.py runs checks K1-K7 and exits 0; it takes about 2 s. K6 is a set of negative controls showing the checks can fail.\n\nTarget (1) is done:\n- exact counting identities;\n- the asymptotic in X with an explicit error term;\n- two-sided bounds in L: 2^{-0.0209 L} up to poly(L) factors, against 2^{O(L/log L)};\n- densities delta_L, with rigorous intervals for L <= 22.\n\nTarget (2) in its literal form is answered negatively:\n- At least 61% of D have a cycle of length in [23,200] (proved).\n- Any 'almost all D' statement about all cycles of length >= L0 is at least as hard as the same statement for D = 1, because every T_D inherits the cycles of each T_d with d | D.\n\nWhat is proved instead:\n- T_D has no new cycle of length < lambda(D).\n- Almost all D have no new cycle of length <= 1.04 ln D ln ln D (round 8 reached c' log_3 D).\n- For almost all primes p, every cycle of T_p of length <= p^{1/3}/ln p is p times an integer cycle of T.\n\nTarget (3): round 8's systematic deviations are explained by inheritance from d = 1, 11 and 23, by power words, and by the discrete integer-cycle count. The d > 1000 part of the exact average matches the uniform model closely.\n\nNone of this says anything about D = 1 or the orbit of 8; the README states this. Nothing was committed, and no background jobs are left running.\n\nNew code: common.py, tables.py, asym.py, lam.c (with its binary lam), lam_stats.py and check.py. Outputs are in out/: tables.txt, asym.txt, lam_stats.txt, check.txt, and lam_D1e6_L5000.txt (about 5 MB).",
+  "blocking_points": "These would turn into proofs about D = 1, so the family approach cannot reach them:\n- an upper bound below 1 for the density of D with cycles of length >= L0;\n- 'finitely many cycles for almost all D'.\n\nStill open:\n- a rigorous equidistribution of C_w modulo large divisors of 3^L - 2^E;\n- the exponents 1/2 in Theorems 6-7 (proved: ln D ln ln D for composite D, p^{1/3} for primes).\n\nQuoted without rechecking here: Wigert's divisor bound and the Nicolas-Robin constant 1.5379 (from memory). Matveev's bound is quoted with the statement checked in round 8."
+ },
+ "referee:sibling_average": {
+  "verdicts": [
+   {
+    "claim": "Thm 1: exact counting P_L(D)=#{w: d_w|D}, sum over D<=X equals sum_w phi6(X/d_w), and inheritance of cycles from divisors",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived, including a direct 3-adic proof that r_w follows w. R1/R2 check it by direct iteration of T_D on all |n|<D*4^L (D<=61, L<=7) without using words. All 4654 census lines were re-iterated."
+   },
+   {
+    "claim": "Thm 2: |sum_{D<=X} cyc_L(D) - X Z_L/3| <= (2/3) Cyc_L",
+    "verdict": "CONFIRMED",
+    "detail": "Proof correct. The bound is sharp: equality at L=1, X=1 (my worst ratio 0.667; the author's 0.43 used X>=70)."
+   },
+   {
+    "claim": "Thm 3(a)(b): Z^-_L <= Z_L <= U_L; average over D<=X at most 5 U_L",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Rise-distortion bound and mixed-cycle argument re-derived. The per-d bound new_L(d) <= (d/2)(1+M_L)+d/4+1 holds for all d with L<=12. Fix: README row 3 says 'the upper bound also holds uniformly in X' but omits the factor 5 (THEORY has 5 U_L for X>=5)."
+   },
+   {
+    "claim": "Thm 3(c): explicit two-sided bounds on Z^-_L for L>=10",
+    "verdict": "CONFIRMED",
+    "detail": "Case analysis, |H'-1|<=1.087<=1.1 and the constants 2.15 and 4.3 all checked. Holds numerically for 10<=L<=400. kappa=0.0209300 (the asym.py docstring has the typo 0.020935)."
+   },
+   {
+    "claim": "Thm 3(d): 2^{-kappa L}L^{-O(1)} <= Z_L <= 2^{(2.13+o(1))L/ln L}",
+    "verdict": "CONFIRMED",
+    "detail": "Valid given the quoted Matveev form (round 8) and the Nicolas-Robin bound (1.5379 ln4 = 2.132). Remark: Wigert alone gives the sharper 1.386 L/ln L."
+   },
+   {
+    "claim": "3': the gap cannot be closed; sum Z_L < inf implies T has finitely many cycles",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Logic correct. Fix: it must say finitely many INTEGER cycles, since T has Cyc_L cycles of each length on Q_(6)."
+   },
+   {
+    "claim": "Thm 4 and Table 3 (delta_L bounds)",
+    "verdict": "CONFIRMED",
+    "detail": "Proofs correct. Table 3 reproduced from my own enumeration for L<=15. The exact delta_L from the full D_L (L<=12) lies inside each printed interval, e.g. delta_7=0.064498, delta_11=0.208393."
+   },
+   {
+    "claim": "Prop 4.1: density of D with a cycle of length in [L0,200] >= 0.6138/0.5885/0.3786/0.2678/0.0567/0.0213",
+    "verdict": "CONFIRMED",
+    "detail": "All census witnesses re-verified by iteration. An independent exact density computation (valuation recursion with CRT, checked against a sieve up to 2e8) gives 0.63159/0.60169/0.39129/0.26809/0.05673/0.02134. All stated bounds hold and are conservative; the L0=23 bound can be raised to 63.15%."
+   },
+   {
+    "claim": "Thm 5: d | 3^L-2^{L+R}, L >= lambda(d) > log_4 d; size bound Delta(L1)",
+    "verdict": "CONFIRMED",
+    "detail": "{D<=1e6: lambda<=25} recomputed from divisors of the N_E with my own Pollard rho. It equals the lam.c file in both directions (1488 values), and 300 random D were brute-forced."
+   },
+   {
+    "claim": "Thm 6: new cycles of length <= c ln D ln ln D for all but X^{0.961c+o(1)} D, c<1.0407; Nicolas-Robin variant c<0.676; data 473",
+    "verdict": "CONFIRMED",
+    "detail": "Exponent chain re-derived (modulo Wigert, a classical theorem). The counts 473/26/0 were reproduced independently."
+   },
+   {
+    "claim": "Thm 7: primes; O(X/ln^4 X) exceptions; none up to 10^6",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "(a)(b)(c) correct, and the numeric bound and 'no exceptional prime <= 1e6' were reproduced. Fixes: g=p^{1/3}/ln p is not nondecreasing for p<20, which is harmless. The 'exactly p*{...}' list must be restricted to lengths within the bound: the 44-cycle counts only for p >~ 6.5e6 and (4 5 7 9 6) only for p >~ 2.3e5."
+   },
+   {
+    "claim": "Cor 7.1 and Section 5 (exact obstruction)",
+    "verdict": "CONFIRMED",
+    "detail": "Union-bound argument and the implications to D=1 are correct; 5(d) identity is correct."
+   },
+   {
+    "claim": "EVIDENCE items 8-11 (Tables 1,2,4,6, lambda statistics)",
+    "verdict": "CONFIRMED",
+    "detail": "Reproduced: Table 1/2 for L<=15, model value 0.12399 at L=13, totals 1881/1099, h(1)=2.1915, 163 d with no new cycle, 7 of the 8 D, 106/48 primes. Minor: the lambda/sqrt(D) quartiles exclude the 1586 D with lambda>5000, so the median is very slightly low."
+   },
+   {
+    "claim": "Nothing claimed about D=1 or the orbit of 8",
+    "verdict": "CONFIRMED",
+    "detail": "D=1 appears only as quoted round-8 facts, as implications, and in the d=1 table column. The orbit of 8 appears only in the disclaimer."
+   }
+  ],
+  "overall": "Every PROVED item checks out. Four wording fixes are needed: README row 3 must include the factor 5 for the uniform-in-X bound; Section 2 and README 3' must say 'integer cycles'; and Thm 7(c) needs the monotonicity caveat and the length restriction on its list of cycles. Prop 4.1's bounds are valid but conservative; the exact density of multiples is 0.63159 at L0=23. The numbers were recomputed independently: words up to L=15, direct iteration of T_D, the lambda sets, census re-iteration and exact densities. Nothing is claimed about D=1 or the orbit of 8. referee_check.py (independent of common.py, can fail, with negative controls) exits 0, and the author's check.py also exits 0. Files: /home/riv/Code/collatz/census/round9/sibling_average/referee_check.py and /home/riv/Code/collatz/census/round9/sibling_average/REFEREE.md. No author files were edited, nothing was committed, and no background jobs are left running."
+ }
+}

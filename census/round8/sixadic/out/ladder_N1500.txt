@@ -1,0 +1,5 @@
+p_plus: 0.236891833789 <= p_plus <= 0.236891833789  (N=1500, exact rationals)
+p_minus: 0.210136239317 <= p_minus <= 0.210136239317  (N=1500, exact rationals)
+mu(W) in [0.049779559077, 0.049779559077]
+Monte Carlo through T on Z_3 x Z_2 (horizon 150, 20000 samples): 0.0484 +- 0.0015
+CONSISTENT

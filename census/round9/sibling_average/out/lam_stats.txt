@@ -1,0 +1,15 @@
+L1=  6: #{D<=1e6: lambda(D)<=L1} = 36, #divisors of the N_E (<=1e6) = 36  OK
+L1= 12: #{D<=1e6: lambda(D)<=L1} = 272, #divisors of the N_E (<=1e6) = 272  OK
+L1= 18: #{D<=1e6: lambda(D)<=L1} = 757, #divisors of the N_E (<=1e6) = 757  OK
+L1= 24: #{D<=1e6: lambda(D)<=L1} = 1450, #divisors of the N_E (<=1e6) = 1450  OK
+cycle census: 4654 cycle lines, every reduced denominator d divides 3^L-2^(L+R) and L >= lambda(d): OK
+primes 5<=p<=1000: 166; with a new cycle of length <= 200: 106; of these the shortest new cycle has length exactly lambda(p): 48
+   examples (p, lambda(p), shortest new cycle): [(5, 2, 3), (7, 2, 2), (11, 3, 3), (13, 4, 5), (17, 4, 4), (19, 3, 41), (23, 5, 7), (29, 7, 8), (31, 6, 6), (37, 3, 3), (41, 10, 10), (43, 6, 6)]
+primes <=   10000:   1227;  lambda(p) <= p^(1/3)/ln p:     0 (proved bound     27.4);  lambda(p) <= log_3 p: 3
+primes <=  100000:   9590;  lambda(p) <= p^(1/3)/ln p:     0 (proved bound     74.6);  lambda(p) <= log_3 p: 5
+primes <= 1000000:  78496;  lambda(p) <= p^(1/3)/ln p:     0 (proved bound    201.7);  lambda(p) <= log_3 p: 7
+D <=   10000 (prime to 6, >1):   3332;  lambda(D) <= 0.67 lnD lnlnD:    74;  <= log_3 D:    9;  <= log_4 D: 0
+D <=  100000 (prime to 6, >1):  33332;  lambda(D) <= 0.67 lnD lnlnD:   205;  <= log_3 D:   16;  <= log_4 D: 0
+D <= 1000000 (prime to 6, >1): 333332;  lambda(D) <= 0.67 lnD lnlnD:   473;  <= log_3 D:   26;  <= log_4 D: 0
+lambda(D)/sqrt(D) for 100000 < D <= 1000000: quartiles 0.481 0.817 1.268, min 0.0101; lambda > 5000 for 1586 D
+   primes only: quartiles 0.741 1.134 1.603

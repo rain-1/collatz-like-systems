@@ -1,0 +1,7 @@
+self-tests: 168 positive rational cycles of length <= 8, the cycles through 4 and 44, shadows of 8 with periods [183, 16689, 24663]; 73283 (cycle, split) tests, 30912 of them with V >= 1 (lemma not silent), failures 0
+Nf = Nb = 8000000, bits(X_f) = 651931, bits(X_b) = 678566
+scanned M = 1..2749420 (V(M) >= 3)
+first M not excluded: 2749325  -> every period L < 18749325 is excluded
+number of M not excluded in the scanned range: 86
+the first 40 of them: [2749325, 2749332, 2749335, 2749337, 2749339, 2749340, 2749341, 2749342, 2749343, 2749344, 2749345, 2749346, 2749347, 2749348, 2749349, 2749350, 2749351, 2749352, 2749353, 2749354, 2749355, 2749356, 2749357, 2749358, 2749359, 2749360, 2749361, 2749362, 2749363, 2749364, 2749365, 2749366, 2749367, 2749368, 2749369, 2749370, 2749371, 2749372, 2749373, 2749374]
+smallest dist(D(M), Z) over the excluded range M = 1..2749324: 1.6522e-08 (at M = 336290)
