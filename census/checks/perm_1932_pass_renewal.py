@@ -55,8 +55,20 @@ def affine(word):
 
 
 def check_integer_step(digits):
-    counts = passes(digits)
-    assert (sum(counts[:10000]), sum(counts[:20000])) == (144, 235)
+    checkpoints = {10000: 144, 20000: 235, 40000: 429, 80000: 770,
+                   160000: 1365, 320000: 2758}
+    flags = passes(digits)
+    assert len(flags) == max(checkpoints)
+    total = 0
+    peak_count, peak_length = 0, 1
+    for n, passed in enumerate(flags, 1):
+        total += passed
+        if n in checkpoints:
+            assert total == checkpoints[n]
+        if n >= 10000 and total * peak_length > peak_count * n:
+            peak_count, peak_length = total, n
+    assert (peak_count, peak_length) == (194, 13013)
+    assert 125 * peak_count < 8 * peak_length
     assert [i for i, good in enumerate(periodic_passes(ANCHOR)) if good] == [4]
     cycle, endpoint = follow(44, 12)
     assert endpoint == 44 and sum(periodic_passes(cycle)) == 3
@@ -67,7 +79,7 @@ def check_integer_step(digits):
     assert 2**103 < 3**65  # alpha < 27/65
     assert (Fraction(8, 125)-Fraction(1, 250)-Fraction(27, 65*7))*4096 > 2
     assert 4**7 > 4725 and 9*139 < 4725
-    print("Integer 8: 144 and 235 passes at 10,000 and 20,000. A single 44 spell explains at most 576 new passes.")
+    print("Integer 8: every prefix from 10,000 through 320,000 is good. Peak rate: 194/13013.")
 
 
 def check_class_bound():
@@ -126,7 +138,7 @@ def check_permanent_failure(digits):
 
 
 if __name__ == "__main__":
-    digits, _ = follow(8, 20000+K-1)
+    digits, _ = follow(8, 320000+K-1)
     check_integer_step(digits)
     check_class_bound()
     check_balanced_anchor()

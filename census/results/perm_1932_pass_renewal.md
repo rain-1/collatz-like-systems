@@ -2,7 +2,15 @@
 
 Use the permutation $T(3q)=2q$, $T(3q+1)=4q+1$, $T(3q+2)=4q+3$ and put $x_i=T^i(8)$. The digit at position $i$ is $x_i\bmod3$. Fix $k=128$. A position **passes** when, for every $1\le j\le k$, the first $j$ steps from that position have fall fraction strictly above $3/8$. A fall is a step with digit zero. Write $P_x(N)$ for the number of passing positions among the first $N$ from $x$, and abbreviate $P_8$ to $P$. Put $q=8/125=0.064$. A prefix is **good** when $P(N)\le qN$. This definition uses $N+k-1$ branch digits.
 
-Arbitrarily long good prefixes would prove escape. In fact the one-lap pass frequency of any cycle through 8 would exceed $(8\log_2(4/3)-3)/5>q$. From a known good prefix, finding another at least twice as long, at every stage, would suffice. The first step works: $P(10000)=144$ and $P(20000)=235$. The unrestricted induction step remains open. [Cycle-frequency bound](perm_1932_critical_weight.md) · [Exact checker](../checks/perm_1932_pass_renewal.py)
+Arbitrarily long good prefixes would prove escape. In fact the one-lap pass frequency of any cycle through 8 would exceed $(8\log_2(4/3)-3)/5>q$. From a known good prefix, finding another at least twice as long, at every stage, would suffice. The unrestricted induction step remains open. [Cycle-frequency bound](perm_1932_critical_weight.md) · [Exact checker](../checks/perm_1932_pass_renewal.py)
+
+**Exact doublings from 8.** Starting from $P(10000)=144$, the cumulative counts are
+
+| Prefix length | 20,000 | 40,000 | 80,000 | 160,000 | 320,000 |
+|---|---:|---:|---:|---:|---:|
+| Passing positions | 235 | 429 | 770 | 1,365 | 2,758 |
+
+Every prefix length from 10,000 through 320,000 meets the 6.40% cutoff. The highest rate on this interval is $194/13013$, first attained at length 13,013. The computation includes the 127 extra branch digits needed to decide the final window.
 
 ## What integrality buys at a doubling step
 
