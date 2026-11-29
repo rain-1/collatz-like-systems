@@ -50,16 +50,9 @@ def check_seed():
     print("8: no return through 65,536; backward weight 23,078 at 9,158 positions.")
 
 
-def check_cycle_classification():
-    assert 26000 * (3**53 - 2**84) > 53 * 3**53
-    assert 24000 * (2**233 - 3**147) > 147 * 2**233
-    # exp(11) > (27/10)^11 > 1 + 3*32768/2.
-    assert 27**11 > (1 + 3 * 32768 // 2) * 10**11
-    assert Fraction(1, 8) + Fraction(11, 12) < Fraction(32768, 30000)
-    assert 27**12 > (1 + 4 * 32768) * 10**12
-    assert Fraction(1, 3) + 1 < Fraction(32768, 24000)
+def cycles_in_rectangle(maximum_minimum, maximum_period):
     cycles = {}
-    for m in range(1, 7501):
+    for m in range(1, maximum_minimum + 1):
         forward = backward = m
         for _ in range(128):
             forward, backward = T(forward), Tinv(backward)
@@ -67,7 +60,7 @@ def check_cycle_classification():
                 break
         else:
             x = m
-            for length in range(1, 32769):
+            for length in range(1, maximum_period + 1):
                 x = Tinv(x)
                 if x < m:
                     break
@@ -77,6 +70,18 @@ def check_cycle_classification():
                     falls = sum(z % 3 == 0 for z in heights[:-1])
                     cycles[m] = length, falls
                     break
+    return cycles
+
+
+def check_cycle_classification():
+    assert 26000 * (3**53 - 2**84) > 53 * 3**53
+    assert 24000 * (2**233 - 3**147) > 147 * 2**233
+    # exp(11) > (27/10)^11 > 1 + 3*32768/2.
+    assert 27**11 > (1 + 3 * 32768 // 2) * 10**11
+    assert Fraction(1, 8) + Fraction(11, 12) < Fraction(32768, 30000)
+    assert 27**12 > (1 + 4 * 32768) * 10**12
+    assert Fraction(1, 3) + 1 < Fraction(32768, 24000)
+    cycles = cycles_in_rectangle(7500, 32768)
     assert cycles == {1: (1, 0), 2: (2, 1), 4: (5, 2), 44: (12, 5)}
     assert [m for m, (h, f) in cycles.items() if 53*f >= 22*h] == [2, 44]
     assert [m for m, (h, f) in cycles.items() if 147*f <= 61*h] == [1, 4]
