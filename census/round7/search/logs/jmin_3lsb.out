@@ -1,0 +1,4 @@
+{"base": 3, "form": "lsb", "data": "orbit", "jmin": [1, 3, 6, 9, 11, 21, 23, 26], "witness_last": {"fwd": 454, "bwd": 195}}
+{"base": 3, "form": "lsb", "data": "random1", "jmin": [1, 3, 7, 9, 14, 18, 22, 28], "witness_last": {"fwd": 727, "bwd": 188}}
+{"base": 3, "form": "lsb", "data": "random2", "jmin": [1, 1, 5, 10, 12, 13, 16, 21], "witness_last": {"fwd": 196, "bwd": 159}}
+{"base": 3, "form": "lsb", "data": "random3", "jmin": [1, 4, 5, 8, 11, 13, 16, 21], "witness_last": {"fwd": 209, "bwd": 174}}

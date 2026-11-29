@@ -1,0 +1,11 @@
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.0}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.1}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.1}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 4, "status": "UNSAT", "iters": 1, "secs": 0.3}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 5, "status": "UNSAT", "iters": 1, "secs": 1.2}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 6, "status": "UNSAT", "iters": 1, "secs": 6.8}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 7, "status": "UNSAT", "iters": 1, "secs": 25.1}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 8, "status": "UNSAT", "iters": 1, "secs": 51.6}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 9, "status": "UNSAT", "iters": 1, "secs": 101.0}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 10, "status": "UNSAT", "iters": 1, "secs": 236.3}
+{"base": 2, "form": "msb", "Z": 200, "N": 3000, "k": 11, "status": "UNSAT", "iters": 1, "secs": 561.3}

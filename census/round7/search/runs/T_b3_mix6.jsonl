@@ -1,0 +1,9 @@
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.03, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.08, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.18, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 4, "status": "UNSAT", "iters": 1, "secs": 0.42, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 5, "status": "UNSAT", "iters": 1, "secs": 0.67, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 6, "status": "UNSAT", "iters": 1, "secs": 3.17, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 7, "status": "UNSAT", "iters": 1, "secs": 11.56, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 8, "status": "UNSAT", "iters": 1, "secs": 34.22, "impls": 3432}
+{"map": "T1932", "base": 3, "form": "mix", "M": 6, "k": 9, "status": "UNSAT", "iters": 1, "secs": 115.24, "impls": 3432}

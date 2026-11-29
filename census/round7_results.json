@@ -1,0 +1,388 @@
+{
+ "work:rigidity": {
+  "folder": "/home/riv/Code/collatz/census/round7/rigidity/",
+  "outcome": "PARTIAL_THEOREM",
+  "theorems": [
+   {
+    "name": "Main Theorem (rigidity in bases 2^x 3^y)",
+    "statement": "Let R be a 3:2 map, meaning R(3q+s)=2^{a_s}q+c_s with {a_s}={1,2,2}, 0<=c_s<2^{a_s}, and the image classes partitioning N0. This class contains G (1932), perm_swap and perm_b. Let b=2^x 3^y with x+y>=1. If S is b-automatic (either digit order, any number of states) and R(S) is contained in S, then S=(P minus F2) union F1. Here P is an R-invariant union of residue classes mod some m coprime to 6, and F1, F2 are finite unions of R-cycles. For G and perm_b, P is empty or everything. So S is a finite union of cycles or the complement of one, and no automaton in such a base separates 11 from 8. The same holds for every seed, including seed 7 of perm_b.",
+    "status": "PROVED modulo Konieczny, arXiv:2209.09588, Theorem B (statement checked in the source PDF, proof not checked)",
+    "proof_file": "/home/riv/Code/collatz/census/round7/rigidity/rigidity_theorem.md",
+    "check_file": "/home/riv/Code/collatz/census/round7/rigidity/check_cylinders.py"
+   },
+   {
+    "name": "Theorem D (entry set has density zero, every base)",
+    "statement": "For any base b>=2 and any b-automatic S with R(S) contained in S, the entry set D={n not in S: R(n) in S} has natural density zero. Equivalently 1_S o R agrees with 1_S off a density-zero set.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round7/rigidity/rigidity_theorem.md",
+    "check_file": "/home/riv/Code/collatz/census/round7/rigidity/check_cylinders.py"
+   },
+   {
+    "name": "Lemma 7 (angle lemma, new)",
+    "statement": "In base b=2^x 3^y, any infinite set A closed under R or under R^{-1} has limiting log_b-angles of Lebesgue measure at least 1/(y(x+2y)) when y>=1, and at least 1/x when y=0.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round7/rigidity/rigidity_theorem.md",
+    "check_file": "/home/riv/Code/collatz/census/round7/rigidity/check_cylinders.py"
+   },
+   {
+    "name": "Lemma 8 (new)",
+    "statement": "A b-automatic set whose limiting significands have positive Lebesgue measure has positive upper density.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round7/rigidity/rigidity_theorem.md"
+   },
+   {
+    "name": "Lemma 6 (periodic invariant sets)",
+    "statement": "If p is periodic with p o R=p, then its least period m is coprime to 6 and p is constant on the blocks of the residue graph x~psi_s(x). For G and perm_b the graph is connected for every m. For perm_swap it is connected whenever 5 does not divide m.",
+    "status": "PROVED (for perm_swap with 5|m: two blocks, 5Z/m and the rest, EVIDENCE for m<=400)",
+    "proof_file": "/home/riv/Code/collatz/census/round7/rigidity/rigidity_theorem.md",
+    "check_file": "/home/riv/Code/collatz/census/round7/rigidity/check_cylinders.py"
+   },
+   {
+    "name": "Proposition F (finite entry set, classical Cobham only)",
+    "statement": "If S is 2^x3^y-automatic, forward closed and has finite D, then the Main Theorem's conclusion holds and D is empty. The proof uses only classical Cobham, not Konieczny or Lemma 7.",
+    "status": "PROVED (Cobham quoted from memory)",
+    "proof_file": "/home/riv/Code/collatz/census/round7/rigidity/rigidity_theorem.md"
+   },
+   {
+    "name": "Neighbour and known-separator failure analysis",
+    "statement": "Each map with a known separator violates a named hypothesis. swT9_15: the separator's entry set has density 5/36 and dens Q^K(D) decreases, because the weights identity (W) fails. swT2_8, swT9 and perm12 are not 3:2 maps (perm12's separator entry set has density 1/12). shiftT J is not surjective, so its cofinite separator breaks Lemma 0. F_t is 2-to-1, which breaks Lemma 1. perm_b and perm_swap are in the class.",
+    "status": "PROVED (finite facts checked exactly)",
+    "check_file": "/home/riv/Code/collatz/census/round7/rigidity/check_neighbours.py"
+   },
+   {
+    "name": "Small-automaton census",
+    "statement": "Every DFA that is forward closed under G on [1,N] accepts, on that window, a union of the four known cycles or its complement.",
+    "status": "EVIDENCE",
+    "check_file": "/home/riv/Code/collatz/census/round7/rigidity/check_small_automata.py"
+   }
+  ],
+  "search_bounds": "The exhaustive DFA census (small_automata.c) found no nontrivial survivor in any of these runs: base 2 with up to 4 states, msd and lsd, N=16384; base 3 with 3 states, msd and lsd (N=6561, and N=19683 msd); base 3 with 4 states, msd, N=6561 (268,435,456 automata); base 4 with 3 states msd; bases 6 and 9 with 2 states. A self-test with n->n+2 does find nontrivial survivors, so the classifier can fail. Base 12 with 2 states and base 2 with 5 states did not finish within 25 minutes and are not reported. The cylinder and weights identities were checked to depth 9, and the residue-graph blocks for m<=400.",
+  "blocking_points": "1) Bases with a prime factor p>=5 (5, 10, 15, 30, ...). Theorem D still gives 1_S o G ~ 1_S, but the base change (Lemma 4) never produces the factor p^a of b-kernel classes. So no second, independent base is available for Konieczny. Lemma 7 also fails there: log_b(2/3), log_b(4/3) and 1 are rationally independent, and a closed set that needs only one of two successor rotations can avoid an arc. 2) Boolean combinations of sets automatic in different bases are not covered. 3) perm_swap's invariant periodic sets for 5|m are classified only for m<=400. 4) swT9 (CLS-055) and the other swap neighbours are not 3:2 maps, and (W) fails for them, so they are not covered. 5) The main theorem depends on Konieczny's Theorem B, whose proof I did not check. The standard automata facts used (kernel criterion, Buchi-Bruyere closure, classical Cobham) are quoted from memory. Nobody has refereed the work.",
+  "summary": "I extended the earlier codex notes in the repo (output/pdf/binary_invariant_classification.pdf, base 2; output/tex/smooth_base_invariants.tex, density-only in base 2^x3^y) to an exact rigidity theorem in every base 2^x3^y, including 3, 6, 9 and 12. If a b-automatic set is forward closed under the 1932 map G, it is a finite union of cycles or the complement of one. So no automatic separator of 11 from 8 exists in these bases, at any number of states and in either digit order.\n\nThe steps are as follows. First, the entry set has density zero in every base (Theorem D: cylinder weight conservation plus an even-filling lemma). Second, the backward cylinders give asymptotic 2-automaticity (or 3-automaticity in base 2), and Konieczny's Theorem B then makes 1_S agree almost everywhere with a periodic invariant sequence, which is constant for G. Third, the new step: in base 2^x3^y every infinite forward- or backward-closed set has limiting significands of positive measure (Lemma 7, which reduces to one irrational rotation by log_b 2), and an automatic set with that property has positive density (Lemma 8, via a Lebesgue density point and a full state). This forces the thin side to be finite, hence made of cycles.\n\nThe proof covers all 3:2 maps, including perm_b (so seed 7 has no automatic separator either) and perm_swap (5N0 is invariant). A Konieczny-free version holds when the entry set is finite (Proposition F). Every map with a known separator breaks a named hypothesis; for example, the swT9_15 separator's entry set has density 5/36 because the weights identity fails. Bases with a prime factor of 5 or more remain open, and the place where the argument stalls is identified. The orbit of 8 is untouched. Run `python3 check.py` in the folder; all checks exit 0."
+ },
+ "referee:rigidity": {
+  "verdicts": [
+   {
+    "claim": "Definition 1, Lemma 0, Lemma 1",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived. All 12 3:2 maps found and shown to be bijections (R1)."
+   },
+   {
+    "claim": "Lemma 2 and the weights identity (W)",
+    "verdict": "CONFIRMED",
+    "detail": "Checked by direct iteration (not the author's induction) for all 12 maps, k<=7 (R2)."
+   },
+   {
+    "claim": "Lemma 2' (backward cylinders)",
+    "verdict": "CONFIRMED",
+    "detail": "The bound rho<3^{i+1} re-derived. The coarsest affine classes were found by brute force (R3)."
+   },
+   {
+    "claim": "Lemmas 3a, 3b, 3c and Theorem D (every base)",
+    "verdict": "CONFIRMED",
+    "detail": "Line by line: lifted chain with stationary law pi/M, CRT count, log-density scaling, and a lower bound uniform in K."
+   },
+   {
+    "claim": "Lemma 4, Lemma 4', Step 2 (base change plus Konieczny)",
+    "verdict": "CONFIRMED",
+    "detail": "Affine form R^{-ya}(2^J q+B)=b^a 2^t q+R0 with t<x+2y checked for b in {3,6,12,18,24}, J<=8 (R4). Hypotheses of Theorem B are used correctly."
+   },
+   {
+    "claim": "Konieczny Theorem B quotation",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Matches the arXiv LaTeX source verbatim, as do Definition 1.1, the kernel and the density notion behind 'asymptotically equal'. Fix: say it is an arXiv v1 preprint with no journal version located (unrefereed)."
+   },
+   {
+    "claim": "Lemma 6 (invariant periodic sequences)",
+    "verdict": "CONFIRMED",
+    "detail": "Brute force over all subsets of Z/m, m<=14, for all 12 maps: least periods coprime to 6; G and B give only constants; SW gives exactly 0, 5Z, its complement and N0 (R5)."
+   },
+   {
+    "claim": "Lemma 7 (angle lemma)",
+    "verdict": "CONFIRMED",
+    "detail": "Algebra, irrationality, Weyl/portmanteau step and the measure bound re-derived. The orbit of 8 fills 200/200 log bins in bases 2, 3 and 6."
+   },
+   {
+    "claim": "Lemma 8 (positive measure implies positive upper density)",
+    "verdict": "CONFIRMED",
+    "detail": "Density-point and full-state argument re-derived. The step 'the extension begins with v' and the distinctness of the integers are correct."
+   },
+   {
+    "claim": "Main Theorem",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Complete given Theorem B. Fix the label to 'PROVED modulo an unrefereed preprint'."
+   },
+   {
+    "claim": "Corollary 1 (no 2^x3^y-automatic separator for G or perm_b)",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Correct. Fix: B = tau^{-1} G tau, so perm_b seed 7 is the same problem as G seed 8, not an extra result."
+   },
+   {
+    "claim": "Corollary 2 (SW)",
+    "verdict": "CONFIRMED",
+    "detail": "The PROVED / EVIDENCE split is honest."
+   },
+   {
+    "claim": "Proposition F (Konieczny-free, finite D)",
+    "verdict": "CONFIRMED",
+    "detail": "Exception sets and the growth bounds re-derived. Bounds verified for all maps, n<2e5 (R6). Classical Cobham stated correctly."
+   },
+   {
+    "claim": "Small-automaton census (EVIDENCE)",
+    "verdict": "CONFIRMED",
+    "detail": "Four full rows re-run with the author's C code reproduce the README numbers exactly. My independent numpy re-encoding matches the survivor counts and finds no nontrivial G survivor in bases 2, 3, 4 and 5. Positive controls found: 5N0 for SW, {1,5,9,11} mod 12 for perm12, odd numbers for n+2."
+   },
+   {
+    "claim": "Section 8 neighbour table",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "No lemma forbids a known separator (swT9_15 entry-set density 5/36 recomputed independently). Fix: the swT2_8 separator count and the race_s21 row are not machine-checked despite the 'PROVED (finite facts)' label. 'Lemma 3' should read 'Lemma 1' in check_neighbours.py. Add that Lemmas 7 and 8 do apply to swT9_15 and J and are consistent with them."
+   },
+   {
+    "claim": "Open items and honest limits",
+    "verdict": "CONFIRMED",
+    "detail": "Stall analysis accurate. The orbit of 8 is not overclaimed."
+   }
+  ],
+  "needs_repair": false,
+  "overall": "I found no mathematical error. Every proof in /home/riv/Code/collatz/census/round7/rigidity/rigidity_theorem.md was re-derived line by line and holds. The headline result holds modulo Konieczny's Theorem B: every 2^x3^y-automatic G-forward-closed set is a finite union of cycles or the complement of one, so no such automaton separates 11 from 8. Theorem B is quoted verbatim, but it is an apparently unrefereed arXiv v1 preprint (2209.09588), and the folder should say so. The remaining fixes are labelling only: perm_b is a conjugate of G, two section 8 rows are not machine-checked, and 'Lemma 3' should read 'Lemma 1'. My independent check /home/riv/Code/collatz/census/round7/rigidity/referee1_check.py exits 0 and includes controls that can fail. The author's check.py exits 0, and four full census rows reproduce exactly. The report is /home/riv/Code/collatz/census/round7/rigidity/REFEREE1.md. No author files were edited and nothing was committed."
+ },
+ "work:search": {
+  "folder": "/home/riv/Code/collatz/census/round7/search",
+  "outcome": "PARTIAL_THEOREM",
+  "theorems": [
+   {
+    "name": "Exact invariance checker",
+    "statement": "exact.violation decides exactly whether a base-b automatic set S (MSB, LSB, or mixed form: class mod M, then an MSB DFA on floor(n/M)) satisfies T(S) ⊆ S, and returns a witness otherwise. It works through a finite product of the bounded carries of the affine branches with a least-significant-first acceptor (for MSB, the reversed subset automaton).",
+    "status": "PROVED (argument in README §2); tested against brute force and round-2 autolib",
+    "proof_file": "/home/riv/Code/collatz/census/round7/search/README.md",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/check.py"
+   },
+   {
+    "name": "Pipeline validation",
+    "statement": "The CEGAR search finds separators for perm12_s7, F1-F4, race_s21, swT2_8_s8 (mixed form, M=2304) and fx10 (entry seed, recovering the trap {10,20,21,42,53,55} mod 64), each verified three ways. It returns UNSAT for periodic controls (permswap with seed 8; T with seed 44). Unions of the known cycles and their complements pass the checker; a broken cycle fails.",
+    "status": "PROVED (finite checks)",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/check.py"
+   },
+   {
+    "name": "Bounded non-existence of automatic separators for T",
+    "statement": "No separator for the 1932 map T, seed 8, has a minimal DFA with at most K states, where K = 27/22 (base 2, MSB/LSB), 23/20 (base 3), 21/19 (base 4), 21/17 (base 6), 20/17 (base 12), 20/19 (base 5). Mixed form M=36: 19 (base 2) and 16 (base 3); other M in {6,12,18,72,144}: 8-9.",
+    "status": "PROVED modulo CaDiCaL correctness (no DRAT proofs) and the soundness of the BFS symmetry breaking (tested in check §2b)",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/summarize.py"
+   },
+   {
+    "name": "Lemma A (orbit up-sets)",
+    "statement": "T(S) ⊆ S iff on every orbit S is an up-set in time: empty or all of a cycle; empty, all, or a forward ray of a bi-infinite chain. A separator meets Orb(8) exactly in {T^j(8): j>=1}.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round7/search/README.md"
+   },
+   {
+    "name": "Lemma N (certificate size)",
+    "statement": "N_min(k) is the least N such that no k-state DFA has 11 in L, 8 not in L, and x in L => T(x) in L for all x <= N. (a) If 8 is periodic with cycle C, then N_min(k) <= max C for all k. (b) If the orbit of 8 is infinite, then N_min(<=k) >= k-1 for k >= 13 (base 2 MSB), so it tends to infinity. (c) N_min(k) < infinity iff there is no k-state separator. Consequence: a finite search can never bear on the fate of 8.",
+    "status": "PROVED (finite parts checked in check §9)",
+    "proof_file": "/home/riv/Code/collatz/census/round7/search/README.md",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/check.py"
+   },
+   {
+    "name": "Conjecture C1 (polynomial certificates)",
+    "statement": "For each base 2^x3^y and each digit order, N_min(<=k) <= C k^c. Evidence: N_min(<=k)/k^2 <= 4.7 for all k >= 8 in 14 searched cases, and 0.70 for base 2 MSB at k=27 (N_min = 513). Periodic controls saturate at max(cycle).",
+    "status": "OPEN (EVIDENCE)"
+   },
+   {
+    "name": "Structure of UNSAT cores",
+    "statement": "Irreducible cores at N_min contain implications on the orbit of 8 (about 30-60%), on the known cycles, and on orbits of unknown fate (through 14, 40, 64, 80, 82). Removing the off-orbit implications makes the instances 10-50 times harder. With labels only, the orbit behaves like random data of the same bit lengths (J_min rows).",
+    "status": "EVIDENCE",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/core_classes.py"
+   },
+   {
+    "name": "Wandering sets (F2)",
+    "statement": "Under a dyadic-block spread condition, the minimal automatic sets D containing 8 that wander up to J are sparse digit-restricted sets (base 2 MSB: 3, 5, 5 states for J = 1, 2-3, 4-6; base 3 LSB: 2, 4, 5 states). D4 = 'every 1 is followed by at least three 0s' wanders exactly for j <= 11 and fails at j = 12 because T^12(32) = 8.",
+    "status": "PROVED (finite facts) / EVIDENCE (minimality within the search)",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/check.py"
+   },
+   {
+    "name": "Seed-free search",
+    "statement": "No forward-invariant S with <= 11 states (base 2 MSB) or <= 9 states (base 3 LSB) has an entry point z <= 200.",
+    "status": "PROVED (same solver caveats)",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/rigid.py"
+   }
+  ],
+  "search_bounds": "Plain DFAs, all k UNSAT up to: base 2 MSB 27 / LSB 22; base 3 23 / 20; base 4 21 / 19; base 6 21 / 17; base 12 20 / 17; base 5 (extra) 20 / 19. Mixed form (class mod M, then a base-2 or base-3 MSB DFA): M=36 19 / 16; M in {6,12,18,72,144} 8-9. Labels-only (300+300 orbit points): up to k=15 (base 2 MSB) and 13 (base 3 LSB). Seed-free with entry point <= 200: k <= 11 (base 2 MSB) and 9 (base 3 LSB). No FOUND for T in any run. N_min(<=k) at the top of each range: 513 (base 2 MSB, k=27), 677 (base 3 MSB, k=23), 1071 (base 12 MSB, k=18).",
+  "blocking_points": "(1) By Lemma N, every finite search result is consistent both with an infinite orbit and with a long cycle through 8, so the search cannot decide the fate of 8. Its content is N_min(k) < infinity for each k separately. (2) I found no human-readable family x_j, z_j that small automata must confuse. Cores spread over the orbit of 8, the known cycles and several other orbits of unknown fate, and labels-only data looks random to automata. (3) Conjecture C1 (polynomial N_min) is open; proving it would need an effective form of the Cobham/Konieczny rigidity argument claimed in ../rigidity/, which I did not referee. (4) Solver time grows by about 1.5-2.5 per state, and the solver produced no DRAT proofs.",
+  "summary": "No automatic separator was found, and none was expected. I picked up the interrupted workflow, finished it, and checked it. The pipeline first passed validation: it finds every known separator for the modified maps and for F1-F4, each verified three ways, and returns UNSAT on periodic-seed controls. Unions of cycles pass the exact checker. check.py exits 0 with 42,753 assertions. For Collatz's 1932 map with seed 8, no separator has at most 17-27 states, depending on base and digit order (bases 2, 3, 4, 6, 12, and 5 as an extra), and the mixed form is ruled out up to 19 (M=36). The most efficient certificates use only implications on [1, N_min(k)], and N_min is small (513 at k=27, base 2 MSB). Its jumps are mostly at orbit points of 8, such as 129 = T^12(8) and 273 = T^-19(8). I proved Lemma N: if 8 is periodic, N_min is bounded by the maximum of its cycle; if the orbit is infinite, N_min tends to infinity; and N_min(k) is finite iff no k-state separator exists. So the search can never decide the fate of 8. Its real content is the decidable statement N_min(k) < infinity for each k, and the data suggest a polynomial bound (Conjecture C1, open). Cores show that small automata fail because they must cut the orbit of 8, the known cycles and other orbits (through 14, 40, ...) at single times all together. Minimal wandering-set automata are sparse digit-restricted sets; the base-2 one fails at j=12 because T^12(32)=8. These results agree with the rigidity theorem claimed in ../rigidity/, which I did not referee. README.md in the folder has the full table and proofs; other files: check.py, sat.py, nmin.py, exact.py, logs/summary.txt."
+ },
+ "referee:search": {
+  "verdicts": [
+   {
+    "claim": "1 exact.violation decides T(S) subset S exactly (msb/lsb/mix)",
+    "verdict": "CONFIRMED",
+    "detail": "I re-derived the carry/subset-product argument. My own checker agrees with brute force on 400 random DFAs. The author's checker agrees with mine on 300/300 random mixed forms, which check.py itself never tests."
+   },
+   {
+    "claim": "2 pipeline finds known separators (perm12, F1-F4, race, swT2_8, fx10)",
+    "verdict": "CONFIRMED",
+    "detail": "My own encoding plus checker refound all of them, including the fx10 trap mod 64 and swT2_8 with 732 classes mod 2304. Each was verified by exact check, brute force and iteration. Wording note: maps.py calls {v2<v3} the race separator, but it is a divergence certificate that contains 21."
+   },
+   {
+    "claim": "3 periodic controls UNSAT, N_min saturates at max cycle",
+    "verdict": "CONFIRMED",
+    "detail": "My N_min(<=k) is 0,3,18,34,43,66,99,99 for T44 and 0,3,9,27,27,27 for permswap. Both match the logs and stay at or below max C."
+   },
+   {
+    "claim": "4 bounds table (no separator with <=K states, conditional on CaDiCaL and the symmetry breaking)",
+    "verdict": "CONFIRMED",
+    "detail": "The table matches summary.txt, and N=3000 is confirmed by impls=3432. My encoding uses Glucose and no symmetry breaking. It reproduces the logged N_min(<=k) exactly in 8 cases and finds the CEGAR instances UNSAT at small k. Large k still rests on the solver, as the label says."
+   },
+   {
+    "claim": "5 Lemma A",
+    "verdict": "CONFIRMED",
+    "detail": "The proof is correct. Tested on the perm12 separator, which meets the orbit of 7 in a forward ray and each cycle entirely or not at all, and on unions of T's cycles."
+   },
+   {
+    "claim": "6 Lemma N (a),(b),(c)",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "(a) and (b) are correct. My computed minimal DFAs of L_N are consistent with every log, for example 49 states for N=514. (b)'s remark that any base gives a linear bound needs its one-line proof. (c) as written ('minimal DFA has k states') is not what the proof gives, and its converse fails because DFAs can be inflated. The correct form is 'at most k states'. The 'for all k' consequence is unaffected."
+   },
+   {
+    "claim": "7 N_min growth <=4.7k^2 and jumps at orbit points (EVIDENCE)",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The maximum ratio is 4.68 (12lsb, k=15) and all orbit positions check out. But only 10 of the 20 base-2-MSB jump values are within ±3000 steps of 8 (513 is not), so 'mostly' holds only for k<=19. 'Off the orbit' should read 'not within ±3000 steps'."
+   },
+   {
+    "claim": "8 Conjecture C1 (OPEN)",
+    "verdict": "CONFIRMED",
+    "detail": "Labelled OPEN, and the consequences drawn from it are correct."
+   },
+   {
+    "claim": "9 cores and ablation (EVIDENCE)",
+    "verdict": "CONFIRMED",
+    "detail": "The numbers match the logs. Caveat: the 'orbits through 14, 40, 64, 82' are not known to be distinct from the orbit of 8, since the tags are minima over ±4000 steps."
+   },
+   {
+    "claim": "10 labels-only and J_min (EVIDENCE)",
+    "verdict": "CONFIRMED",
+    "detail": "The rows match the logs. The 'random-like' reading rests on three seeds, which is acceptable under an EVIDENCE label."
+   },
+   {
+    "claim": "11 seed-free search UNSAT",
+    "verdict": "CONFIRMED",
+    "detail": "I re-encoded it and got UNSAT for k<=4 (base 2 MSB) and k<=3 (base 3 LSB). The positive control on perm12 is SAT."
+   },
+   {
+    "claim": "12 wandering D4 exact for j<=11, fails at 12",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The folder checks only j<=5 (logs reach 6), so the PROVED label for j<=11 was unsupported. My exact pruned cylinder check confirms no collision for j<=11 and 12 cylinders at j=12. Brute-force collision times are 12, 41, 65. Fix: add the check."
+   },
+   {
+    "claim": "13 unions of cycles closed, broken cycle rejected",
+    "verdict": "CONFIRMED",
+    "detail": "Confirmed with my own checker. Every single-point removal from the 5-cycle and the 12-cycle is detected."
+   }
+  ],
+  "needs_repair": true,
+  "overall": "The search machinery holds up. No separator for T is claimed, so there was no candidate to attack; I attacked the pipeline instead.\n\nMy checks are in /home/riv/Code/collatz/census/round7/search/referee1_check.py, written from scratch. It has its own exact checker and its own SAT encoding (Glucose4, no symmetry breaking). It passed 1868 checks with 0 failures, and it did fail once on a wrong test I wrote, so it can fail. The author's check.py passed all 42753 checks.\n\nWhat reproduces:\n- The logged N_min values match exactly in 8 base/order cases.\n- All the known separators were found again: perm12, F1–F4, race, the fx10 trap and swT2_8 with 732 classes.\n- The author's exact checker agrees with mine on 300 random mixed forms, which check.py never tests.\n- Lemmas A and N(a,b) are correct. My minimal DFAs for L_N agree with every log.\n\nRepairs needed (all small):\n1. Lemma N(c) is stated with 'minimal DFA has k states' but its proof gives only 'at most k states'. DFAs can be inflated, so the stated converse fails.\n2. Lemma N(b) says any base and order give a linear bound but gives no proof; one line is needed.\n3. Claim 12 is labelled PROVED for j ≤ 11, but the folder only checks j ≤ 5 or 6. The claim is true: I verified it exactly.\n4. Wording: 'mostly orbit points' holds only for k ≤ 19. 'Off the orbit' should say 'not within ±3000 steps of 8'. In maps.py, the race note calls {v2<v3} a separator, but it is a divergence certificate that contains 21.\n\nThe report is at /home/riv/Code/collatz/census/round7/search/REFEREE1.md."
+ },
+ "repair:search": {
+  "folder": "/home/riv/Code/collatz/census/round7/search/",
+  "outcome": "PARTIAL_THEOREM",
+  "theorems": [
+   {
+    "name": "Lemma N(c), corrected",
+    "statement": "Fix a base and digit order. N_min(k) < infinity iff no separator has a DFA (in the normal form of the search) with at most k states. The old statement, 'whose minimal DFA has k states', is withdrawn. The proof now includes the inflation step: copy a state and redirect an edge that is not in the BFS spanning tree. Consequence, unchanged: N_min(k) < infinity for every k iff there is no automatic separator in that base and order.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round7/search/README.md"
+   },
+   {
+    "name": "Lemma N(b), linear bounds",
+    "statement": "For any F inside [1,N], the set F together with (N, infinity) has a DFA with at most N+2 states in MSB order (any base b), at most bN/(b-1)+2 states in LSB order, and at most N+2M states in the mixed form with modulus M. So if the orbit of 8 is infinite, N_min(<=k) tends to infinity in every base, order and mixed form.",
+    "status": "PROVED",
+    "proof_file": "/home/riv/Code/collatz/census/round7/search/README.md",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/check_lemmaN_bounds.py"
+   },
+   {
+    "name": "Claim 12, D4 wandering",
+    "statement": "D4 is the set of positive integers in which every binary 1 is followed by at least three 0s. It contains 8, and T^j(D4) is disjoint from D4 for 1 <= j <= 11. At j = 12 exactly 12 of the cylinders mod 3^12 meet D4 at both ends, one of them ending at 8. Brute force on D4 below 2^22 gives first collision times 12, 41, 65.",
+    "status": "PROVED (finite, exact)",
+    "check_file": "/home/riv/Code/collatz/census/round7/search/check_d4_wander.py"
+   }
+  ],
+  "search_bounds": "Unchanged from the original folder; the repair ran no new searches. These are SAT/UNSAT results, so they rest on CaDiCaL being correct and the BFS symmetry breaking being sound, with no DRAT proofs. No T separator with at most K states. Base 2: MSB 27, LSB 22. Base 3: MSB 23, LSB 20. Base 4: MSB 21, LSB 19. Base 6: MSB 21, LSB 17. Base 12: MSB 20, LSB 17. Base 5 (extra): MSB 20, LSB 19. Mixed form with M = 36: 19 (base 2) and 16 (base 3). The referee re-solved the small sizes independently with Glucose4 and no symmetry breaking and got the same results.",
+  "blocking_points": "Two things stayed open. Conjecture C1 (N_min(<=k) is at most polynomial in k) has no proof. Step (4) found no human-readable family x_j, z_j that every small automaton must confuse. The UNSAT cores mix the orbit of 8, the known cycles and orbits that are not within ±4000 steps of 8; whether those orbits meet the orbit of 8 is unknown. By Lemma N, finite N_min data are consistent both with 8 being periodic and with an infinite orbit.",
+  "summary": "All the repairs REFEREE1 asked for are made, with a 'Revision after REFEREE1' section in README.md. (1) Lemma N(c) was wrong as written and is restated: N_min(k) < infinity iff no separator has a DFA with at most k states, and the proof now has the inflation step. (2) The gap in Lemma N(b) is closed: the proof now covers MSB in any base (N+2 states), LSB (bN/(b-1)+2) and the mixed form (N+2M). The new check_lemmaN_bounds.py builds exactly these automata and tests their languages and sizes. (3) The gap in claim 12 is closed: the new check_d4_wander.py checks exactly, independently of wander.py, that D4 wanders for every j <= 11 and fails at j = 12 (12 cylinders, one ending at 8), and gives brute-force collision times 12, 41, 65. A mutated D4 makes the script fail, so it can fail. (4) Wording: 'mostly orbit points' is withdrawn for the full range. Only 10 of the 20 jumps up to k = 27 are within ±3000 steps of 8, and 513 is not; up to k = 19 it is 9 of 15. 'Off the orbit' and 'other orbits' now name the step window each script uses. The ablation sentence names the two instances compared. The maps.py note on race_s21 now says {v2 < v3} is the divergence certificate, not a separator. The wrong carry bound in §2 is replaced by a proved bound, max(initial carry, multiplier). check.py now calls both new scripts and exits 0 with all 42755 checks passing in about a minute (logs/check_r1.out). referee1_check.py still passes all 1868 checks. Nothing was committed and no file outside the folder was changed."
+ },
+ "referee2:search": {
+  "verdicts": [
+   {
+    "claim": "1 exact.violation decides T(S) subset S exactly",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived the branches, the mixed-form split q = Mq'+t, the carry bound max(initial carry, u) and the reversed-subset acceptor. On 500 random DFAs (MSB, LSB and mixed) my independent checker agrees with brute force to 4000 and with the author's verdict 500/500. Planted violations at 2^20, 2^40 and 2^75 are found. A carry-ignoring mutant is caught."
+   },
+   {
+    "claim": "2 pipeline finds known separators",
+    "verdict": "CONFIRMED",
+    "detail": "My CEGAR finds separators for perm12 (k=2), F1 (k=2), F3 (k=3), F2 (k=5) and the fx10 entry seed (k=2, exactly the trap {10,20,21,42,53,55} mod 64). Each is verified by exact inclusion, by brute force to 3e4, and by iteration from random members below 1e40. The author's nmin never reports UNSAT on maps with known separators (perm12 k=2..5, F1 k=2..6, F3 k=3..5, up to N=2500)."
+   },
+   {
+    "claim": "3 periodic controls UNSAT and saturate at max(cycle)",
+    "verdict": "CONFIRMED",
+    "detail": "My encoding reproduces N_min(<=k) exactly: T44 k<=8 and permswap k<=6, saturating at 27; all values are <= 111 and 27 respectively."
+   },
+   {
+    "claim": "4 bounds table (no separator with <= K states)",
+    "verdict": "CONFIRMED",
+    "detail": "Every cell matches logs/summary.txt and the nmin logs. My encoding (no symmetry breaking, Minisat22) has logged N_min(<=k) exactly sharp in 12 cases, for example base 2 MSB k<=10 and base 2 LSB k<=9. Re-encoded CEGAR instances not covered by REFEREE1 are UNSAT. The conditional label (CaDiCaL, symmetry breaking) is accurate. The UZS 2015 citation is honestly flagged as quoted from memory."
+   },
+   {
+    "claim": "5 Lemma A",
+    "verdict": "CONFIRMED",
+    "detail": "Re-derived the lemma. It is consistent with perm12's known separator (cycles all-or-nothing, forward ray in, backward orbit out). All 30 unions of the T cycles and their complements are closed, broken cycles are rejected, and the complement of {8} fails exactly at 12 -> 8."
+   },
+   {
+    "claim": "6 Lemma N (a),(b),(c)",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "Parts (a) and (b) are re-derived. The bounds N+2, bN/(b-1)+2 and N+2M are checked, including a new mixed-form check, and the L_N minimal sizes are consistent with the logs. Part (c) is correct, but the inflation argument is written only for MSB. Fix: add one sentence. At least (b-1)m' transitions are neither tree edges nor forced start loops, and a copied state preserves the LSB and mixed conventions. I tested this on 80 random mixed DFAs and 60 MSB/LSB DFAs."
+   },
+   {
+    "claim": "7 N_min growth and jump statistics (EVIDENCE)",
+    "verdict": "CONFIRMED",
+    "detail": "The ratio maximum is 4.68 (base 12 LSB, k=15). The headline values 513 and 1071 match the logs. Jumps: 10/20 are orbit points with the stated indices, and 9/15 for k<=19."
+   },
+   {
+    "claim": "8 Conjecture C1 (OPEN)",
+    "verdict": "CONFIRMED",
+    "detail": "Correctly labelled OPEN, and its stated consequences are correct."
+   },
+   {
+    "claim": "9 cores and ablation (EVIDENCE)",
+    "verdict": "CONFIRMED_WITH_FIX",
+    "detail": "The numbers match the logs. Wording: the orbit-of-8 share of 'about 30-60%' holds only for k>=5; it is 4/6 at k=3 and 7/8 at k=4. Add 'for k >= 5'."
+   },
+   {
+    "claim": "10 labels-only J_min (EVIDENCE)",
+    "verdict": "CONFIRMED",
+    "detail": "Appropriately labelled. The random comparison rests on three seeds."
+   },
+   {
+    "claim": "11 seed-free search",
+    "verdict": "CONFIRMED",
+    "detail": "Re-encoded: UNSAT for small k in base 2 MSB, base 3 LSB and base 2 LSB. The positive control perm12 is SAT."
+   },
+   {
+    "claim": "12 wandering sets; D4 exact for j<=11, fails at j=12",
+    "verdict": "CONFIRMED",
+    "detail": "Confirmed by a third, independent method: exact iterated image automata T^j(D4) via a T^-1 transducer, then emptiness. The intersection is empty for j=1..11 and contains 8 at j=12. Brute-force collision times are 12, 41 and 65. The REFEREE1 GAP is closed by check_d4_wander.py, which passes."
+   },
+   {
+    "claim": "13 unions of cycles closed",
+    "verdict": "CONFIRMED",
+    "detail": "Verified with my own checker."
+   },
+   {
+    "claim": "REFEREE1 repairs honestly resolved",
+    "verdict": "CONFIRMED",
+    "detail": "All four items were fixed as described. No status was upgraded beyond the evidence. Author check.py: 42755 checks passed. referee2_check.py: 3500 passed for sections A-R, plus 330 for the new section X run separately, with 0 failures. Mutants show the script can fail."
+   }
+  ],
+  "needs_repair": false,
+  "overall": "Second referee pass on /home/riv/Code/collatz/census/round7/search/; the report is at /home/riv/Code/collatz/census/round7/search/REFEREE2.md and my check script is /home/riv/Code/collatz/census/round7/search/referee2_check.py. I re-derived every PROVED claim and re-checked each one independently. All four REFEREE1 repairs were made honestly. No separator for T is claimed (found=0 everywhere). Two fixes remain, both wording or completeness: the Lemma N(c) inflation sentence for LSB and the mixed form, and 'for k >= 5' on the 30-60% core share. A headline nit is optional. None affects a result, so needs_repair is false. The author's check.py passes (42755 checks). My script passes 3500 checks for sections A-R. The new section X, added this pass, passed 330 checks in a separate run, so the full updated script has not been run end to end."
+ }
+}

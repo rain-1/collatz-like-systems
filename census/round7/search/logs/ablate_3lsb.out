@@ -1,0 +1,36 @@
+{"base": 3, "form": "lsb", "k": 8, "kind": "labels", "J": 300, "N": 3000, "status": "UNSAT", "secs": 2.4}
+{"base": 3, "form": "lsb", "k": 8, "kind": "imps", "J": 300, "N": 3000, "status": "UNSAT", "secs": 0.6}
+{"base": 3, "form": "lsb", "k": 8, "kind": "offorb", "J": 300, "N": 3000, "status": "UNSAT", "secs": 1.1}
+{"base": 3, "form": "lsb", "k": 8, "kind": "full", "J": 300, "N": 3000, "status": "UNSAT", "secs": 1.1}
+{"base": 3, "form": "lsb", "k": 9, "kind": "labels", "J": 300, "N": 3000, "status": "UNSAT", "secs": 5.5}
+{"base": 3, "form": "lsb", "k": 9, "kind": "imps", "J": 300, "N": 3000, "status": "UNSAT", "secs": 2.6}
+{"base": 3, "form": "lsb", "k": 9, "kind": "offorb", "J": 300, "N": 3000, "status": "UNSAT", "secs": 4.7}
+{"base": 3, "form": "lsb", "k": 9, "kind": "full", "J": 300, "N": 3000, "status": "UNSAT", "secs": 4.5}
+{"base": 3, "form": "lsb", "k": 10, "kind": "labels", "J": 300, "N": 3000, "status": "UNSAT", "secs": 10.9}
+{"base": 3, "form": "lsb", "k": 10, "kind": "imps", "J": 300, "N": 3000, "status": "UNSAT", "secs": 3.7}
+{"base": 3, "form": "lsb", "k": 10, "kind": "offorb", "J": 300, "N": 3000, "status": "UNSAT", "secs": 6.3}
+{"base": 3, "form": "lsb", "k": 10, "kind": "full", "J": 300, "N": 3000, "status": "UNSAT", "secs": 6.8}
+{"base": 3, "form": "lsb", "k": 11, "kind": "labels", "J": 300, "N": 3000, "status": "UNSAT", "secs": 37.3}
+{"base": 3, "form": "lsb", "k": 11, "kind": "imps", "J": 300, "N": 3000, "status": "UNSAT", "secs": 7.2}
+{"base": 3, "form": "lsb", "k": 11, "kind": "offorb", "J": 300, "N": 3000, "status": "UNSAT", "secs": 12.0}
+{"base": 3, "form": "lsb", "k": 11, "kind": "full", "J": 300, "N": 3000, "status": "UNSAT", "secs": 11.4}
+{"base": 3, "form": "lsb", "k": 12, "kind": "labels", "J": 300, "N": 3000, "status": "UNSAT", "secs": 182.6}
+{"base": 3, "form": "lsb", "k": 12, "kind": "imps", "J": 300, "N": 3000, "status": "UNSAT", "secs": 18.2}
+{"base": 3, "form": "lsb", "k": 12, "kind": "offorb", "J": 300, "N": 3000, "status": "UNSAT", "secs": 33.3}
+{"base": 3, "form": "lsb", "k": 12, "kind": "full", "J": 300, "N": 3000, "status": "UNSAT", "secs": 25.4}
+Exception in thread Thread-21:
+Traceback (most recent call last):
+  File "/home/riv/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/riv/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1433, in run
+    self.function(*self.args, **self.kwargs)
+  File "/home/riv/Code/collatz/census/round7/search/ablate.py", line 69, in <lambda>
+    timer = threading.Timer(tl, lambda: B.solver.interrupt())
+                                        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/riv/Code/collatz/census/round7/search/.venv/lib/python3.12/site-packages/pysat/solvers.py", line 2473, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+{"base": 3, "form": "lsb", "k": 13, "kind": "labels", "J": 300, "N": 3000, "status": "UNSAT", "secs": 558.3}
+{"base": 3, "form": "lsb", "k": 13, "kind": "imps", "J": 300, "N": 3000, "status": "UNSAT", "secs": 30.3}
+{"base": 3, "form": "lsb", "k": 13, "kind": "offorb", "J": 300, "N": 3000, "status": "UNSAT", "secs": 43.4}
+{"base": 3, "form": "lsb", "k": 13, "kind": "full", "J": 300, "N": 3000, "status": "UNSAT", "secs": 35.4}

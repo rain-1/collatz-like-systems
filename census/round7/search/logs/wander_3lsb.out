@@ -1,0 +1,24 @@
+{"base": 3, "form": "lsb", "J": 1, "mmax": 10, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.0}
+{"base": 3, "form": "lsb", "J": 1, "mmax": 10, "k": 2, "status": "FOUND", "iters": 1, "auto": {"base": 3, "delta": [[0, 1, 0], [1, 1, 1]], "acc": [0], "order": "lsb", "M": 1, "start": [0]}, "members_below_300": [2, 6, 8, 18, 20, 24, 26, 54, 56, 60, 62, 72, 74, 78, 80, 162, 164, 168, 170, 180, 182, 186, 188, 216, 218, 222, 224, 234, 236, 240, 242]}
+{"base": 3, "form": "lsb", "J": 2, "mmax": 10, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.0}
+{"base": 3, "form": "lsb", "J": 2, "mmax": 10, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.1}
+{"base": 3, "form": "lsb", "J": 2, "mmax": 10, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.3}
+{"base": 3, "form": "lsb", "J": 2, "mmax": 10, "k": 4, "status": "FOUND", "iters": 1, "auto": {"base": 3, "delta": [[0, 1, 2], [1, 1, 1], [1, 0, 3], [3, 1, 3]], "acc": [3], "order": "lsb", "M": 1, "start": [0]}, "members_below_300": [8, 24, 26, 62, 72, 77, 78, 80, 170, 186, 188, 216, 221, 224, 231, 234, 239, 240, 242]}
+{"base": 3, "form": "lsb", "J": 3, "mmax": 10, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.1}
+{"base": 3, "form": "lsb", "J": 3, "mmax": 10, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.2}
+{"base": 3, "form": "lsb", "J": 3, "mmax": 10, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.4}
+{"base": 3, "form": "lsb", "J": 3, "mmax": 10, "k": 4, "status": "FOUND", "iters": 1, "auto": {"base": 3, "delta": [[1, 2, 1], [2, 2, 3], [2, 2, 2], [3, 2, 3]], "acc": [3], "order": "lsb", "M": 1, "start": [0]}, "members_below_300": [6, 8, 24, 26, 60, 62, 78, 80, 168, 170, 186, 188, 222, 224, 240, 242]}
+{"base": 3, "form": "lsb", "J": 4, "mmax": 10, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.0}
+{"base": 3, "form": "lsb", "J": 4, "mmax": 10, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.1}
+{"base": 3, "form": "lsb", "J": 4, "mmax": 10, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.3}
+{"base": 3, "form": "lsb", "J": 4, "mmax": 10, "k": 4, "status": "FOUND", "iters": 1, "auto": {"base": 3, "delta": [[1, 2, 1], [2, 2, 3], [2, 2, 2], [3, 2, 3]], "acc": [3], "order": "lsb", "M": 1, "start": [0]}, "members_below_300": [6, 8, 24, 26, 60, 62, 78, 80, 168, 170, 186, 188, 222, 224, 240, 242]}
+{"base": 3, "form": "lsb", "J": 5, "mmax": 10, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.1}
+{"base": 3, "form": "lsb", "J": 5, "mmax": 10, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.4}
+{"base": 3, "form": "lsb", "J": 5, "mmax": 10, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.6}
+{"base": 3, "form": "lsb", "J": 5, "mmax": 10, "k": 4, "status": "UNSAT", "iters": 1, "secs": 1.9}
+{"base": 3, "form": "lsb", "J": 5, "mmax": 10, "k": 5, "status": "FOUND", "iters": 7, "auto": {"base": 3, "delta": [[1, 2, 3], [1, 1, 1], [3, 1, 0], [2, 1, 4], [4, 1, 1]], "acc": [4], "order": "lsb", "M": 1, "start": [0]}, "members_below_300": [8, 19, 56, 79, 163, 178, 236]}
+{"base": 3, "form": "lsb", "J": 6, "mmax": 10, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.1}
+{"base": 3, "form": "lsb", "J": 6, "mmax": 10, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.3}
+{"base": 3, "form": "lsb", "J": 6, "mmax": 10, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.5}
+{"base": 3, "form": "lsb", "J": 6, "mmax": 10, "k": 4, "status": "UNSAT", "iters": 1, "secs": 1.1}
+{"base": 3, "form": "lsb", "J": 6, "mmax": 10, "k": 5, "status": "FOUND", "iters": 5, "auto": {"base": 3, "delta": [[1, 1, 2], [1, 1, 1], [1, 1, 3], [3, 2, 4], [4, 1, 1]], "acc": [3, 4], "order": "lsb", "M": 1, "start": [0]}, "members_below_300": [8, 26, 62, 71, 170, 197, 233]}

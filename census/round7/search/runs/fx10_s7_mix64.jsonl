@@ -1,0 +1,6 @@
+{"map": "fx10_64_s7", "base": 2, "form": "mix", "M": 64, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.11, "impls": 3284}
+{"map": "fx10_64_s7", "base": 2, "form": "mix", "M": 64, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.2, "impls": 3284}
+{"map": "fx10_64_s7", "base": 2, "form": "mix", "M": 64, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.33, "impls": 3284}
+{"map": "fx10_64_s7", "base": 2, "form": "mix", "M": 64, "k": 4, "status": "UNSAT", "iters": 1, "secs": 1.1, "impls": 3284}
+{"map": "fx10_64_s7", "base": 2, "form": "mix", "M": 64, "k": 5, "status": "UNSAT", "iters": 1, "secs": 9.18, "impls": 3284}
+{"map": "fx10_64_s7", "base": 2, "form": "mix", "M": 64, "k": 6, "status": "UNSAT", "iters": 1, "secs": 153.42, "impls": 3284}

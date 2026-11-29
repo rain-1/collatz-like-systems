@@ -1,0 +1,40 @@
+T_b12_lsb.jsonl          UNSAT for all k <=  17   found=0
+T_b12_msb.jsonl          UNSAT for all k <=  20   found=0
+T_b2_lsb.jsonl           UNSAT for all k <=  19   found=0
+T_b2_mix12.jsonl         UNSAT for all k <=   9   found=0
+T_b2_mix144.jsonl        UNSAT for all k <=   9   found=0
+T_b2_mix18.jsonl         UNSAT for all k <=   9   found=0
+T_b2_mix36.jsonl         UNSAT for all k <=   9   found=0
+T_b2_mix6.jsonl          UNSAT for all k <=   9   found=0
+T_b2_mix72.jsonl         UNSAT for all k <=   8   found=0
+T_b2_msb.jsonl           UNSAT for all k <=  25   found=0
+T_b3_lsb.jsonl           UNSAT for all k <=  20   found=0
+T_b3_mix12.jsonl         UNSAT for all k <=   9   found=0
+T_b3_mix144.jsonl        UNSAT for all k <=   8   found=0
+T_b3_mix18.jsonl         UNSAT for all k <=   9   found=0
+T_b3_mix36.jsonl         UNSAT for all k <=   9   found=0
+T_b3_mix6.jsonl          UNSAT for all k <=   9   found=0
+T_b3_mix72.jsonl         UNSAT for all k <=   9   found=0
+T_b3_msb.jsonl           UNSAT for all k <=  23   found=0
+T_b4_lsb.jsonl           UNSAT for all k <=  18   found=0
+T_b4_msb.jsonl           UNSAT for all k <=  21   found=0
+T_b6_lsb.jsonl           UNSAT for all k <=  17   found=0
+T_b6_msb.jsonl           UNSAT for all k <=  21   found=0
+fx10_s7_mix64.jsonl      UNSAT for all k <=   6   found=0
+nmin_T44_2msb.out        UNSAT for all k <=  30   N_min(<=k): [0, 3, 18, 34, 43, 66, 99, 99, 105, 105, 110, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111]
+nmin_T44_3lsb.out        UNSAT for all k <=  25   N_min(<=k): [0, 7, 22, 63, 76, 79, 99, 99, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111, 111]
+nmin_T_12lsb.out         UNSAT for all k <=  16   N_min(<=k): [0, 17, 30, 45, 57, 99, 126, 153, 273, 273, 454, 529, 671, 837, 1053, 1053]
+nmin_T_12msb.out         UNSAT for all k <=  18   N_min(<=k): [0, 29, 57, 83, 99, 135, 243, 243, 273, 273, 273, 333, 506, 681, 681, 999, 1007, 1071]
+nmin_T_2lsb.out          UNSAT for all k <=  22   N_min(<=k): [0, 0, 9, 15, 27, 27, 31, 39, 41, 45, 55, 90, 90, 105, 129, 129, 129, 162, 164, 180, 228, 243]
+nmin_T_2mix36.out        UNSAT for all k <=  19   N_min(<=k): [0, 45, 57, 77, 85, 115, 162, 162, 243, 243, 243, 273, 273, 273, 273, 287, 375, 383, 511]
+nmin_T_2msb.out          UNSAT for all k <=  27   N_min(<=k): [0, 3, 15, 27, 27, 30, 40, 45, 55, 57, 75, 129, 129, 129, 142, 224, 243, 258, 273, 273, 273, 273, 292, 353, 474, 511, 513]
+nmin_T_3lsb.out          UNSAT for all k <=  20   N_min(<=k): [0, 5, 12, 29, 39, 45, 51, 60, 90, 99, 124, 127, 145, 182, 273, 273, 273, 273, 273, 273]
+nmin_T_3mix36.out        UNSAT for all k <=  16   N_min(<=k): [0, 45, 78, 97, 117, 150, 162, 243, 273, 273, 273, 297, 369, 375, 431, 511]
+nmin_T_3msb.out          UNSAT for all k <=  23   N_min(<=k): [0, 3, 12, 27, 27, 47, 57, 79, 81, 105, 129, 165, 243, 273, 273, 273, 273, 273, 325, 442, 514, 519, 677]
+nmin_T_4lsb.out          UNSAT for all k <=  19   N_min(<=k): [0, 9, 18, 18, 45, 51, 69, 74, 111, 129, 137, 243, 270, 273, 273, 287, 361, 511, 681]
+nmin_T_4msb.out          UNSAT for all k <=  21   N_min(<=k): [0, 9, 18, 31, 45, 57, 75, 129, 129, 162, 243, 273, 273, 282, 303, 303, 369, 513, 681, 681, 801]
+nmin_T_5lsb.out          UNSAT for all k <=  19   N_min(<=k): [0, 12, 17, 29, 45, 73, 97, 129, 129, 175, 190, 243, 255, 273, 273, 351, 389, 522, 639]
+nmin_T_5msb.out          UNSAT for all k <=  20   N_min(<=k): [0, 11, 27, 45, 51, 57, 97, 127, 154, 165, 183, 273, 285, 287, 327, 428, 465, 486, 521, 681]
+nmin_T_6lsb.out          UNSAT for all k <=  17   N_min(<=k): [0, 7, 27, 30, 82, 83, 116, 165, 209, 273, 273, 273, 399, 525, 559, 648, 681]
+nmin_T_6msb.out          UNSAT for all k <=  19   N_min(<=k): [0, 12, 39, 47, 70, 129, 151, 153, 167, 273, 273, 273, 387, 491, 612, 681, 681, 802, 807]
+nmin_swap_2msb.out       UNSAT for all k <=  25   N_min(<=k): [0, 3, 9, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27]

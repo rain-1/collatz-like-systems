@@ -1,0 +1,17 @@
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 1, "status": "UNSAT", "iters": 1, "secs": 0.02, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 2, "status": "UNSAT", "iters": 1, "secs": 0.04, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 3, "status": "UNSAT", "iters": 1, "secs": 0.06, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 4, "status": "UNSAT", "iters": 1, "secs": 0.1, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 5, "status": "UNSAT", "iters": 1, "secs": 0.15, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 6, "status": "UNSAT", "iters": 1, "secs": 0.25, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 7, "status": "UNSAT", "iters": 1, "secs": 0.46, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 8, "status": "UNSAT", "iters": 1, "secs": 2.47, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 9, "status": "UNSAT", "iters": 1, "secs": 3.32, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 10, "status": "UNSAT", "iters": 1, "secs": 4.85, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 11, "status": "UNSAT", "iters": 1, "secs": 8.15, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 12, "status": "UNSAT", "iters": 1, "secs": 14.53, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 13, "status": "UNSAT", "iters": 1, "secs": 25.87, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 14, "status": "UNSAT", "iters": 1, "secs": 40.63, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 15, "status": "UNSAT", "iters": 1, "secs": 67.17, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 16, "status": "UNSAT", "iters": 1, "secs": 119.54, "impls": 3432}
+{"map": "T1932", "base": 12, "form": "lsb", "M": 1, "k": 17, "status": "UNSAT", "iters": 1, "secs": 328.72, "impls": 3432}

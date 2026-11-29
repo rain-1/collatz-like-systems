@@ -1,0 +1,16 @@
+{"map": "T1932", "base": 12, "form": "lsb", "k": 1, "nmin": 0, "solver_calls": 0, "secs": 0.0}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 2, "nmin": 17, "solver_calls": 6, "secs": 0.0}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 3, "nmin": 30, "solver_calls": 8, "secs": 0.0}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 4, "nmin": 45, "solver_calls": 13, "secs": 0.0}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 5, "nmin": 57, "solver_calls": 13, "secs": 0.0}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 6, "nmin": 99, "solver_calls": 29, "secs": 0.0}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 7, "nmin": 126, "solver_calls": 41, "secs": 0.1}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 8, "nmin": 153, "solver_calls": 48, "secs": 0.2}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 9, "nmin": 273, "solver_calls": 80, "secs": 0.7}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 10, "nmin": 273, "solver_calls": 88, "secs": 1.6}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 11, "nmin": 454, "solver_calls": 131, "secs": 3.3}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 12, "nmin": 529, "solver_calls": 146, "secs": 6.8}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 13, "nmin": 671, "solver_calls": 182, "secs": 12.6}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 14, "nmin": 837, "solver_calls": 203, "secs": 25.5}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 15, "nmin": 1053, "solver_calls": 211, "secs": 94.1}
+{"map": "T1932", "base": 12, "form": "lsb", "k": 16, "nmin": 1053, "solver_calls": 191, "secs": 297.2}
