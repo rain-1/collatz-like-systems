@@ -158,3 +158,5 @@ $$
 where $\ln2<7/10$ suffices for the last comparison. Taking a lower limit of $p$ at packet boundaries proves the claim, and a final incomplete packet affects at most 146 steps.
 
 The remaining orbit question concerns the frequency and weight of the gaps between packets. Theorem 1 accounts for those gaps on a hypothetical cycle, and Theorem 2 rules out an entire class of persistent local behavior. Neither supplies the needed upper bound on arbitrarily long prefixes starting at the integer 8.
+
+An attempt to propagate good prefixes by doubling gives a sufficient integer condition for renewal and a permanent obstruction on nearby rational cycles. [Induction on the pass count](perm_1932_pass_renewal.md)
