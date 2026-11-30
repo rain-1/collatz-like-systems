@@ -1,0 +1,1499 @@
+2026-11-29T18:24:24Z driver 114817: 499 chunks pending, 4 processes
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 004 [4000000002, 5000000002) 0.0s drop=421938281 full=0 prune=244728385 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 003 [3000000002, 4000000002) 0.0s drop=424408128 full=0 prune=242258539 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 002 [2000000002, 3000000002) 0.0s drop=427190164 full=0 prune=239476503 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 001 [1000000002, 2000000002) 0.0s drop=427178306 full=0 prune=239488360 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 005 [5000000002, 6000000002) 0.0s drop=421977260 full=0 prune=244689407 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 006 [6000000002, 7000000002) 0.0s drop=422028367 full=0 prune=244638300 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 007 [7000000002, 8000000002) 0.0s drop=422049014 full=0 prune=244617652 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 008 [8000000002, 9000000002) 0.0s drop=422099854 full=0 prune=244566813 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 009 [9000000002, 10000000002) 0.0s drop=422136095 full=0 prune=244530572 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 010 [10000000002, 11000000002) 0.0s drop=422164584 full=0 prune=244502082 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 011 [11000000002, 12000000002) 0.0s drop=422177381 full=0 prune=244489286 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 012 [12000000002, 13000000002) 0.0s drop=422215085 full=0 prune=244451582 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 013 [13000000002, 14000000002) 0.0s drop=422220815 full=0 prune=244445851 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 014 [14000000002, 15000000002) 0.0s drop=422229802 full=0 prune=244436865 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 016 [16000000002, 17000000002) 0.0s drop=422222560 full=0 prune=244444106 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 015 [15000000002, 16000000002) 0.0s drop=422217669 full=0 prune=244448998 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 017 [17000000002, 18000000002) 0.0s drop=422224197 full=0 prune=244442470 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 018 [18000000002, 19000000002) 0.0s drop=418449334 full=0 prune=248217333 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 019 [19000000002, 20000000002) 0.0s drop=416416616 full=0 prune=250250050 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 020 [20000000002, 21000000002) 0.0s drop=416428847 full=0 prune=250237820 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 021 [21000000002, 22000000002) 0.0s drop=416456887 full=0 prune=250209780 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 022 [22000000002, 23000000002) 0.0s drop=416474528 full=0 prune=250192138 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 023 [23000000002, 24000000002) 0.0s drop=416504356 full=0 prune=250162311 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 024 [24000000002, 25000000002) 0.0s drop=416525037 full=0 prune=250141630 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 025 [25000000002, 26000000002) 0.0s drop=416534564 full=0 prune=250132102 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 026 [26000000002, 27000000002) 0.0s drop=416551573 full=0 prune=250115094 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 027 [27000000002, 28000000002) 0.0s drop=416568345 full=0 prune=250098322 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 028 [28000000002, 29000000002) 0.0s drop=416582114 full=0 prune=250084552 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 029 [29000000002, 30000000002) 0.0s drop=416596367 full=0 prune=250070300 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 030 [30000000002, 31000000002) 0.0s drop=416609921 full=0 prune=250056746 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 031 [31000000002, 32000000002) 0.0s drop=416625560 full=0 prune=250041106 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 032 [32000000002, 33000000002) 0.0s drop=416658814 full=0 prune=250007853 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 033 [33000000002, 34000000002) 0.0s drop=416662697 full=0 prune=250003970 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 034 [34000000002, 35000000002) 0.0s drop=416711627 full=0 prune=249955039 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 035 [35000000002, 36000000002) 0.0s drop=416714927 full=0 prune=249951740 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 036 [36000000002, 37000000002) 0.0s drop=416747245 full=0 prune=249919422 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 037 [37000000002, 38000000002) 0.0s drop=416752988 full=0 prune=249913678 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 038 [38000000002, 39000000002) 0.0s drop=416792534 full=0 prune=249874133 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 039 [39000000002, 40000000002) 0.0s drop=416789035 full=0 prune=249877632 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 040 [40000000002, 41000000002) 0.0s drop=416810421 full=0 prune=249856245 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 041 [41000000002, 42000000002) 0.0s drop=416815820 full=0 prune=249850847 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 042 [42000000002, 43000000002) 0.0s drop=416814292 full=0 prune=249852375 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 043 [43000000002, 44000000002) 0.0s drop=416834884 full=0 prune=249831782 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 044 [44000000002, 45000000002) 0.0s drop=416835040 full=0 prune=249831627 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 045 [45000000002, 46000000002) 0.0s drop=416845329 full=0 prune=249821338 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 046 [46000000002, 47000000002) 0.0s drop=416860971 full=0 prune=249805695 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 047 [47000000002, 48000000002) 0.0s drop=416863246 full=0 prune=249803421 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 048 [48000000002, 49000000002) 0.0s drop=416893233 full=0 prune=249773434 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 049 [49000000002, 50000000002) 0.0s drop=416904637 full=0 prune=249762029 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 050 [50000000002, 51000000002) 0.0s drop=416914254 full=0 prune=249752413 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 051 [51000000002, 52000000002) 0.0s drop=416954491 full=0 prune=249712176 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 052 [52000000002, 53000000002) 0.0s drop=416956413 full=0 prune=249710253 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 053 [53000000002, 54000000002) 0.0s drop=416953429 full=0 prune=249713238 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 054 [54000000002, 55000000002) 0.0s drop=416955822 full=0 prune=249710845 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 055 [55000000002, 56000000002) 0.0s drop=416952875 full=0 prune=249713791 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 056 [56000000002, 57000000002) 0.0s drop=416952712 full=0 prune=249713955 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 058 [58000000002, 59000000002) 0.0s drop=416948865 full=0 prune=249717801 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 059 [59000000002, 60000000002) 0.0s drop=416958722 full=0 prune=249707945 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 060 [60000000002, 61000000002) 0.0s drop=416957522 full=0 prune=249709145 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 061 [61000000002, 62000000002) 0.0s drop=416955033 full=0 prune=249711633 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 062 [62000000002, 63000000002) 0.0s drop=416956290 full=0 prune=249710377 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 063 [63000000002, 64000000002) 0.0s drop=416959687 full=0 prune=249706980 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 065 [65000000002, 66000000002) 0.0s drop=409393260 full=0 prune=257273407 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 064 [64000000002, 65000000002) 0.0s drop=413213152 full=0 prune=253453514 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 066 [66000000002, 67000000002) 0.0s drop=409390075 full=0 prune=257276592 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 067 [67000000002, 68000000002) 0.0s drop=409393920 full=0 prune=257272746 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 068 [68000000002, 69000000002) 0.0s drop=409389804 full=0 prune=257276863 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 069 [69000000002, 70000000002) 0.0s drop=409391159 full=0 prune=257275508 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 070 [70000000002, 71000000002) 0.0s drop=409395239 full=0 prune=257271427 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 071 [71000000002, 72000000002) 0.0s drop=409391792 full=0 prune=257274875 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 072 [72000000002, 73000000002) 0.0s drop=409395446 full=0 prune=257271221 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 073 [73000000002, 74000000002) 0.0s drop=409394739 full=0 prune=257271927 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 074 [74000000002, 75000000002) 0.0s drop=409393089 full=0 prune=257273578 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 075 [75000000002, 76000000002) 0.0s drop=409395553 full=0 prune=257271114 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 076 [76000000002, 77000000002) 0.0s drop=409398109 full=0 prune=257268557 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 077 [77000000002, 78000000002) 0.0s drop=409395123 full=0 prune=257271544 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 078 [78000000002, 79000000002) 0.0s drop=409399164 full=0 prune=257267503 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 079 [79000000002, 80000000002) 0.0s drop=409398446 full=0 prune=257268220 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 080 [80000000002, 81000000002) 0.0s drop=409393470 full=0 prune=257273197 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 081 [81000000002, 82000000002) 0.0s drop=409399192 full=0 prune=257267475 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 082 [82000000002, 83000000002) 0.0s drop=409394806 full=0 prune=257271860 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 083 [83000000002, 84000000002) 0.0s drop=409399350 full=0 prune=257267317 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 084 [84000000002, 85000000002) 0.0s drop=409399473 full=0 prune=257267194 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 085 [85000000002, 86000000002) 0.0s drop=409399077 full=0 prune=257267589 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 086 [86000000002, 87000000002) 0.0s drop=409400475 full=0 prune=257266192 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 087 [87000000002, 88000000002) 0.0s drop=409399710 full=0 prune=257266957 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 088 [88000000002, 89000000002) 0.0s drop=409400507 full=0 prune=257266159 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 089 [89000000002, 90000000002) 0.0s drop=409403418 full=0 prune=257263249 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 090 [90000000002, 91000000002) 0.0s drop=409399799 full=0 prune=257266868 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 091 [91000000002, 92000000002) 0.0s drop=409401002 full=0 prune=257265664 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 092 [92000000002, 93000000002) 0.0s drop=409397941 full=0 prune=257268726 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 093 [93000000002, 94000000002) 0.0s drop=409399846 full=0 prune=257266821 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 094 [94000000002, 95000000002) 0.0s drop=409401432 full=0 prune=257265234 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 095 [95000000002, 96000000002) 0.0s drop=409402315 full=0 prune=257264352 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 096 [96000000002, 97000000002) 0.0s drop=409403005 full=0 prune=257263662 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 097 [97000000002, 98000000002) 0.0s drop=409404331 full=0 prune=257262335 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 098 [98000000002, 99000000002) 0.0s drop=409404823 full=0 prune=257261844 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 099 [99000000002, 100000000002) 0.0s drop=409405159 full=0 prune=257261508 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 101 [105000000002, 110000000002) 0.0s drop=2047059707 full=0 prune=1286273626 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 102 [110000000002, 115000000002) 0.0s drop=2047072119 full=0 prune=1286261215 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 103 [115000000002, 120000000002) 0.0s drop=2047092995 full=0 prune=1286240338 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 104 [120000000002, 125000000002) 0.0s drop=2047112985 full=0 prune=1286220348 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 106 [130000000002, 135000000002) 0.0s drop=2027094992 full=0 prune=1306238341 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 105 [125000000002, 130000000002) 0.0s drop=2040524910 full=0 prune=1292808424 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 107 [135000000002, 140000000002) 0.0s drop=2006233421 full=0 prune=1327099912 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 108 [140000000002, 145000000002) 0.0s drop=2006238022 full=0 prune=1327095312 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 109 [145000000002, 150000000002) 0.0s drop=2006238921 full=0 prune=1327094412 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 110 [150000000002, 155000000002) 0.0s drop=2006242558 full=0 prune=1327090775 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 111 [155000000002, 160000000002) 0.0s drop=2006245979 full=0 prune=1327087355 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 112 [160000000002, 165000000002) 0.0s drop=2006242835 full=0 prune=1327090498 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 113 [165000000002, 170000000002) 0.0s drop=2006246321 full=0 prune=1327087012 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 114 [170000000002, 175000000002) 0.0s drop=2006244233 full=0 prune=1327089101 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 115 [175000000002, 180000000002) 0.0s drop=2006239835 full=0 prune=1327093498 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 116 [180000000002, 185000000002) 0.0s drop=2006248164 full=0 prune=1327085169 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 117 [185000000002, 190000000002) 0.0s drop=2006252186 full=0 prune=1327081148 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 118 [190000000002, 195000000002) 0.0s drop=2006246552 full=0 prune=1327086781 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 119 [195000000002, 200000000002) 0.0s drop=2006251155 full=0 prune=1327082178 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 120 [200000000002, 205000000002) 0.0s drop=2006255538 full=0 prune=1327077796 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 121 [205000000002, 210000000002) 0.0s drop=2006255902 full=0 prune=1327077431 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 122 [210000000002, 215000000002) 0.0s drop=2006256632 full=0 prune=1327076701 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 123 [215000000002, 220000000002) 0.0s drop=2006261360 full=0 prune=1327071974 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 124 [220000000002, 225000000002) 0.0s drop=2006261807 full=0 prune=1327071526 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 125 [225000000002, 230000000002) 0.0s drop=2006264453 full=0 prune=1327068880 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 126 [230000000002, 235000000002) 0.0s drop=2006258719 full=0 prune=1327074615 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 127 [235000000002, 240000000002) 0.0s drop=2006259815 full=0 prune=1327073518 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 128 [240000000002, 245000000002) 0.0s drop=2006271415 full=0 prune=1327061918 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 129 [245000000002, 250000000002) 0.0s drop=2006262115 full=0 prune=1327071219 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 130 [250000000002, 255000000002) 0.0s drop=2006271314 full=0 prune=1327062019 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 131 [255000000002, 260000000002) 0.0s drop=2006266065 full=0 prune=1327067268 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 132 [260000000002, 265000000002) 0.0s drop=2006264677 full=0 prune=1327068657 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 133 [265000000002, 270000000002) 0.0s drop=2006270571 full=0 prune=1327062762 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 134 [270000000002, 275000000002) 0.0s drop=2006275203 full=0 prune=1327058130 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 135 [275000000002, 280000000002) 0.0s drop=2006279172 full=0 prune=1327054162 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 136 [280000000002, 285000000002) 0.0s drop=2006279584 full=0 prune=1327053749 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 137 [285000000002, 290000000002) 0.0s drop=2006295526 full=0 prune=1327037807 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 138 [290000000002, 295000000002) 0.0s drop=2006284915 full=0 prune=1327048419 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 139 [295000000002, 300000000002) 0.0s drop=2006293522 full=0 prune=1327039811 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 140 [300000000002, 305000000002) 0.0s drop=2006294838 full=0 prune=1327038495 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 141 [305000000002, 310000000002) 0.0s drop=2006292540 full=0 prune=1327040794 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 142 [310000000002, 315000000002) 0.0s drop=2006294922 full=0 prune=1327038411 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 143 [315000000002, 320000000002) 0.0s drop=2006302304 full=0 prune=1327031029 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 144 [320000000002, 325000000002) 0.0s drop=2006314800 full=0 prune=1327018534 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 145 [325000000002, 330000000002) 0.0s drop=2006306278 full=0 prune=1327027055 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 146 [330000000002, 335000000002) 0.0s drop=2006312213 full=0 prune=1327021120 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 147 [335000000002, 340000000002) 0.0s drop=2006326902 full=0 prune=1327006432 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 148 [340000000002, 345000000002) 0.0s drop=2006328028 full=0 prune=1327005305 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 149 [345000000002, 350000000002) 0.0s drop=2006323300 full=0 prune=1327010033 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 150 [350000000002, 355000000002) 0.0s drop=2006321613 full=0 prune=1327011721 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 151 [355000000002, 360000000002) 0.0s drop=2006325228 full=0 prune=1327008105 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 152 [360000000002, 365000000002) 0.0s drop=2006335255 full=0 prune=1326998078 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 153 [365000000002, 370000000002) 0.0s drop=2006331901 full=0 prune=1327001433 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 154 [370000000002, 375000000002) 0.0s drop=2006327609 full=0 prune=1327005724 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 155 [375000000002, 380000000002) 0.0s drop=2006342195 full=0 prune=1326991138 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 156 [380000000002, 385000000002) 0.0s drop=2006352453 full=0 prune=1326980881 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 158 [390000000002, 395000000002) 0.0s drop=2006347914 full=0 prune=1326985419 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 157 [385000000002, 390000000002) 0.0s drop=2006344235 full=0 prune=1326989098 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 159 [395000000002, 400000000002) 0.0s drop=2006348548 full=0 prune=1326984786 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 160 [400000000002, 405000000002) 0.0s drop=2006351969 full=0 prune=1326981364 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 161 [405000000002, 410000000002) 0.0s drop=2006360741 full=0 prune=1326972592 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 162 [410000000002, 415000000002) 0.0s drop=2006358763 full=0 prune=1326974571 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 163 [415000000002, 420000000002) 0.0s drop=2006362911 full=0 prune=1326970422 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 164 [420000000002, 425000000002) 0.0s drop=2006373285 full=0 prune=1326960048 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 165 [425000000002, 430000000002) 0.0s drop=2006407493 full=0 prune=1326925841 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 166 [430000000002, 435000000002) 0.0s drop=2006412492 full=0 prune=1326920841 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 167 [435000000002, 440000000002) 0.0s drop=2006405669 full=0 prune=1326927664 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 168 [440000000002, 445000000002) 0.0s drop=2006408200 full=0 prune=1326925134 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 169 [445000000002, 450000000002) 0.0s drop=2006421268 full=0 prune=1326912065 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 170 [450000000002, 455000000002) 0.0s drop=2006429688 full=0 prune=1326903645 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 171 [455000000002, 460000000002) 0.0s drop=2006442746 full=0 prune=1326890588 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 172 [460000000002, 465000000002) 0.0s drop=2006438654 full=0 prune=1326894679 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 173 [465000000002, 470000000002) 0.0s drop=2006430643 full=0 prune=1326902690 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 174 [470000000002, 475000000002) 0.0s drop=2006434547 full=0 prune=1326898787 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 175 [475000000002, 480000000002) 0.0s drop=2006449132 full=0 prune=1326884201 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 176 [480000000002, 485000000002) 0.0s drop=2006460951 full=0 prune=1326872382 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 177 [485000000002, 490000000002) 0.0s drop=2006463435 full=0 prune=1326869899 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 178 [490000000002, 495000000002) 0.0s drop=2006456966 full=0 prune=1326876367 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 179 [495000000002, 500000000002) 0.0s drop=2006456094 full=0 prune=1326877239 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 180 [500000000002, 505000000002) 0.0s drop=2006483936 full=0 prune=1326849398 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 181 [505000000002, 510000000002) 0.0s drop=2006503780 full=0 prune=1326829553 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 182 [510000000002, 515000000002) 0.0s drop=2006509510 full=0 prune=1326823823 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 183 [515000000002, 520000000002) 0.0s drop=2006493947 full=0 prune=1326839387 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 184 [520000000002, 525000000002) 0.0s drop=2006507757 full=0 prune=1326825576 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 185 [525000000002, 530000000002) 0.0s drop=2006497695 full=0 prune=1326835638 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 186 [530000000002, 535000000002) 0.0s drop=2006509517 full=0 prune=1326823817 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 187 [535000000002, 540000000002) 0.0s drop=2006520434 full=0 prune=1326812899 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 188 [540000000002, 545000000002) 0.0s drop=2006519921 full=0 prune=1326813412 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 189 [545000000002, 550000000002) 0.0s drop=2006513293 full=0 prune=1326820041 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 190 [550000000002, 555000000002) 0.0s drop=2006520158 full=0 prune=1326813175 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 191 [555000000002, 560000000002) 0.0s drop=2006517656 full=0 prune=1326815677 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 192 [560000000002, 565000000002) 0.0s drop=2006527981 full=0 prune=1326805353 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 193 [565000000002, 570000000002) 0.0s drop=2006569639 full=0 prune=1326763694 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 194 [570000000002, 575000000002) 0.0s drop=2006564374 full=0 prune=1326768959 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 195 [575000000002, 580000000002) 0.0s drop=2006569909 full=0 prune=1326763425 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 196 [580000000002, 585000000002) 0.0s drop=2006566123 full=0 prune=1326767210 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 197 [585000000002, 590000000002) 0.0s drop=2006564477 full=0 prune=1326768856 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 198 [590000000002, 595000000002) 0.0s drop=2006569916 full=0 prune=1326763418 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 199 [595000000002, 600000000002) 0.0s drop=2006598343 full=0 prune=1326734990 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 200 [600000000002, 605000000002) 0.0s drop=2006603774 full=0 prune=1326729559 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 201 [605000000002, 610000000002) 0.0s drop=2006617688 full=0 prune=1326715646 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 202 [610000000002, 615000000002) 0.0s drop=2006617031 full=0 prune=1326716302 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 203 [615000000002, 620000000002) 0.0s drop=2006623762 full=0 prune=1326709571 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 204 [620000000002, 625000000002) 0.0s drop=2006617934 full=0 prune=1326715400 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 205 [625000000002, 630000000002) 0.0s drop=2006619458 full=0 prune=1326713875 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 206 [630000000002, 635000000002) 0.0s drop=2006617646 full=0 prune=1326715687 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 207 [635000000002, 640000000002) 0.0s drop=2006699431 full=0 prune=1326633903 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 208 [640000000002, 645000000002) 0.0s drop=2006717947 full=0 prune=1326615386 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 209 [645000000002, 650000000002) 0.0s drop=2006716261 full=0 prune=1326617072 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 210 [650000000002, 655000000002) 0.0s drop=2006714983 full=0 prune=1326618351 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 211 [655000000002, 660000000002) 0.0s drop=2006722868 full=0 prune=1326610465 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 212 [660000000002, 665000000002) 0.0s drop=2006711597 full=0 prune=1326621736 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 213 [665000000002, 670000000002) 0.0s drop=2006723789 full=0 prune=1326609545 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 214 [670000000002, 675000000002) 0.0s drop=2006813282 full=0 prune=1326520051 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 215 [675000000002, 680000000002) 0.0s drop=2006811858 full=0 prune=1326521475 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 216 [680000000002, 685000000002) 0.0s drop=2006823736 full=0 prune=1326509598 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 217 [685000000002, 690000000002) 0.0s drop=2006818250 full=0 prune=1326515083 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 218 [690000000002, 695000000002) 0.0s drop=2006820378 full=0 prune=1326512955 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 219 [695000000002, 700000000002) 0.0s drop=2006820614 full=0 prune=1326512720 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 220 [700000000002, 705000000002) 0.0s drop=2006816802 full=0 prune=1326516531 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 221 [705000000002, 710000000002) 0.0s drop=2006817774 full=0 prune=1326515559 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 222 [710000000002, 715000000002) 0.0s drop=2006819874 full=0 prune=1326513460 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 223 [715000000002, 720000000002) 0.0s drop=2006869193 full=0 prune=1326464140 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 224 [720000000002, 725000000002) 0.0s drop=2006867518 full=0 prune=1326465815 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 225 [725000000002, 730000000002) 0.0s drop=2006867981 full=0 prune=1326465353 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 226 [730000000002, 735000000002) 0.0s drop=2006875335 full=0 prune=1326457998 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 227 [735000000002, 740000000002) 0.0s drop=2006867962 full=0 prune=1326465371 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 228 [740000000002, 745000000002) 0.0s drop=2006864417 full=0 prune=1326468917 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 229 [745000000002, 750000000002) 0.0s drop=2006875930 full=0 prune=1326457403 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 230 [750000000002, 755000000002) 0.0s drop=2006909593 full=0 prune=1326423740 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 231 [755000000002, 760000000002) 0.0s drop=2006989434 full=0 prune=1326343900 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 232 [760000000002, 765000000002) 0.0s drop=2006995773 full=0 prune=1326337560 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 233 [765000000002, 770000000002) 0.0s drop=2006999032 full=0 prune=1326334301 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 234 [770000000002, 775000000002) 0.0s drop=2006995419 full=0 prune=1326337915 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 235 [775000000002, 780000000002) 0.0s drop=2006995099 full=0 prune=1326338234 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 236 [780000000002, 785000000002) 0.0s drop=2006994631 full=0 prune=1326338702 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 237 [785000000002, 790000000002) 0.0s drop=2006992784 full=0 prune=1326340550 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 238 [790000000002, 795000000002) 0.0s drop=2007001425 full=0 prune=1326331908 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 239 [795000000002, 800000000002) 0.0s drop=2007006899 full=0 prune=1326326434 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 240 [800000000002, 805000000002) 0.0s drop=2007009159 full=0 prune=1326324175 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 241 [805000000002, 810000000002) 0.0s drop=2007032928 full=0 prune=1326300405 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 242 [810000000002, 815000000002) 0.0s drop=2007032105 full=0 prune=1326301228 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 243 [815000000002, 820000000002) 0.0s drop=2007034927 full=0 prune=1326298407 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 244 [820000000002, 825000000002) 0.0s drop=2007037643 full=0 prune=1326295690 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 245 [825000000002, 830000000002) 0.0s drop=2007033993 full=0 prune=1326299340 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 246 [830000000002, 835000000002) 0.0s drop=2007030135 full=0 prune=1326303199 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 247 [835000000002, 840000000002) 0.0s drop=2007028521 full=0 prune=1326304812 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 248 [840000000002, 845000000002) 0.0s drop=2007032262 full=0 prune=1326301071 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 249 [845000000002, 850000000002) 0.0s drop=2007088514 full=0 prune=1326244820 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 250 [850000000002, 855000000002) 0.0s drop=2007129754 full=0 prune=1326203579 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 251 [855000000002, 860000000002) 0.0s drop=2007130310 full=0 prune=1326203023 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 252 [860000000002, 865000000002) 0.0s drop=2007130506 full=0 prune=1326202828 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 253 [865000000002, 870000000002) 0.0s drop=2007133920 full=0 prune=1326199413 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 254 [870000000002, 875000000002) 0.0s drop=2007129875 full=0 prune=1326203458 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 255 [875000000002, 880000000002) 0.0s drop=2007134811 full=0 prune=1326198523 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 256 [880000000002, 885000000002) 0.0s drop=2007131214 full=0 prune=1326202119 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 257 [885000000002, 890000000002) 0.0s drop=2007129742 full=0 prune=1326203591 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 258 [890000000002, 895000000002) 0.0s drop=2007214732 full=0 prune=1326118602 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 259 [895000000002, 900000000002) 0.0s drop=2007306134 full=0 prune=1326027199 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 260 [900000000002, 905000000002) 0.0s drop=2007309652 full=0 prune=1326023681 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 261 [905000000002, 910000000002) 0.0s drop=2007328123 full=0 prune=1326005211 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 262 [910000000002, 915000000002) 0.0s drop=2007337142 full=0 prune=1325996191 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 263 [915000000002, 920000000002) 0.0s drop=2007324863 full=0 prune=1326008470 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 264 [920000000002, 925000000002) 0.0s drop=2007333370 full=0 prune=1325999964 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 265 [925000000002, 930000000002) 0.0s drop=2007333847 full=0 prune=1325999486 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 266 [930000000002, 935000000002) 0.0s drop=2007334184 full=0 prune=1325999149 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 267 [935000000002, 940000000002) 0.0s drop=2007330977 full=0 prune=1326002357 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 268 [940000000002, 945000000002) 0.0s drop=2007334283 full=0 prune=1325999050 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 269 [945000000002, 950000000002) 0.0s drop=2007335435 full=0 prune=1325997898 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 270 [950000000002, 955000000002) 0.0s drop=2007391470 full=0 prune=1325941864 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 271 [955000000002, 960000000002) 0.0s drop=2007509451 full=0 prune=1325823882 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 272 [960000000002, 965000000002) 0.0s drop=2007508226 full=0 prune=1325825107 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 273 [965000000002, 970000000002) 0.0s drop=2007513554 full=0 prune=1325819780 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 274 [970000000002, 975000000002) 0.0s drop=2007507152 full=0 prune=1325826181 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 275 [975000000002, 980000000002) 0.0s drop=2007508784 full=0 prune=1325824549 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 276 [980000000002, 985000000002) 0.0s drop=2007515421 full=0 prune=1325817913 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 277 [985000000002, 990000000002) 0.0s drop=2007505765 full=0 prune=1325827568 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 278 [990000000002, 995000000002) 0.0s drop=2007510514 full=0 prune=1325822819 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 279 [995000000002, 1000000000002) 0.0s drop=2007506249 full=0 prune=1325827085 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 280 [1000000000002, 1005000000002) 0.0s drop=2007555097 full=0 prune=1325778236 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 281 [1005000000002, 1010000000002) 0.0s drop=2007798008 full=0 prune=1325535325 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 282 [1010000000002, 1015000000002) 0.0s drop=2007792970 full=0 prune=1325540364 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 283 [1015000000002, 1020000000002) 0.0s drop=2007800922 full=0 prune=1325532411 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 284 [1020000000002, 1025000000002) 0.0s drop=2007806924 full=0 prune=1325526409 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 285 [1025000000002, 1030000000002) 0.0s drop=2007809111 full=0 prune=1325524223 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 286 [1030000000002, 1035000000002) 0.0s drop=2007803483 full=0 prune=1325529850 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 287 [1035000000002, 1040000000002) 0.0s drop=2007808615 full=0 prune=1325524718 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 288 [1040000000002, 1045000000002) 0.0s drop=2007798862 full=0 prune=1325534472 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 289 [1045000000002, 1050000000002) 0.0s drop=2007806353 full=0 prune=1325526980 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 290 [1050000000002, 1055000000002) 0.0s drop=2007804601 full=0 prune=1325528732 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 291 [1055000000002, 1060000000002) 0.0s drop=2007809130 full=0 prune=1325524204 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 292 [1060000000002, 1065000000002) 0.0s drop=2007809966 full=0 prune=1325523367 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 293 [1065000000002, 1070000000002) 0.0s drop=2007805405 full=0 prune=1325527928 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 294 [1070000000002, 1075000000002) 0.0s drop=2007854294 full=0 prune=1325479040 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 295 [1075000000002, 1080000000002) 0.0s drop=2007903365 full=0 prune=1325429968 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 296 [1080000000002, 1085000000002) 0.0s drop=2007895753 full=0 prune=1325437580 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 297 [1085000000002, 1090000000002) 0.0s drop=2007890243 full=0 prune=1325443091 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 298 [1090000000002, 1095000000002) 0.0s drop=2007886185 full=0 prune=1325447148 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 299 [1095000000002, 1100000000002) 0.0s drop=2008338205 full=0 prune=1324995128 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 301 [1105000000002, 1110000000002) 0.0s drop=2012477466 full=0 prune=1320855867 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 302 [1110000000002, 1115000000002) 0.0s drop=2012472947 full=0 prune=1320860386 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 303 [1115000000002, 1120000000002) 0.0s drop=2012485003 full=0 prune=1320848331 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 304 [1120000000002, 1125000000002) 0.0s drop=2012472118 full=0 prune=1320861215 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 305 [1125000000002, 1130000000002) 0.0s drop=2012526589 full=0 prune=1320806744 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 306 [1130000000002, 1135000000002) 0.0s drop=2013375831 full=0 prune=1319957503 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 307 [1135000000002, 1140000000002) 0.0s drop=2013384298 full=0 prune=1319949035 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 308 [1140000000002, 1145000000002) 0.0s drop=2013384745 full=0 prune=1319948588 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 309 [1145000000002, 1150000000002) 0.0s drop=2013385091 full=0 prune=1319948243 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 310 [1150000000002, 1155000000002) 0.0s drop=2013391163 full=0 prune=1319942170 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 311 [1155000000002, 1160000000002) 0.0s drop=2013394043 full=0 prune=1319939290 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 312 [1160000000002, 1165000000002) 0.0s drop=2013395166 full=0 prune=1319938168 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 313 [1165000000002, 1170000000002) 0.0s drop=2013391280 full=0 prune=1319942053 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 314 [1170000000002, 1175000000002) 0.0s drop=2013390072 full=0 prune=1319943261 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 315 [1175000000002, 1180000000002) 0.0s drop=2013388196 full=0 prune=1319945138 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 316 [1180000000002, 1185000000002) 0.0s drop=2013393388 full=0 prune=1319939945 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 317 [1185000000002, 1190000000002) 0.0s drop=2013384235 full=0 prune=1319949098 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 318 [1190000000002, 1195000000002) 0.0s drop=2013637089 full=0 prune=1319696245 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 319 [1195000000002, 1200000000002) 0.0s drop=2013643996 full=0 prune=1319689337 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 320 [1200000000002, 1205000000002) 0.0s drop=2013646208 full=0 prune=1319687125 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 321 [1205000000002, 1210000000002) 0.0s drop=2013730003 full=0 prune=1319603331 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 322 [1210000000002, 1215000000002) 0.0s drop=2013754347 full=0 prune=1319578986 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 323 [1215000000002, 1220000000002) 0.0s drop=2013757208 full=0 prune=1319576125 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 324 [1220000000002, 1225000000002) 0.0s drop=2013754616 full=0 prune=1319578718 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 325 [1225000000002, 1230000000002) 0.0s drop=2013751178 full=0 prune=1319582155 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 326 [1230000000002, 1235000000002) 0.0s drop=2013760578 full=0 prune=1319572755 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 327 [1235000000002, 1240000000002) 0.0s drop=2013754768 full=0 prune=1319578566 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 328 [1240000000002, 1245000000002) 0.0s drop=2013755348 full=0 prune=1319577985 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 329 [1245000000002, 1250000000002) 0.0s drop=2013758621 full=0 prune=1319574712 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 330 [1250000000002, 1255000000002) 0.0s drop=2013753285 full=0 prune=1319580049 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 331 [1255000000002, 1260000000002) 0.0s drop=2013761745 full=0 prune=1319571588 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 332 [1260000000002, 1265000000002) 0.0s drop=2013762649 full=0 prune=1319570684 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 333 [1265000000002, 1270000000002) 0.0s drop=2013753606 full=0 prune=1319579728 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 334 [1270000000002, 1275000000002) 0.0s drop=2014080787 full=0 prune=1319252546 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 335 [1275000000002, 1280000000002) 0.0s drop=2014159604 full=0 prune=1319173729 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 336 [1280000000002, 1285000000002) 0.0s drop=2014151971 full=0 prune=1319181363 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 337 [1285000000002, 1290000000002) 0.0s drop=2014153732 full=0 prune=1319179601 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 338 [1290000000002, 1295000000002) 0.0s drop=2014155190 full=0 prune=1319178143 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 339 [1295000000002, 1300000000002) 0.0s drop=2014154359 full=0 prune=1319178975 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 340 [1300000000002, 1305000000002) 0.0s drop=2014158243 full=0 prune=1319175090 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 341 [1305000000002, 1310000000002) 0.0s drop=2014158172 full=0 prune=1319175161 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 342 [1310000000002, 1315000000002) 0.0s drop=2014163402 full=0 prune=1319169932 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 343 [1315000000002, 1320000000002) 0.0s drop=2014157223 full=0 prune=1319176110 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 344 [1320000000002, 1325000000002) 0.0s drop=2014147978 full=0 prune=1319185355 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 345 [1325000000002, 1330000000002) 0.0s drop=2014153874 full=0 prune=1319179460 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 346 [1330000000002, 1335000000002) 0.0s drop=2014154839 full=0 prune=1319178494 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 347 [1335000000002, 1340000000002) 0.0s drop=2014245042 full=0 prune=1319088291 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 348 [1340000000002, 1345000000002) 0.0s drop=2014555226 full=0 prune=1318778108 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 349 [1345000000002, 1350000000002) 0.0s drop=2014563203 full=0 prune=1318770130 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 350 [1350000000002, 1355000000002) 0.0s drop=2014563286 full=0 prune=1318770047 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 351 [1355000000002, 1360000000002) 0.0s drop=2014577027 full=0 prune=1318756307 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 352 [1360000000002, 1365000000002) 0.0s drop=2014591016 full=0 prune=1318742317 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 353 [1365000000002, 1370000000002) 0.0s drop=2014582813 full=0 prune=1318750520 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 354 [1370000000002, 1375000000002) 0.0s drop=2014593342 full=0 prune=1318739992 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 355 [1375000000002, 1380000000002) 0.0s drop=2014591541 full=0 prune=1318741792 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 356 [1380000000002, 1385000000002) 0.0s drop=2014594657 full=0 prune=1318738676 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 357 [1385000000002, 1390000000002) 0.0s drop=2014589840 full=0 prune=1318743494 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 358 [1390000000002, 1395000000002) 0.0s drop=2014589904 full=0 prune=1318743429 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 359 [1395000000002, 1400000000002) 0.0s drop=2014585594 full=0 prune=1318747739 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 360 [1400000000002, 1405000000002) 0.0s drop=2014588120 full=0 prune=1318745214 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 361 [1405000000002, 1410000000002) 0.0s drop=2014588100 full=0 prune=1318745233 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 362 [1410000000002, 1415000000002) 0.0s drop=2014583448 full=0 prune=1318749885 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 363 [1415000000002, 1420000000002) 0.0s drop=2014596245 full=0 prune=1318737089 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 364 [1420000000002, 1425000000002) 0.0s drop=2014591666 full=0 prune=1318741667 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 365 [1425000000002, 1430000000002) 0.0s drop=2014600092 full=0 prune=1318733241 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 366 [1430000000002, 1435000000002) 0.0s drop=2014774629 full=0 prune=1318558705 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 367 [1435000000002, 1440000000002) 0.0s drop=2014767383 full=0 prune=1318565950 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 368 [1440000000002, 1445000000002) 0.0s drop=2014772727 full=0 prune=1318560606 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 369 [1445000000002, 1450000000002) 0.0s drop=2014776611 full=0 prune=1318556723 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 370 [1450000000002, 1455000000002) 0.0s drop=2014767549 full=0 prune=1318565784 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 371 [1455000000002, 1460000000002) 0.0s drop=2014772267 full=0 prune=1318561066 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 372 [1460000000002, 1465000000002) 0.0s drop=2014783467 full=0 prune=1318549867 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 373 [1465000000002, 1470000000002) 0.0s drop=2014772739 full=0 prune=1318560594 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 374 [1470000000002, 1475000000002) 0.0s drop=2014776194 full=0 prune=1318557139 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 375 [1475000000002, 1480000000002) 0.0s drop=2014774739 full=0 prune=1318558595 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 376 [1480000000002, 1485000000002) 0.0s drop=2014769233 full=0 prune=1318564100 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 377 [1485000000002, 1490000000002) 0.0s drop=2014774573 full=0 prune=1318558760 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 378 [1490000000002, 1495000000002) 0.0s drop=2014771367 full=0 prune=1318561967 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 379 [1495000000002, 1500000000002) 0.0s drop=2014779196 full=0 prune=1318554137 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 380 [1500000000002, 1505000000002) 0.0s drop=2014775772 full=0 prune=1318557561 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 381 [1505000000002, 1510000000002) 0.0s drop=2015662162 full=0 prune=1317671172 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 382 [1510000000002, 1515000000002) 0.0s drop=2015974369 full=0 prune=1317358964 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 383 [1515000000002, 1520000000002) 0.0s drop=2015973546 full=0 prune=1317359787 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 384 [1520000000002, 1525000000002) 0.0s drop=2015971497 full=0 prune=1317361837 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 385 [1525000000002, 1530000000002) 0.0s drop=2015984809 full=0 prune=1317348524 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 386 [1530000000002, 1535000000002) 0.0s drop=2015991175 full=0 prune=1317342158 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 387 [1535000000002, 1540000000002) 0.0s drop=2015997025 full=0 prune=1317336309 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 388 [1540000000002, 1545000000002) 0.0s drop=2015997307 full=0 prune=1317336026 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 389 [1545000000002, 1550000000002) 0.0s drop=2015997973 full=0 prune=1317335360 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 390 [1550000000002, 1555000000002) 0.0s drop=2015997269 full=0 prune=1317336065 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 391 [1555000000002, 1560000000002) 0.0s drop=2015993445 full=0 prune=1317339888 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 392 [1560000000002, 1565000000002) 0.0s drop=2015988787 full=0 prune=1317344546 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 393 [1565000000002, 1570000000002) 0.0s drop=2016005061 full=0 prune=1317328273 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 394 [1570000000002, 1575000000002) 0.0s drop=2015999799 full=0 prune=1317333534 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 395 [1575000000002, 1580000000002) 0.0s drop=2016000217 full=0 prune=1317333116 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 396 [1580000000002, 1585000000002) 0.0s drop=2015998998 full=0 prune=1317334336 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 397 [1585000000002, 1590000000002) 0.0s drop=2016059258 full=0 prune=1317274075 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 398 [1590000000002, 1595000000002) 0.0s drop=2016108655 full=0 prune=1317224678 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 399 [1595000000002, 1600000000002) 0.0s drop=2016112351 full=0 prune=1317220983 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 400 [1600000000002, 1605000000002) 0.0s drop=2016112683 full=0 prune=1317220650 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 401 [1605000000002, 1610000000002) 0.0s drop=2016171321 full=0 prune=1317162012 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 402 [1610000000002, 1615000000002) 0.0s drop=2016339880 full=0 prune=1316993454 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 403 [1615000000002, 1620000000002) 0.0s drop=2016332479 full=0 prune=1317000854 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 404 [1620000000002, 1625000000002) 0.0s drop=2016336686 full=0 prune=1316996647 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 405 [1625000000002, 1630000000002) 0.0s drop=2016339561 full=0 prune=1316993773 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 406 [1630000000002, 1635000000002) 0.0s drop=2016334475 full=0 prune=1316998858 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 407 [1635000000002, 1640000000002) 0.0s drop=2016340000 full=0 prune=1316993333 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 408 [1640000000002, 1645000000002) 0.0s drop=2016346225 full=0 prune=1316987109 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 409 [1645000000002, 1650000000002) 0.0s drop=2016337675 full=0 prune=1316995658 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 410 [1650000000002, 1655000000002) 0.0s drop=2016337380 full=0 prune=1316995953 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 411 [1655000000002, 1660000000002) 0.0s drop=2016337561 full=0 prune=1316995773 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 412 [1660000000002, 1665000000002) 0.0s drop=2016340201 full=0 prune=1316993132 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 413 [1665000000002, 1670000000002) 0.0s drop=2016339543 full=0 prune=1316993790 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 414 [1670000000002, 1675000000002) 0.0s drop=2016337695 full=0 prune=1316995639 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 415 [1675000000002, 1680000000002) 0.0s drop=2016339097 full=0 prune=1316994236 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 416 [1680000000002, 1685000000002) 0.0s drop=2016337429 full=0 prune=1316995904 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 417 [1685000000002, 1690000000002) 0.0s drop=2016336311 full=0 prune=1316997023 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 418 [1690000000002, 1695000000002) 0.0s drop=2016341545 full=0 prune=1316991788 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 419 [1695000000002, 1700000000002) 0.0s drop=2016343735 full=0 prune=1316989598 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 420 [1700000000002, 1705000000002) 0.0s drop=2016342465 full=0 prune=1316990869 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 421 [1705000000002, 1710000000002) 0.0s drop=2016334126 full=0 prune=1316999207 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 422 [1710000000002, 1715000000002) 0.0s drop=2016332001 full=0 prune=1317001332 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 423 [1715000000002, 1720000000002) 0.0s drop=2016334697 full=0 prune=1316998637 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 424 [1720000000002, 1725000000002) 0.0s drop=2016348749 full=0 prune=1316984584 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 425 [1725000000002, 1730000000002) 0.0s drop=2016339593 full=0 prune=1316993740 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 426 [1730000000002, 1735000000002) 0.0s drop=2016339691 full=0 prune=1316993643 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 427 [1735000000002, 1740000000002) 0.0s drop=2016339683 full=0 prune=1316993650 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 428 [1740000000002, 1745000000002) 0.0s drop=2016340052 full=0 prune=1316993281 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 429 [1745000000002, 1750000000002) 0.0s drop=2016341574 full=0 prune=1316991760 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 430 [1750000000002, 1755000000002) 0.0s drop=2016332223 full=0 prune=1317001110 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 431 [1755000000002, 1760000000002) 0.0s drop=2016341303 full=0 prune=1316992030 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 432 [1760000000002, 1765000000002) 0.0s drop=2016329569 full=0 prune=1317003765 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 433 [1765000000002, 1770000000002) 0.0s drop=2016338308 full=0 prune=1316995025 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 434 [1770000000002, 1775000000002) 0.0s drop=2016333360 full=0 prune=1316999973 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 435 [1775000000002, 1780000000002) 0.0s drop=2016344691 full=0 prune=1316988643 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 436 [1780000000002, 1785000000002) 0.0s drop=2016340983 full=0 prune=1316992350 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 437 [1785000000002, 1790000000002) 0.0s drop=2016329245 full=0 prune=1317004088 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 438 [1790000000002, 1795000000002) 0.0s drop=2016334035 full=0 prune=1316999299 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 439 [1795000000002, 1800000000002) 0.0s drop=2016336051 full=0 prune=1316997282 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 440 [1800000000002, 1805000000002) 0.0s drop=2016333506 full=0 prune=1316999827 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 441 [1805000000002, 1810000000002) 0.0s drop=2016332930 full=0 prune=1317000404 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 442 [1810000000002, 1815000000002) 0.0s drop=2016336620 full=0 prune=1316996713 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 443 [1815000000002, 1820000000002) 0.0s drop=2016335490 full=0 prune=1316997843 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 444 [1820000000002, 1825000000002) 0.0s drop=2016343321 full=0 prune=1316990013 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 445 [1825000000002, 1830000000002) 0.0s drop=2016333917 full=0 prune=1316999416 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 446 [1830000000002, 1835000000002) 0.0s drop=2016337153 full=0 prune=1316996180 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 447 [1835000000002, 1840000000002) 0.0s drop=2016344916 full=0 prune=1316988418 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 448 [1840000000002, 1845000000002) 0.0s drop=2016338299 full=0 prune=1316995034 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 449 [1845000000002, 1850000000002) 0.0s drop=2016336728 full=0 prune=1316996605 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 450 [1850000000002, 1855000000002) 0.0s drop=2016335919 full=0 prune=1316997415 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 451 [1855000000002, 1860000000002) 0.0s drop=2016342333 full=0 prune=1316991000 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 452 [1860000000002, 1865000000002) 0.0s drop=2016333712 full=0 prune=1316999621 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 453 [1865000000002, 1870000000002) 0.0s drop=2016335822 full=0 prune=1316997512 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 454 [1870000000002, 1875000000002) 0.0s drop=2016336393 full=0 prune=1316996940 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 455 [1875000000002, 1880000000002) 0.0s drop=2016334964 full=0 prune=1316998369 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 456 [1880000000002, 1885000000002) 0.0s drop=2016333722 full=0 prune=1316999612 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 457 [1885000000002, 1890000000002) 0.0s drop=2016339503 full=0 prune=1316993830 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 458 [1890000000002, 1895000000002) 0.0s drop=2016347168 full=0 prune=1316986165 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 459 [1895000000002, 1900000000002) 0.0s drop=2016338541 full=0 prune=1316994793 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 460 [1900000000002, 1905000000002) 0.0s drop=2016338553 full=0 prune=1316994780 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 461 [1905000000002, 1910000000002) 0.0s drop=2016327496 full=0 prune=1317005837 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 462 [1910000000002, 1915000000002) 0.0s drop=2016341924 full=0 prune=1316991410 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 463 [1915000000002, 1920000000002) 0.0s drop=2016338162 full=0 prune=1316995171 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 464 [1920000000002, 1925000000002) 0.0s drop=2016337559 full=0 prune=1316995774 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 465 [1925000000002, 1930000000002) 0.0s drop=2016341518 full=0 prune=1316991816 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 466 [1930000000002, 1935000000002) 0.0s drop=2016333386 full=0 prune=1316999947 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 467 [1935000000002, 1940000000002) 0.0s drop=2016346086 full=0 prune=1316987247 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 468 [1940000000002, 1945000000002) 0.0s drop=2016335834 full=0 prune=1316997500 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 469 [1945000000002, 1950000000002) 0.0s drop=2016338272 full=0 prune=1316995061 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 470 [1950000000002, 1955000000002) 0.0s drop=2016333394 full=0 prune=1316999939 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 471 [1955000000002, 1960000000002) 0.0s drop=2016343421 full=0 prune=1316989913 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 472 [1960000000002, 1965000000002) 0.0s drop=2016336518 full=0 prune=1316996815 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 473 [1965000000002, 1970000000002) 0.0s drop=2016335594 full=0 prune=1316997739 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 474 [1970000000002, 1975000000002) 0.0s drop=2016338729 full=0 prune=1316994605 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 475 [1975000000002, 1980000000002) 0.0s drop=2016335089 full=0 prune=1316998244 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 476 [1980000000002, 1985000000002) 0.0s drop=2016349270 full=0 prune=1316984063 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 477 [1985000000002, 1990000000002) 0.0s drop=2016335041 full=0 prune=1316998293 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 478 [1990000000002, 1995000000002) 0.0s drop=2016338998 full=0 prune=1316994335 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 479 [1995000000002, 2000000000002) 0.0s drop=2016335251 full=0 prune=1316998082 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 480 [2000000000002, 2005000000002) 0.0s drop=2016341892 full=0 prune=1316991442 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 481 [2005000000002, 2010000000002) 0.0s drop=2016341498 full=0 prune=1316991835 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 482 [2010000000002, 2015000000002) 0.0s drop=2016333832 full=0 prune=1316999501 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 483 [2015000000002, 2020000000002) 0.0s drop=2016338823 full=0 prune=1316994511 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 484 [2020000000002, 2025000000002) 0.0s drop=2016328916 full=0 prune=1317004417 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 485 [2025000000002, 2030000000002) 0.0s drop=2016337707 full=0 prune=1316995626 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 486 [2030000000002, 2035000000002) 0.0s drop=2016333704 full=0 prune=1316999630 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 487 [2035000000002, 2040000000002) 0.0s drop=2016348678 full=0 prune=1316984655 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 488 [2040000000002, 2045000000002) 0.0s drop=2016331085 full=0 prune=1317002248 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 489 [2045000000002, 2050000000002) 0.0s drop=2016337118 full=0 prune=1316996216 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 490 [2050000000002, 2055000000002) 0.0s drop=2016339530 full=0 prune=1316993803 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 491 [2055000000002, 2060000000002) 0.0s drop=2016336706 full=0 prune=1316996627 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 492 [2060000000002, 2065000000002) 0.0s drop=2016344979 full=0 prune=1316988355 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 493 [2065000000002, 2070000000002) 0.0s drop=2016338208 full=0 prune=1316995125 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 494 [2070000000002, 2075000000002) 0.0s drop=2016337855 full=0 prune=1316995478 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 495 [2075000000002, 2080000000002) 0.0s drop=2016341310 full=0 prune=1316992024 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 496 [2080000000002, 2085000000002) 0.0s drop=2016338461 full=0 prune=1316994872 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 497 [2085000000002, 2090000000002) 0.0s drop=2016339973 full=0 prune=1316993360 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 498 [2090000000002, 2095000000002) 0.0s drop=2016340297 full=0 prune=1316993037 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 499 [2095000000002, 2100000000002) 0.0s drop=2016336751 full=0 prune=1316996582 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 500 [2100000000002, 2105000000002) 0.0s drop=2016333702 full=0 prune=1316999631 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 501 [2105000000002, 2110000000002) 0.0s drop=2016339894 full=0 prune=1316993440 overflow=0 cycles=0
+/home/snake/collatz-r112/run_r112.sh: line 59: bc: command not found
+/home/snake/collatz-r112/run_r112.sh: line 59: printf: : invalid number
+done 502 [2110000000002, 2115000000002) 0.0s drop=2016338631 full=0 prune=1316994702 overflow=0 cycles=0
+2026-11-30T11:19:54Z driver 114817 finished; 0 chunks still pending

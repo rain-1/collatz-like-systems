@@ -3,8 +3,7 @@
 T(3q) = 2q, T(3q+1) = 4q+1, T(3q+2) = 4q+3. This folder extends Theorem A of
 `../../round8/cycle_equation/` (all positive cycles with at most 95 runs) to **at most 112 runs**.
 The method, the lemmas and the enumerator are unchanged. Only the run cap R0 and the range of
-candidate minima are larger. **The job is prepared and validated but has not been run in full.**
-5 of the 504 chunks are finished (the validation sample).
+candidate minima are larger. **The full job finished on 30 Nov 2026: all 504 chunks, no new cycle (see the last section).**
 
 ## What the finished job proves
 
@@ -146,3 +145,30 @@ Measured cost (details in `validation/timing.txt`):
 | remaining after the validation sample (`status`) | 41.3 CPU-h, about 10.3 h wall at 4 processes |
 
 The 3 CPU-days estimate in round8's README was pessimistic.
+
+## Where the full job is running (3 Dec 2026)
+
+The full job was started on the LAN machine `snake` (user `snake`, 8 cores) in `~/collatz-r112`,
+detached (`./run_r112.sh start -j 4`), with the enumerator compiled there. Chunk 057 was re-run on
+that machine first and reproduced the recorded SHA-256 exactly. To check on it:
+`ssh snake@192.168.50.190 'cd ~/collatz-r112 && ./run_r112.sh status'`. It does not restart by
+itself after a reboot; `./run_r112.sh start -j 4` resumes from the finished chunks. When all 504
+chunks are done, run `python3 verify_r112.py` there and copy `progress.txt` and `out/` back here.
+
+## Result (30 Nov 2026)
+
+The job finished on `snake`: 504 of 504 chunks, all 1,410,888,242,121 candidate minima covered,
+0 overflows. The only cycles found are the known ones with minima 2, 4 and 44. `progress.txt` and
+`out/` were copied back here and `python3 verify_r112.py` was run in this folder: exit 0, no
+errors, 102 chunks compared with round8's r95 outputs, and it prints Theorem A(112) unconditionally.
+
+Two caveats.
+- The verification must be run here, not on snake: `check_bounds.py` reads round8 files that were
+  not copied there.
+- snake has no `bc`, so every DONE record made there has `secs=0.0` and the "measured CPU-h" line
+  of the verifier is meaningless. Counts and checksums are unaffected. Wall time was about 16.5
+  hours with 4 processes.
+
+Novelty: by the literature check (`../literature/cycles_95.md`), cycles with at most 9 local
+minima were already classified by Simons (2008). This result is new for cycles with at most 112
+runs and 10 to 56 local minima.
