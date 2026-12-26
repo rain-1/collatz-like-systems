@@ -63,7 +63,22 @@ for k<=10^20, D_k<=0 forces a return within 18 of 2k (positive exponent).
 These are reported computer-assisted results of the draft, not a
 10^20-step computation or an infinitude proof. See its limitations.
 
-## Further scheduled research (19 and 26 Dec; archival recovery)
+## Further scheduled research (archival recovery)
+
+Earlier scheduled checkpoints (superseded by the larger period bound in
+main's ledger): 28 Nov reported L>=273,062,864 from 40 million forward
+and 200 million backward steps, with independently matched backward
+endpoint of 16,990,746 bits. Artifact: collatz8_2026-11-28.zip,
+inverse_recursive.cpp. 5 Dec reported L>=1,250,345,503 using the same
+forward depth and one billion backward steps plus a Diophantine gap
+certificate (reported parameters Q=2^100, T=210345502, p=630138897,
+q=397573379); the full billion-step endpoint was not independently
+reproduced. Artifacts: collatz8_2026-12-05.zip, gap_certificate.py,
+bit_budget.cpp and gap_certificate.log. These summaries are archived
+for provenance; the definitions and proofs of the numerical parameters
+need the original files. No substantive 12 Dec report was recovered.
+
+### 19 and 26 Dec localization research
 
 The scheduled research reports describe removing the first 100,000
 steps in each direction and studying the remaining connecting path of
